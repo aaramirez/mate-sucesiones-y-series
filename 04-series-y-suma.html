@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Series · Sucesiones y series · Sucesiones y series</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sucesiones de números reales, series numéricas y sus criterios de convergencia, sucesiones y series de funciones con la convergencia uniforme, y series de potencias y de Taylor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="series-y-suma">
+<header class="topbar"><a class="brand" href="index.html">Sucesiones y <b>series</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 10</span><h1>Series: sumas parciales y suma</h1><p class="lede">Sumar infinitos números no es una operación: es un límite. 1 + 1/2 + 1/4 + … da exactamente 2; 1 + 1/2 + 1/3 + … crece sin fin, aunque sus términos también se achican. Este capítulo define la suma de una serie como el límite de sus sumas parciales, resuelve la paradoja de Zenón con la serie geométrica, suma las telescópicas, demuestra con Oresme que la armónica diverge, encuentra la constante γ = 0,5772… escondida en su crecimiento y traduce el criterio de Cauchy a series.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Zenón y la flecha que nunca llega</h2><div class="prose"><p>Zenón de Elea, en el siglo V a. C., propuso varias paradojas sobre el movimiento que conocemos por Aristóteles. Una de ellas, la de la <b>dicotomía</b>, dice así: una flecha que vuela hacia un blanco a un metro primero tiene que recorrer la mitad, medio metro; después la mitad de lo que falta, un cuarto; después un octavo, y así sin fin. Son infinitas tareas, cada una con su tiempo. ¿Cómo puede la flecha completarlas todas y llegar?</p></div><div class="analogia"><b>Imagínalo así</b><p>Tienes una pizza y te comes la mitad. Del resto te comes la mitad, y del resto otra vez la mitad. Nunca te comes «la última porción», porque siempre queda algo. Pero lo que queda es cada vez más chico: una octava parte, una dieciseisava, una milésima, una millonésima. Ninguna cantidad positiva, por pequeña que sea, sobrevive al proceso. Decir que te comiste la pizza entera es decir exactamente eso.</p></div><div class="prose"><p>Después de <span class="math">n</span> saltos, la flecha recorrió</p><div class="math-display">S_n=\frac12+\frac14+\dots+\frac1{2^n}=1-\frac1{2^n},</div><p>y le falta <span class="math">1/2^n</span>. La paradoja confunde dos cosas: que el proceso tenga infinitos pasos y que no termine nunca de cubrir la distancia. Lo que falta tiende a <span class="math">0</span>, así que <span class="math">S_n\to1</span>, y eso, por definición, es lo que significa <span class="math">\frac12+\frac14+\frac18+\dots=1</span>. Si además la flecha vuela a velocidad constante, el tiempo de cada salto es proporcional a su largo: los tiempos también suman una cantidad finita.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Un segmento de 0 a 1 metro, con la flecha que sale de 0. Arcos de colores marcan los saltos: el primero de 1/2, el segundo de 1/4, luego 1/8, 1/16 y 1/32, cada uno la mitad de lo que falta. Debajo, una tabla con las sumas parciales: 0,5; 0,75; 0,875; 0,9375; 0,96875, y lo que falta en cada caso: 1/2, 1/4, 1/8, 1/16, 1/32. Lo que falta después de n saltos es 1 sobre 2 a la n, que tiende a 0, así que la suma de la serie es 1.">
+<defs><marker id="m04d1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d1-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">LA FLECHA DE ZENÓN: CADA SALTO CUBRE LA MITAD DE LO QUE FALTA</text>
+<path d="M40.0 120.0 L725.0 120.0" class="ln" style="stroke-width:1.2"/>
+<path d="M50.0 114.0 L50.0 126.0" class="ln"/>
+<text x="50.0" y="142.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M380.0 114.0 L380.0 126.0" class="ln"/>
+<text x="380.0" y="142.0" class="t t-s t-mono t-m" text-anchor="middle">1/2</text>
+<path d="M545.0 114.0 L545.0 126.0" class="ln"/>
+<text x="545.0" y="142.0" class="t t-s t-mono t-m" text-anchor="middle">3/4</text>
+<path d="M710.0 114.0 L710.0 126.0" class="ln"/>
+<text x="710.0" y="142.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M50.0 120 Q215.0 44.0 380.0 120" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<text x="215.0" y="74.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">1/2</text>
+<path d="M380.0 120 Q462.5 70.6 545.0 120" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="462.5" y="87.3" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">1/4</text>
+<path d="M545.0 120 Q586.2 87.1 627.5 120" class="ln" style="stroke:var(--good);stroke-width:2;fill:none"/>
+<text x="586.2" y="95.5" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">1/8</text>
+<path d="M627.5 120 Q648.1 97.3 668.8 120" class="ln" style="stroke:var(--c-tra);stroke-width:2;fill:none"/>
+<text x="648.1" y="100.7" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-tra)">1/16</text>
+<path d="M668.8 120 Q679.1 103.7 689.4 120" class="ln" style="stroke:var(--c-apl);stroke-width:2;fill:none"/>
+<path d="M689.4 120 Q694.5 107.6 699.7 120" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M699.7 120 Q702.3 110.0 704.8 120" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<circle cx="50.0" cy="120.0" r="5" style="fill:var(--ink)"/>
+<text x="50.0" y="104.0" class="t t-s t-b" text-anchor="middle">flecha</text>
+<circle cx="710.0" cy="120.0" r="5" style="fill:var(--warm)"/>
+<text x="710.0" y="104.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">blanco</text>
+<rect x="50.0" y="170.0" width="660.0" height="112.0" rx="10" class="caja"/>
+<text x="70.0" y="194.0" class="t t-s t-b">saltos n</text>
+<text x="70.0" y="222.0" class="t t-s t-b">recorrido Sₙ</text>
+<text x="70.0" y="250.0" class="t t-s t-b">falta 1 − Sₙ</text>
+<text x="230.0" y="194.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="230.0" y="222.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,5</text>
+<text x="230.0" y="250.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">1/2</text>
+<text x="326.0" y="194.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="326.0" y="222.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,75</text>
+<text x="326.0" y="250.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">1/4</text>
+<text x="422.0" y="194.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="422.0" y="222.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,875</text>
+<text x="422.0" y="250.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">1/8</text>
+<text x="518.0" y="194.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="518.0" y="222.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,9375</text>
+<text x="518.0" y="250.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">1/16</text>
+<text x="614.0" y="194.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="614.0" y="222.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,96875</text>
+<text x="614.0" y="250.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">1/32</text>
+<text x="380.0" y="274.0" class="t t-s t-m" text-anchor="middle">1/2 + 1/4 + 1/8 + … = 1, porque lo que falta, 1/2ⁿ, tiende a 0</text>
+</svg></div><figcaption><b>La flecha de Zenón.</b> Cada arco es un salto que cubre la mitad de lo que falta: <span class="math">1/2</span>, <span class="math">1/4</span>, <span class="math">1/8</span>… Debajo, lo recorrido <span class="math">S_n</span> y lo que falta <span class="math">1-S_n=1/2^n</span> después de cada salto. Lo que falta nunca es cero, pero tiende a cero.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La flecha de Zenón: cada salto recorre la mitad de lo que falta; mira los segmentos llenar el intervalo y las sumas parciales acercarse a 1</h3></div><p class="hint">Da saltos de a uno o anima. Arriba, el segmento de <span class="math">0</span> a <span class="math">1</span> m con un arco por salto; abajo, la posición <span class="math">S_n</span> después de <span class="math">n</span> saltos. Cambia la fracción <span class="math">q</span> que cubre cada salto: con <span class="math">q=0{,}5</span> es la paradoja original, y con cualquier otra fracción la flecha también llega a <span class="math">1</span>. La lectura dice cuántos saltos hacen falta para quedar a menos de un milímetro y a menos del ancho de un átomo.</p><div class="ctls">
+  <label class="ctl">Fracción de lo que falta que cubre cada salto, q = <output id="s4c-q-o"></output>
+    <input id="s4c-q" type="range" min="0.1" max="0.9" step="0.05" value="0.5"></label>
+  <label class="ctl">Saltos dados n = <output id="s4c-n-o"></output>
+    <input id="s4c-n" type="range" min="0" max="30" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="s4c-uno" class="primary">Un salto</button><button type="button" id="s4c-anim">Animar</button><button type="button" id="s4c-cero">Volver a empezar</button></div>
+<canvas id="s4c-cv" role="img" aria-label="Arriba, un segmento de 0 a 1 metro: cada salto de la flecha se pinta de otro color y cubre la fracción q de lo que falta; la punta negra es la posición de la flecha. Abajo, la gráfica de la posición S n después de n saltos, puntos que suben hacia la recta punteada en 1."></canvas>
+<p class="hint">Cada salto es más corto, pero no hay un último salto. La suma de todos, con infinitos sumandos, es exactamente 1.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>saltos de la flecha</span><span><i style="background:var(--warm)"></i>el blanco, en 1</span><span><i style="background:var(--good)"></i>posición Sₙ</span></div>
+<div class="readout texto" id="s4c-out" aria-live="polite"></div></div></section>
+<section><h2>Sumas parciales y la suma de una serie</h2><div class="enunciado enunciado-definicion" id="s04-serie"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(serie, sumas parciales y suma)</span></p><p>Dada una sucesión <span class="math">(a_n)_{n\ge1}</span>, la <b>serie</b> (<i>series</i>) <span class="math">\sum_{n=1}^{\infty}a_n</span> es la sucesión de sus <b>sumas parciales</b> (<i>partial sums</i>)</p><div class="math-display" id="eq:s04-parciales">S_n=\sum_{k=1}^{n}a_k=a_1+a_2+\dots+a_n .\tag{4.1}</div><p>La serie <b>converge</b> (<i>converges</i>) si <span class="math">(S_n)</span> converge a un número <span class="math">S</span>, que se llama la <b>suma</b> de la serie y se escribe <span class="math">\sum_{n=1}^{\infty}a_n=S</span>. Si <span class="math">(S_n)</span> no converge, la serie <b>diverge</b> (<i>diverges</i>). En una serie convergente, el <b>resto</b> (<i>remainder</i>) es <span class="math">R_n=S-S_n=\sum_{k=n+1}^{\infty}a_k</span>.</p></div><div class="prose"><p>Una serie involucra dos sucesiones, y conviene no confundirlas: los términos <span class="math">a_n</span> y las sumas parciales <span class="math">S_n</span>. Cada término es un escalón: <span class="math">a_n=S_n-S_{n-1}</span>. Todo lo que el <a href="01-sucesiones-y-limite.html">cap. 1</a>, el <a href="02-monotonas-y-el-numero-e.html">cap. 2</a> y el <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> probaron sobre sucesiones se aplica ahora a <span class="math">(S_n)</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Dos gráficas lado a lado para la serie de 1 sobre 2 a la n desde n igual a 1. A la izquierda, barras azules con los términos a n: 0,5; 0,25; 0,125 y siguientes, que tienden a 0. A la derecha, la escalera naranja de las sumas parciales S n: 0,5; 0,75; 0,875 y siguientes, que sube hacia la recta punteada y igual a 1, la suma de la serie. Cada escalón de la derecha mide lo mismo que la barra de la izquierda.">
+<defs><marker id="m04d2-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d2-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">UNA SERIE SON DOS SUCESIONES: LOS TÉRMINOS aₙ Y LAS SUMAS PARCIALES Sₙ</text>
+<path d="M50.0 260.0 L348.0 260.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d2-mut)"/>
+<path d="M50.0 260.0 L50.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d2-mut)"/>
+<path d="M76.4 257.0 L76.4 263.0" class="ln"/>
+<text x="76.4" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M181.8 257.0 L181.8 263.0" class="ln"/>
+<text x="181.8" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M313.6 257.0 L313.6 263.0" class="ln"/>
+<text x="313.6" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<path d="M47.0 164.5 L53.0 164.5" class="ln"/>
+<text x="44.0" y="168.5" class="t t-s t-mono t-m" text-anchor="end">0,5</text>
+<path d="M47.0 69.1 L53.0 69.1" class="ln"/>
+<text x="44.0" y="73.1" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="340.0" y="252.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="58.0" y="48.0" class="t t-s t-m">aₙ = 1/2ⁿ</text>
+<rect x="68.4" y="164.5" width="16.0" height="95.5" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="94.7" y="212.3" width="16.0" height="47.7" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="121.1" y="236.1" width="16.0" height="23.9" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="147.5" y="248.1" width="16.0" height="11.9" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="173.8" y="254.0" width="16.0" height="6.0" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="200.2" y="257.0" width="16.0" height="3.0" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="226.5" y="258.5" width="16.0" height="1.5" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="252.9" y="259.3" width="16.0" height="0.7" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="279.3" y="259.6" width="16.0" height="0.4" class="" style="fill:var(--accent);opacity:.8"/>
+<rect x="305.6" y="259.8" width="16.0" height="0.2" class="" style="fill:var(--accent);opacity:.8"/>
+<path d="M430.0 260.0 L728.0 260.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d2-mut)"/>
+<path d="M430.0 260.0 L430.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d2-mut)"/>
+<path d="M456.4 257.0 L456.4 263.0" class="ln"/>
+<text x="456.4" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M561.8 257.0 L561.8 263.0" class="ln"/>
+<text x="561.8" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M693.6 257.0 L693.6 263.0" class="ln"/>
+<text x="693.6" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<path d="M427.0 164.5 L433.0 164.5" class="ln"/>
+<text x="424.0" y="168.5" class="t t-s t-mono t-m" text-anchor="end">0,5</text>
+<path d="M427.0 69.1 L433.0 69.1" class="ln"/>
+<text x="424.0" y="73.1" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="720.0" y="252.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="438.0" y="48.0" class="t t-s t-m">Sₙ = a₁ + … + aₙ</text>
+<path d="M430.0 69.1 L720.0 69.1" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="456.4" cy="164.5" r="3.6" style="fill:var(--warm)"/>
+<circle cx="482.7" cy="116.8" r="3.6" style="fill:var(--warm)"/>
+<circle cx="509.1" cy="93.0" r="3.6" style="fill:var(--warm)"/>
+<circle cx="535.5" cy="81.0" r="3.6" style="fill:var(--warm)"/>
+<circle cx="561.8" cy="75.1" r="3.6" style="fill:var(--warm)"/>
+<circle cx="588.2" cy="72.1" r="3.6" style="fill:var(--warm)"/>
+<circle cx="614.5" cy="70.6" r="3.6" style="fill:var(--warm)"/>
+<circle cx="640.9" cy="69.8" r="3.6" style="fill:var(--warm)"/>
+<circle cx="667.3" cy="69.5" r="3.6" style="fill:var(--warm)"/>
+<circle cx="693.6" cy="69.3" r="3.6" style="fill:var(--warm)"/>
+<path d="M443.2 164.5 L469.5 164.5 L469.5 116.8 L495.9 116.8 L495.9 93.0 L522.3 93.0 L522.3 81.0 L548.6 81.0 L548.6 75.1 L575.0 75.1 L575.0 72.1 L601.4 72.1 L601.4 70.6 L627.7 70.6 L627.7 69.8 L654.1 69.8 L654.1 69.5 L680.5 69.5 L680.5 69.3 L706.8 69.3" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<text x="208.2" y="145.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">aₙ → 0</text>
+<text x="588.2" y="141.6" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Sₙ → 1 = suma de la serie</text>
+<text x="380.0" y="296.0" class="t t-s t-m" text-anchor="middle">La serie converge si converge (Sₙ), no si (aₙ) tiende a 0: son preguntas distintas.</text>
+</svg></div><figcaption><b>Términos y sumas parciales.</b> Para <span class="math">\sum1/2^n</span>: a la izquierda, las barras de los términos <span class="math">a_n</span>, que tienden a <span class="math">0</span>; a la derecha, la escalera de las sumas <span class="math">S_n</span>, que tiende a <span class="math">1</span>. Cada escalón de la derecha mide lo que la barra de la izquierda.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="s04-ej-grandi"><p class="enunciado-t"><b>Ejemplo 4.2</b> <span class="nombre">(1 − 1 + 1 − 1 + …)</span></p><p>Las sumas parciales son <span class="math">1,0,1,0,\dots</span>, que no convergen: la serie diverge. Agrupar de dos maneras distintas parece dar dos sumas, <span class="math">(1-1)+(1-1)+\dots=0</span> y <span class="math">1+(-1+1)+(-1+1)+\dots=1</span>. Las dos agrupaciones son series distintas, cuyas sumas parciales son subsucesiones de <span class="math">(S_n)</span>; que una sucesión tenga subsucesiones con límites distintos es justamente la señal de que no converge (<a href="03-cauchy-y-limites-superiores.html">cap. 3</a>). Esta serie se llama <b>serie de Grandi</b> (<i>Grandi's series</i>) y discutirla ocupó a matemáticos del siglo XVIII.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Suma términos uno a uno de la geométrica y de la armónica y mira la suma parcial estabilizarse o seguir subiendo</h3></div><p class="hint">Suma términos de a uno, de a diez o de a cien, o mueve el deslizador hasta <span class="math">10\,000</span>. La curva azul son las sumas de <span class="math">1+\tfrac12+\tfrac14+\dots</span> y la naranja las de <span class="math">1+\tfrac12+\tfrac13+\dots</span>; las punteadas son <span class="math">y=2</span> y <span class="math">y=\ln n+\gamma</span>. Con la casilla, el eje <span class="math">n</span> pasa a escala logarítmica. La lectura da el último término sumado de cada serie y cuánto le falta a cada una.</p><div class="ctls">
+  <label class="ctl">Términos sumados n = <output id="s4a-n-o"></output>
+    <input id="s4a-n" type="range" min="1" max="10000" step="1" value="1"></label>
+  <label class="ctl"><span><input id="s4a-log" type="checkbox"> Eje n logarítmico</span></label>
+</div>
+<div class="btns"><button type="button" id="s4a-1" class="primary">Sumar un término</button><button type="button" id="s4a-10">Sumar 10</button><button type="button" id="s4a-100">Sumar 100</button><button type="button" id="s4a-0">Reiniciar</button></div>
+<canvas id="s4a-cv" role="img" aria-label="Gráfica de las sumas parciales de dos series en función del número de términos n. En azul, la geométrica 1 más un medio más un cuarto y siguientes, que sube rápido y se aplana en la recta punteada y igual a 2. En naranja, la armónica 1 más un medio más un tercio y siguientes, que sigue subiendo despacio sin detenerse, cerca de la curva logaritmo de n más gamma."></canvas>
+<p class="hint">Los términos de las dos series se achican. Mira la diferencia: la azul deja de moverse en unos 20 términos; la naranja sigue subiendo aunque sumes miles.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>geométrica 1 + 1/2 + 1/4 + …</span><span><i style="background:var(--warm)"></i>armónica 1 + 1/2 + 1/3 + …</span><span><i style="background:var(--muted)"></i>2 y ln n + γ (punteadas)</span></div>
+<div class="readout texto" id="s4a-out" aria-live="polite"></div></div><div class="prose"><p>En la computadora, las sumas parciales salen de una sola operación: <code>numpy.cumsum</code> devuelve el vector de todas las <span class="math">S_n</span> a partir del vector de los <span class="math">a_n</span>. En SymPy, <code>Sum(a, (n, 1, oo))</code> representa la serie; <code>.doit()</code> intenta sumarla y <code>.is_convergent()</code> intenta decidir si converge. Así, <code>Sum(1/(n*(n+1)), (n, 1, oo)).doit()</code> devuelve <code>1</code> y <code>Sum(1/n, (n, 1, oo)).is_convergent()</code> devuelve <code>False</code>.</p></div></section>
+<section><h2>La serie geométrica y su fórmula</h2><div class="prose"><p>La serie de Zenón es un caso de la más importante de todas. Como su fórmula se escribe mejor desde el exponente <span class="math">0</span>, sus índices empiezan en <span class="math">n=0</span>.</p></div><div class="enunciado enunciado-proposicion" id="s04-geom"><p class="enunciado-t"><b>Proposición 4.3</b> <span class="nombre">(serie geométrica)</span></p><p>Para <span class="math">r</span> real, la <b>serie geométrica</b> (<i>geometric series</i>) <span class="math">\sum_{n=0}^{\infty}r^n=1+r+r^2+\dots</span> converge si y solo si <span class="math">|r|&lt;1</span>, y en ese caso</p><div class="math-display" id="eq:s04-geom">\sum_{n=0}^{\infty}r^n=\frac{1}{1-r},\qquad R_N=\sum_{n=N+1}^{\infty}r^n=\frac{r^{N+1}}{1-r}.\tag{4.2}</div></div><div class="prose"><p>La idea: multiplicar la suma parcial por <span class="math">r</span> la corre un lugar, y al restar se cancela todo salvo dos términos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-geom">Proposición 4.3</a></summary><p>Sea <span class="math">S_N=1+r+\dots+r^N</span>. Entonces <span class="math">rS_N=r+r^2+\dots+r^{N+1}</span>, y restando, <span class="math">(1-r)S_N=1-r^{N+1}</span>. Si <span class="math">r\ne1</span>,</p><div class="math-display">S_N=\frac{1-r^{N+1}}{1-r}.</div><p>Si <span class="math">|r|&lt;1</span>, <span class="math">r^{N+1}\to0</span> (<a href="01-sucesiones-y-limite.html">cap. 1</a>) y <span class="math">S_N\to\frac1{1-r}</span>; el resto es <span class="math">\frac1{1-r}-S_N=\frac{r^{N+1}}{1-r}</span>. Si <span class="math">r=1</span>, <span class="math">S_N=N+1\to\infty</span>. Si <span class="math">|r|&gt;1</span>, <span class="math">|r^{N+1}|\to\infty</span> y <span class="math">(S_N)</span> no está acotada. Si <span class="math">r=-1</span>, <span class="math">S_N</span> alterna entre <span class="math">1</span> y <span class="math">0</span>. En los tres últimos casos la serie diverge. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con un primer término <span class="math">a</span>, <span class="math">\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}</span>: <b>primer término sobre uno menos la razón</b>.</p></div><div class="enunciado enunciado-ejemplo" id="s04-ej-decimales"><p class="enunciado-t"><b>Ejemplo 4.4</b> <span class="nombre">(0,999… = 1 y los decimales periódicos)</span></p><p><span class="math">0{,}999\ldots=\frac9{10}+\frac9{100}+\dots=\dfrac{9/10}{1-1/10}=1</span>. No es «casi 1»: el decimal infinito es, por definición, la suma de la serie, y la suma es exactamente <span class="math">1</span>. Del mismo modo, <span class="math">0{,}272727\ldots=\dfrac{27/100}{1-1/100}=\dfrac{27}{99}=\dfrac{3}{11}</span>: todo decimal periódico es una fracción (<a href="https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html" target="_blank" rel="noopener">Sistemas numéricos</a>).</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Un cuadrado de lado 1 dividido en cuatro. El cuarto de abajo a la izquierda está pintado de azul, y sus dos vecinos, de gris claro. El cuarto de arriba a la derecha se vuelve a dividir del mismo modo, y así sucesivamente hacia la esquina. En cada nivel, una de tres piezas iguales es azul. A la derecha, la cuenta: un cuarto más un dieciseisavo más un sesenta y cuatroavo y siguientes es igual a un tercio, porque lo azul es un tercio de cada forma de L y las L llenan el cuadrado.">
+<defs><marker id="m04d3-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d3-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">UNA DEMOSTRACIÓN SIN PALABRAS: 1/4 + 1/16 + 1/64 + … = 1/3</text>
+<rect x="60.0" y="185.0" width="135.0" height="135.0" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="60.0" y="50.0" width="135.0" height="135.0" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="195.0" y="185.0" width="135.0" height="135.0" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<text x="127.5" y="257.5" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--card)">1/4</text>
+<rect x="195.0" y="117.5" width="67.5" height="67.5" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="195.0" y="50.0" width="67.5" height="67.5" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="262.5" y="117.5" width="67.5" height="67.5" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<text x="228.8" y="156.2" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--card)">1/16</text>
+<rect x="262.5" y="83.8" width="33.8" height="33.8" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="262.5" y="50.0" width="33.8" height="33.8" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="296.2" y="83.8" width="33.8" height="33.8" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="296.2" y="66.9" width="16.9" height="16.9" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="296.2" y="50.0" width="16.9" height="16.9" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="313.1" y="66.9" width="16.9" height="16.9" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="313.1" y="58.4" width="8.4" height="8.4" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="313.1" y="50.0" width="8.4" height="8.4" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="321.6" y="58.4" width="8.4" height="8.4" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="321.6" y="54.2" width="4.2" height="4.2" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="321.6" y="50.0" width="4.2" height="4.2" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="325.8" y="54.2" width="4.2" height="4.2" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="325.8" y="52.1" width="2.1" height="2.1" class="" style="fill:var(--accent);opacity:.8;stroke:var(--card);stroke-width:1"/>
+<rect x="325.8" y="50.0" width="2.1" height="2.1" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="327.9" y="52.1" width="2.1" height="2.1" class="" style="fill:var(--line);stroke:var(--card);stroke-width:1"/>
+<rect x="60.0" y="50.0" width="270.0" height="270.0" class="" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="390.0" y="80.0" width="340.0" height="210.0" rx="10" class="caja"/>
+<text x="560.0" y="112.0" class="t t-s" text-anchor="middle">Cada forma de L tiene tres piezas iguales</text>
+<text x="560.0" y="132.0" class="t t-s" text-anchor="middle">y una sola es azul.</text>
+<text x="560.0" y="168.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">1/4 + 1/16 + 1/64 + … = 1/3</text>
+<text x="560.0" y="202.0" class="t t-s t-mono" text-anchor="middle">con la fórmula: (1/4)/(1 − 1/4) = 1/3</text>
+<text x="560.0" y="236.0" class="t t-s t-m" text-anchor="middle">las L llenan el cuadrado salvo un punto,</text>
+<text x="560.0" y="254.0" class="t t-s t-m" text-anchor="middle">la esquina, que no tiene área</text>
+</svg></div><figcaption><b><span class="math">\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\tfrac13</span> sin palabras.</b> El cuadrado se divide en cuatro; el cuarto de abajo a la izquierda es azul y el de arriba a la derecha se vuelve a dividir igual. Cada forma de L tiene tres piezas iguales y una sola es azul: lo azul es un tercio del cuadrado.</figcaption></figure><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Arriba, la gráfica de 1 sobre 1 menos r para r entre menos 1 y 1, que vale 1 en r igual a 0 y crece sin límite cerca de r igual a 1. Abajo, la recta de la razón r con tres zonas: r menor o igual que menos 1, en naranja, la serie oscila y no converge; entre menos 1 y 1, en verde, converge a 1 sobre 1 menos r; r mayor o igual que 1, en naranja, diverge a infinito. Marcas con ejemplos: r igual a menos 1/2 da 2/3; r igual a 1/2 da 2; r igual a 0,9 da 10; r igual a menos 1 da sumas 1, 0, 1, 0.">
+<defs><marker id="m04d4-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d4-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><clipPath id="m04d4-c1"><rect x="230.0" y="40.0" width="300.0" height="170.0"/></clipPath></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">LA GEOMÉTRICA 1 + r + r² + …: TODO DEPENDE DE |r|</text>
+<path d="M80.0 210.0 L688.0 210.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d4-mut)"/>
+<path d="M80.0 210.0 L80.0 32.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d4-mut)"/>
+<path d="M77.0 193.8 L83.0 193.8" class="ln"/>
+<text x="74.0" y="197.8" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M77.0 177.6 L83.0 177.6" class="ln"/>
+<text x="74.0" y="181.6" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M77.0 48.1 L83.0 48.1" class="ln"/>
+<text x="74.0" y="52.1" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="88.0" y="38.0" class="t t-s t-m">1/(1 − r)</text>
+<path d="M230.1 201.9 L231.7 201.9 L233.1 201.8 L234.7 201.8 L236.1 201.7 L237.7 201.7 L239.1 201.7 L240.7 201.6 L242.2 201.6 L243.7 201.5 L245.2 201.5 L246.7 201.4 L248.2 201.4 L249.7 201.3 L251.2 201.3 L252.7 201.2 L254.2 201.2 L255.7 201.1 L257.1 201.1 L258.6 201.1 L260.1 201.0 L261.6 200.9 L263.1 200.9 L264.6 200.8 L266.1 200.8 L267.6 200.7 L269.1 200.7 L270.6 200.6 L272.2 200.6 L273.6 200.5 L275.1 200.5 L276.6 200.4 L278.1 200.4 L279.6 200.3 L281.1 200.2 L282.6 200.2 L284.1 200.1 L285.6 200.1 L287.1 200.0 L288.6 199.9 L290.1 199.9 L291.6 199.8 L293.1 199.7 L294.6 199.7 L296.1 199.6 L297.6 199.5 L299.1 199.5 L300.6 199.4 L302.1 199.3 L303.6 199.3 L305.1 199.2 L306.6 199.1 L308.1 199.1 L309.7 199.0 L311.1 198.9 L312.7 198.8 L314.1 198.7 L315.7 198.7 L317.1 198.6 L318.6 198.5 L320.1 198.4 L321.6 198.3 L323.1 198.3 L324.6 198.2 L326.1 198.1 L327.6 198.0 L329.1 197.9 L330.6 197.8 L332.1 197.7 L333.6 197.6 L335.1 197.5 L336.6 197.4 L338.2 197.3 L339.6 197.2 L341.2 197.1 L342.6 197.0 L344.2 196.9 L345.6 196.8 L347.2 196.7 L348.6 196.6 L350.2 196.5 L351.6 196.4 L353.2 196.3 L354.6 196.2 L356.1 196.0 L357.6 195.9 L359.1 195.8 L360.6 195.7 L362.1 195.5 L363.6 195.4 L365.1 195.3 L366.6 195.1 L368.2 195.0 L369.7 194.9 L371.2 194.7 L372.7 194.6 L374.1 194.4 L375.7 194.3 L377.1 194.1 L378.7 194.0 L380.1 193.8 L381.7 193.6 L383.1 193.5 L384.7 193.3 L386.1 193.1 L387.7 192.9 L389.1 192.8 L390.7 192.6 L392.1 192.4 L393.7 192.2 L395.1 192.0 L396.7 191.8 L398.1 191.6 L399.7 191.4 L401.1 191.2 L402.7 190.9 L404.1 190.7 L405.6 190.5 L407.2 190.2 L408.6 190.0 L410.2 189.7 L411.6 189.5 L413.2 189.2 L414.6 188.9 L416.2 188.7 L417.6 188.4 L419.2 188.1 L420.6 187.8 L422.2 187.5 L423.6 187.2 L425.2 186.8 L426.6 186.5 L428.2 186.2 L429.6 185.8 L431.2 185.4 L432.6 185.1 L434.2 184.7 L435.6 184.3 L437.2 183.8 L438.6 183.4 L440.2 183.0 L441.6 182.5 L443.1 182.0 L444.7 181.5 L446.1 181.0 L447.7 180.5 L449.1 180.0 L450.7 179.4 L452.1 178.8 L453.7 178.2 L455.1 177.6 L456.7 176.9 L458.1 176.2 L459.7 175.5 L461.1 174.7 L462.7 173.9 L464.1 173.1 L465.7 172.3 L467.1 171.4 L468.7 170.4 L470.1 169.4 L471.7 168.4 L473.1 167.3 L474.7 166.1 L476.1 164.9 L477.7 163.6 L479.1 162.2 L480.6 160.8 L482.2 159.2 L483.6 157.6 L485.2 155.9 L486.6 154.0 L488.2 152.0 L489.6 149.8 L491.2 147.5 L492.6 145.0 L494.2 142.3 L495.6 139.3 L497.2 136.1 L498.6 132.5 L500.2 128.6 L501.6 124.3 L503.2 119.6 L504.6 114.2 L506.2 108.2 L507.6 101.3 L509.2 93.5 L510.6 84.5 L512.2 73.9 L513.6 61.5 L515.2 46.5 L516.6 28.1 L518.1 5.1 L519.7 -24.6 L521.1 -64.4 L522.7 -120.4" class="ln" style="stroke:var(--good);stroke-width:2.4;fill:none" clip-path="url(#m04d4-c1)"/>
+<path d="M305.0 210.0 L305.0 199.2" class="ln ln-d"/>
+<circle cx="305.0" cy="199.2" r="4" style="fill:var(--good)"/>
+<path d="M455.0 210.0 L455.0 177.6" class="ln ln-d"/>
+<circle cx="455.0" cy="177.6" r="4" style="fill:var(--good)"/>
+<path d="M515.0 210.0 L515.0 48.1" class="ln ln-d"/>
+<circle cx="515.0" cy="48.1" r="4" style="fill:var(--good)"/>
+<text x="305.0" y="189.2" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">2/3</text>
+<text x="447.0" y="169.6" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--good)">2</text>
+<text x="507.0" y="52.1" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--good)">10</text>
+<rect x="80.0" y="238.0" width="150.0" height="24.0" style="fill:var(--warm);opacity:0.22"/>
+<rect x="230.0" y="238.0" width="300.0" height="24.0" style="fill:var(--good);opacity:0.22"/>
+<rect x="530.0" y="238.0" width="150.0" height="24.0" style="fill:var(--warm);opacity:0.22"/>
+<path d="M70.0 250.0 L700.0 250.0" class="ln" style="stroke-width:1.3" marker-end="url(#m04d4-mut)"/>
+<path d="M80.0 245.0 L80.0 255.0" class="ln"/>
+<text x="80.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M230.0 245.0 L230.0 255.0" class="ln"/>
+<text x="230.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M305.0 245.0 L305.0 255.0" class="ln"/>
+<text x="305.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">−0,5</text>
+<path d="M380.0 245.0 L380.0 255.0" class="ln"/>
+<text x="380.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M455.0 245.0 L455.0 255.0" class="ln"/>
+<text x="455.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">0,5</text>
+<path d="M530.0 245.0 L530.0 255.0" class="ln"/>
+<text x="530.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M680.0 245.0 L680.0 255.0" class="ln"/>
+<text x="680.0" y="276.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="705.0" y="254.0" class="t t-s t-m">r</text>
+<text x="155.0" y="300.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">oscila o crece: no converge</text>
+<text x="380.0" y="300.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">|r| &lt; 1: converge a 1/(1 − r)</text>
+<text x="605.0" y="300.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">diverge a +∞</text>
+<text x="234.0" y="232.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">r = −1: 1, 0, 1, 0, …</text>
+</svg></div><figcaption><b>Todo depende de <span class="math">|r|</span>.</b> Arriba, la suma <span class="math">1/(1-r)</span> en el tramo donde existe, con los valores en <span class="math">r=-\tfrac12</span> (<span class="math">\tfrac23</span>), <span class="math">r=\tfrac12</span> (<span class="math">2</span>) y <span class="math">r=0{,}9</span> (<span class="math">10</span>). Abajo, el eje de la razón: verde entre <span class="math">-1</span> y <span class="math">1</span>, donde converge; naranja afuera, donde diverge u oscila.</figcaption></figure><div class="prose"><p><b>¿Cuántos términos para cada decimal?</b> El resto <a class="ref" href="#eq:s04-geom">(4.2)</a> responde de manera exacta. Con <span class="math">r=\tfrac12</span>, el resto después de sumar hasta <span class="math">r^N</span> es <span class="math">2^{-N}</span>; para seis decimales, <span class="math">|R_N|&lt;0{,}5\cdot10^{-6}</span>, basta <span class="math">N=21</span>: 22 términos. Cada decimal cuesta <span class="math">\log_2 10\approx3{,}3</span> términos. Con <span class="math">r=0{,}9</span> el resto es <span class="math">10\cdot0{,}9^{N+1}</span>, y hacen falta 160 términos: unos 22 por decimal. Cuanto más cerca de <span class="math">1</span> está <span class="math">|r|</span>, más cara es cada cifra, pero el costo por cifra es siempre el mismo número de términos. Esa es la marca de una serie geométrica, y el <a href="05-criterios-de-convergencia.html">cap. 5</a> la usa como regla de medir.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve la razón r de la serie geométrica y mira cuándo converge y a qué valor</h3></div><p class="hint">Mueve la razón <span class="math">r</span> entre <span class="math">-1{,}5</span> y <span class="math">1{,}5</span>, o usa los botones, y elige hasta qué potencia sumar. La gráfica muestra las sumas parciales <span class="math">S_N</span> y, si <span class="math">|r|&lt;1</span>, la suma <span class="math">1/(1-r)</span> punteada; la barra de abajo marca dónde cae <span class="math">r</span>. La lectura da <span class="math">S_N</span>, la fórmula cerrada, el resto y cuántos términos hacen falta para seis decimales.</p><div class="ctls">
+  <label class="ctl">Razón r = <output id="s4b-r-o"></output>
+    <input id="s4b-r" type="range" min="-1.5" max="1.5" step="0.01" value="0.5"></label>
+  <label class="ctl">Términos sumados: n = 0 hasta N = <output id="s4b-n-o"></output>
+    <input id="s4b-n" type="range" min="0" max="60" step="1" value="10"></label>
+</div>
+<div class="btns"><button type="button" class="primary" data-r="0.5">r = 1/2</button><button type="button" data-r="-0.5">r = −1/2</button><button type="button" data-r="0.9">r = 0,9</button><button type="button" data-r="-1">r = −1</button><button type="button" data-r="1.1">r = 1,1</button></div>
+<canvas id="s4b-cv" role="img" aria-label="Gráfica de las sumas parciales S N de la serie geométrica 1 más r más r cuadrado y siguientes, para N de 0 al valor elegido, como puntos unidos. Si el valor absoluto de r es menor que 1, una recta verde punteada marca la suma 1 sobre 1 menos r y los puntos se acercan a ella. Debajo, una barra con la recta de las razones y la zona verde de convergencia entre menos 1 y 1, con una marca en el r elegido."></canvas>
+<p class="hint">Con r negativo las sumas saltan de un lado al otro de la suma; con r cerca de 1 llegan, pero tarde; con |r| ≥ 1 no llegan a ningún lado.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>sumas parciales S_N</span><span><i style="background:var(--good)"></i>suma 1/(1 − r)</span><span><i style="background:var(--warm)"></i>|r| ≥ 1: no converge</span></div>
+<div class="readout texto" id="s4b-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Perpetuidades, préstamos y fractales.</b> Un pago de <span class="math">C</span> al final de cada año, para siempre, con una tasa de interés <span class="math">i</span>, vale hoy <span class="math">\sum_{n\ge1}\frac{C}{(1+i)^n}=\frac{C}{i}</span>: es una geométrica de razón <span class="math">\frac1{1+i}</span>, y es la fórmula de la <b>perpetuidad</b> (<i>perpetuity</i>) que usan los bancos para valorar bonos sin vencimiento. Las cuotas de un préstamo salen de la suma geométrica finita. Las anualidades se estudian en <a href="https://aaramirez.github.io/mate-matematica-financiera/temario.html" target="_blank" rel="noopener">Matemática financiera</a>. En computación gráfica, el perímetro y el área de los fractales como el copo de Koch se calculan con series geométricas: el área converge y el perímetro, de razón <span class="math">\tfrac43</span>, no.</p></div></section>
+<section><h2>Series telescópicas</h2><div class="prose"><p>Hay pocas series cuyas sumas parciales tienen fórmula cerrada. Las geométricas son una familia; las telescópicas, la otra.</p></div><div class="enunciado enunciado-proposicion" id="s04-telesc"><p class="enunciado-t"><b>Proposición 4.5</b> <span class="nombre">(serie telescópica)</span></p><p>Si <span class="math">a_n=b_n-b_{n+1}</span> para una sucesión <span class="math">(b_n)</span>, entonces <span class="math">S_n=b_1-b_{n+1}</span>. La <b>serie telescópica</b> (<i>telescoping series</i>) <span class="math">\sum a_n</span> converge si y solo si <span class="math">(b_n)</span> converge, y en ese caso</p><div class="math-display" id="eq:s04-telesc">\sum_{n=1}^{\infty}(b_n-b_{n+1})=b_1-\lim_{n\to\infty}b_n .\tag{4.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-telesc">Proposición 4.5</a></summary><p><span class="math">S_n=(b_1-b_2)+(b_2-b_3)+\dots+(b_n-b_{n+1})</span>. Cada <span class="math">-b_{k+1}</span> se cancela con el <span class="math">+b_{k+1}</span> del paréntesis siguiente, y quedan <span class="math">b_1-b_{n+1}</span>. Entonces <span class="math">(S_n)</span> converge si y solo si <span class="math">(b_{n+1})</span> converge, y el límite es <span class="math">b_1-\lim b_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El nombre viene del catalejo plegable: los tubos se meten uno dentro de otro y del largo total queda solo el primero.</p></div><div class="enunciado enunciado-ejemplo" id="s04-ej-mengoli"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(1/(n(n + 1)))</span></p><p>Como <span class="math">\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}</span>, con <span class="math">b_n=\frac1n\to0</span>:</p><div class="math-display">\frac1{1\cdot2}+\frac1{2\cdot3}+\frac1{3\cdot4}+\dots=1,\qquad R_n=\frac1{n+1}.</div><p>El resto es mucho más lento que el de una geométrica: para seis decimales, <span class="math">\frac1{n+1}&lt;0{,}5\cdot10^{-6}</span> exige <span class="math">n=2\,000\,000</span> términos, y cada decimal más multiplica por <span class="math">10</span> el trabajo. Pietro Mengoli trató sumas como esta en 1650, y Leibniz usó la misma cancelación en 1672 para sumar los inversos de los números triangulares.</p></div><div class="enunciado enunciado-ejemplo" id="s04-ej-log"><p class="enunciado-t"><b>Ejemplo 4.7</b> <span class="nombre">(una telescópica que diverge)</span></p><p><span class="math">\ln\!\left(1+\frac1n\right)=\ln(n+1)-\ln n</span>, con <span class="math">b_n=-\ln n</span>. Entonces <span class="math">S_n=\ln(n+1)\to\infty</span>: la serie diverge, aunque sus términos tienden a <span class="math">0</span>. Es la primera de varias series de este capítulo con esa propiedad.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="La suma de los primeros cuatro términos de la serie de 1 sobre n por n más 1, escrita como paréntesis: 1 menos un medio, más un medio menos un tercio, más un tercio menos un cuarto, más un cuarto menos un quinto. Arcos verdes unen cada menos un medio con el más un medio siguiente, y lo mismo con un tercio y un cuarto: se cancelan. Solo quedan el primer término, 1, y el último, menos un quinto: S 4 igual a 4 quintos. Debajo, la regla general: S N igual a b 1 menos b N más 1, y la suma es b 1 menos el límite de b n.">
+<defs><marker id="m04d5-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d5-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d5-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">TELESCÓPICA: CADA TÉRMINO SE CANCELA CON EL SIGUIENTE</text>
+<text x="60.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--accent)">(1</text>
+<text x="130.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">− 1/2)</text>
+<text x="220.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">+ (1/2</text>
+<text x="310.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">− 1/3)</text>
+<text x="400.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">+ (1/3</text>
+<text x="490.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">− 1/4)</text>
+<text x="580.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">+ (1/4</text>
+<text x="660.0" y="110.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">− 1/5)</text>
+<path d="M130 90 Q175 50 220 90" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none"/>
+<text x="175.0" y="62.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">se cancelan</text>
+<path d="M102.0 106.0 L158.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<path d="M192.0 106.0 L248.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<path d="M310 90 Q355 50 400 90" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none"/>
+<text x="355.0" y="62.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">se cancelan</text>
+<path d="M282.0 106.0 L338.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<path d="M372.0 106.0 L428.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<path d="M490 90 Q535 50 580 90" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none"/>
+<text x="535.0" y="62.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">se cancelan</text>
+<path d="M462.0 106.0 L518.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<path d="M552.0 106.0 L608.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="160.0" class="t t-mono t-b" text-anchor="middle">S₄ = 1 − 1/5 = 4/5</text>
+<rect x="110.0" y="186.0" width="540.0" height="92.0" rx="10" class="caja"/>
+<text x="380.0" y="212.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">Si aₙ = bₙ − bₙ₊₁, entonces Sₙ = b₁ − bₙ₊₁</text>
+<text x="380.0" y="238.0" class="t t-s" text-anchor="middle">la serie converge si y solo si (bₙ) converge, y suma b₁ − lim bₙ</text>
+<text x="380.0" y="262.0" class="t t-s t-mono" text-anchor="middle">con bₙ = 1/n: suma 1 − 0 = 1</text>
+</svg></div><figcaption><b>La cancelación.</b> <span class="math">S_4</span> de <span class="math">\sum\frac1{n(n+1)}</span> escrita con paréntesis: los arcos verdes unen cada <span class="math">-\tfrac12</span> con el <span class="math">+\tfrac12</span> siguiente, y lo mismo con <span class="math">\tfrac13</span> y <span class="math">\tfrac14</span>. Solo sobreviven el primero y el último: <span class="math">S_4=1-\tfrac15</span>.</figcaption></figure><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Telescópica: mira cancelarse término a término 1/n − 1/(n + 1) hasta quedar solo el primero y el último</h3></div><p class="hint">Elige la serie y cuántos términos escribir, y cancela los pares de a uno o todos juntos. La tira muestra la suma con paréntesis: lo cancelado queda tachado en verde, y lo que sobrevive, en naranja. La gráfica muestra las sumas parciales <span class="math">S_n=b_1-b_{n+1}</span> para <span class="math">n</span> hasta <span class="math">40</span>. Compara <span class="math">\frac1n-\frac1{n+1}</span>, que suma <span class="math">1</span>, con <span class="math">\ln(n+1)-\ln n</span>, que no suma nada.</p><div class="ctls">
+  <label class="ctl">Serie telescópica aₙ = bₙ − bₙ₊₁
+    <select id="s4d-suc">
+      <option value="0">1/(n(n + 1)) = 1/n − 1/(n + 1)</option>
+      <option value="1">1/√n − 1/√(n + 1)</option>
+      <option value="2">ln(1 + 1/n) = ln(n + 1) − ln n</option>
+    </select></label>
+  <label class="ctl">Términos N = <output id="s4d-n-o"></output>
+    <input id="s4d-n" type="range" min="1" max="8" step="1" value="5"></label>
+</div>
+<div class="btns"><button type="button" id="s4d-can" class="primary">Cancelar el siguiente par</button><button type="button" id="s4d-todo">Cancelar todo</button><button type="button" id="s4d-des">Deshacer</button></div>
+<div class="s4d-tira" id="s4d-tira" aria-live="polite"></div>
+<canvas id="s4d-cv" role="img" aria-label="Gráfica de las sumas parciales S N de la serie telescópica elegida para N de 1 a 40, puntos azules; el punto del N elegido se resalta. Si la serie converge, una recta verde punteada marca la suma b 1 menos el límite de b n."></canvas>
+<p class="hint">Cada paréntesis le resta al siguiente exactamente lo que este le suma. Después de cancelar, solo quedan el primer bₙ y el último.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>Sₙ = b₁ − bₙ₊₁</span><span><i style="background:var(--good)"></i>suma de la serie</span><span><i style="background:var(--warm)"></i>lo que no se cancela</span></div>
+<div class="readout texto" id="s4d-out" aria-live="polite"></div>
+<style>
+[id="04-lab-4"] .s4d-tira{font-family:var(--f-mono);font-size:.92rem;line-height:2;background:var(--paper);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+[id="04-lab-4"] .s4d-tira .s4d-x{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:2px}
+[id="04-lab-4"] .s4d-tira .s4d-q{color:var(--warm);font-weight:700}
+[id="04-lab-4"] .s4d-tira .s4d-t{white-space:nowrap}
+</style></div><div class="prose"><p>Las telescópicas sirven también para <b>acotar</b>. Como <span class="math">\frac1{k^2}&lt;\frac1{k(k-1)}</span> para <span class="math">k\ge2</span>, las sumas de <span class="math">\sum\frac1{n^2}</span> quedan bajo <span class="math">1+1=2</span>; el <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> usó esa misma cota para probar que convergen, y el <a href="05-criterios-de-convergencia.html">cap. 5</a> convierte la idea en el criterio de comparación.</p></div></section>
+<section><h2>La serie armónica diverge: la demostración de Oresme</h2><div class="prose"><p>La <b>serie armónica</b> (<i>harmonic series</i>) es <span class="math">\sum_{n=1}^{\infty}\frac1n=1+\frac12+\frac13+\dots</span>, y sus sumas parciales se escriben <span class="math">H_n</span>. Sus términos tienden a <span class="math">0</span>, y las sumas crecen tan despacio que una computadora no lo nota: <span class="math">H_{1000}=7{,}49</span> y <span class="math">H_{1\,000\,000}=14{,}39</span>. Sin embargo, diverge.</p></div><div class="enunciado enunciado-teorema" id="s04-armonica"><p class="enunciado-t"><b>Teorema 4.8</b> <span class="nombre">(la serie armónica diverge (Oresme))</span></p><p>Para todo <span class="math">k\ge0</span>, <span class="math">H_{2^k}\ge1+\dfrac k2</span>. En consecuencia, <span class="math">H_n\to\infty</span> y la serie armónica diverge.</p></div><div class="prose"><p>La idea, de Nicole Oresme hacia 1350: agrupar los términos en bloques que se duplican y acotar cada bloque por debajo con su término más chico.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-armonica">Teorema 4.8</a></summary><p>Se agrupa</p><div class="math-display">H_{2^k}=1+\frac12+\left(\frac13+\frac14\right)+\left(\frac15+\dots+\frac18\right)+\dots+\left(\frac1{2^{k-1}+1}+\dots+\frac1{2^k}\right).</div><p>El bloque <span class="math">j</span> (para <span class="math">j=1,\dots,k</span>) tiene los <span class="math">2^{j-1}</span> términos desde <span class="math">\frac1{2^{j-1}+1}</span> hasta <span class="math">\frac1{2^j}</span>, y cada uno es <span class="math">\ge\frac1{2^j}</span>. Así, el bloque suma al menos <span class="math">2^{j-1}\cdot\frac1{2^j}=\frac12</span>, y <span class="math">H_{2^k}\ge1+\frac k2</span>.</p><p>Como <span class="math">(H_n)</span> es creciente y la subsucesión <span class="math">(H_{2^k})</span> no está acotada, <span class="math">(H_n)</span> no está acotada y tiende a <span class="math">\infty</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Barras con los términos 1 sobre n de la serie armónica para n de 1 a 16, agrupadas en bloques de colores: el término 2, luego 3 y 4, luego 5 a 8, luego 9 a 16. Dentro de cada bloque, una línea punteada marca el último término del bloque, el más chico: un cuarto, un octavo, un dieciseisavo. Como todos los términos del bloque son mayores o iguales que ese, y el bloque tiene tantos términos como indica el denominador a la mitad, cada bloque suma al menos un medio. Debajo, la cuenta: H de 2 a la k es mayor o igual que 1 más k medios.">
+<defs><marker id="m04d6-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d6-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">ORESME (HACIA 1350): CADA BLOQUE DE LA ARMÓNICA SUMA AL MENOS 1/2</text>
+<path d="M50.0 250.0 L718.0 250.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d6-mut)"/>
+<path d="M50.0 250.0 L50.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d6-mut)"/>
+<path d="M88.8 247.0 L88.8 253.0" class="ln"/>
+<text x="88.8" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M127.6 247.0 L127.6 253.0" class="ln"/>
+<text x="127.6" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M205.3 247.0 L205.3 253.0" class="ln"/>
+<text x="205.3" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M360.6 247.0 L360.6 253.0" class="ln"/>
+<text x="360.6" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<path d="M671.2 247.0 L671.2 253.0" class="ln"/>
+<text x="671.2" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">16</text>
+<path d="M47.0 154.8 L53.0 154.8" class="ln"/>
+<text x="44.0" y="158.8" class="t t-s t-mono t-m" text-anchor="end">1/2</text>
+<path d="M47.0 59.5 L53.0 59.5" class="ln"/>
+<text x="44.0" y="63.5" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="710.0" y="242.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="58.0" y="48.0" class="t t-s t-m">1/n</text>
+<rect x="73.8" y="59.5" width="30.0" height="190.5" class="" style="fill:var(--muted);opacity:.75"/>
+<rect x="112.6" y="154.8" width="30.0" height="95.2" class="" style="fill:var(--accent);opacity:.75"/>
+<rect x="151.5" y="186.5" width="30.0" height="63.5" class="" style="fill:var(--warm);opacity:.75"/>
+<rect x="190.3" y="202.4" width="30.0" height="47.6" class="" style="fill:var(--warm);opacity:.75"/>
+<rect x="229.1" y="211.9" width="30.0" height="38.1" class="" style="fill:var(--good);opacity:.75"/>
+<rect x="267.9" y="218.3" width="30.0" height="31.7" class="" style="fill:var(--good);opacity:.75"/>
+<rect x="306.8" y="222.8" width="30.0" height="27.2" class="" style="fill:var(--good);opacity:.75"/>
+<rect x="345.6" y="226.2" width="30.0" height="23.8" class="" style="fill:var(--good);opacity:.75"/>
+<rect x="384.4" y="228.8" width="30.0" height="21.2" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="423.2" y="231.0" width="30.0" height="19.0" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="462.1" y="232.7" width="30.0" height="17.3" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="500.9" y="234.1" width="30.0" height="15.9" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="539.7" y="235.3" width="30.0" height="14.7" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="578.5" y="236.4" width="30.0" height="13.6" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="617.4" y="237.3" width="30.0" height="12.7" class="" style="fill:var(--c-tra);opacity:.75"/>
+<rect x="656.2" y="238.1" width="30.0" height="11.9" class="" style="fill:var(--c-tra);opacity:.75"/>
+<path d="M110.6 154.8 L144.6 154.8" class="ln ln-d" style="stroke:var(--ink);stroke-width:1.3"/>
+<text x="127.6" y="146.8" class="t t-s t-mono t-b" text-anchor="middle">= 1/2</text>
+<path d="M149.5 202.4 L222.3 202.4" class="ln ln-d" style="stroke:var(--ink);stroke-width:1.3"/>
+<text x="185.9" y="178.5" class="t t-s t-mono t-b" text-anchor="middle">≥ 2 · 1/4</text>
+<path d="M227.1 226.2 L377.6 226.2" class="ln ln-d" style="stroke:var(--ink);stroke-width:1.3"/>
+<text x="302.4" y="203.9" class="t t-s t-mono t-b" text-anchor="middle">≥ 4 · 1/8</text>
+<path d="M382.4 238.1 L688.2 238.1" class="ln ln-d" style="stroke:var(--ink);stroke-width:1.3"/>
+<text x="535.3" y="220.8" class="t t-s t-mono t-b" text-anchor="middle">≥ 8 · 1/16 = 1/2</text>
+<text x="380.0" y="290.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">H₂ₖ = 1 + 1/2 + (1/3 + 1/4) + (1/5 + … + 1/8) + … ≥ 1 + k/2 → ∞</text>
+<text x="380.0" y="314.0" class="t t-s t-m" text-anchor="middle">la cota crece sin fin, aunque despacio: para pasar de 10 pide 2¹⁸ términos</text>
+</svg></div><figcaption><b>Los bloques de Oresme.</b> Las barras son los términos <span class="math">1/n</span> para <span class="math">n</span> de <span class="math">1</span> a <span class="math">16</span>, con un color por bloque. La punteada de cada bloque marca su término más chico: el bloque tiene tantos términos que, aun reemplazándolos todos por el más chico, suma <span class="math">\tfrac12</span>.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La demostración de Oresme: agrupa los términos de la armónica en bloques que suman al menos 1/2 y mira crecer la cota sin fin</h3></div><p class="hint">Agrega bloques de a uno o anima hasta <span class="math">20</span> bloques (más de un millón de términos). A la izquierda, la suma real de cada bloque con la punteada en <span class="math">\tfrac12</span>: ninguna barra baja de ahí. A la derecha, <span class="math">H_{2^k}</span> real (azul) y la cota <span class="math">1+k/2</span> (naranja). La lectura detalla el último bloque: cuántos términos tiene y por qué suma al menos <span class="math">\tfrac12</span>.</p><div class="ctls">
+  <label class="ctl">Bloques agrupados k = <output id="s4e-k-o"></output>
+    <input id="s4e-k" type="range" min="0" max="20" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="s4e-mas" class="primary">Agregar un bloque</button><button type="button" id="s4e-anim">Animar</button><button type="button" id="s4e-cero">Volver a empezar</button></div>
+<canvas id="s4e-cv" role="img" aria-label="A la izquierda, una barra por bloque de la serie armónica: el bloque j reúne los términos desde 2 a la j menos 1, más 1, hasta 2 a la j. Cada barra mide la suma real del bloque y una línea punteada marca un medio: ninguna barra queda debajo. A la derecha, la suma parcial H de 2 a la k en azul y la cota de Oresme 1 más k medios en naranja, las dos creciendo sin límite."></canvas>
+<p class="hint">Cada bloque tiene el doble de términos que el anterior, y cada término es al menos el último del bloque: por eso ningún bloque baja de 1/2.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>suma de cada bloque</span><span><i style="background:var(--muted)"></i>1/2 (punteada)</span><span><i style="background:var(--accent)"></i>H₂ₖ real</span><span><i style="background:var(--warm)"></i>cota 1 + k/2</span></div>
+<div class="readout texto" id="s4e-out" aria-live="polite"></div></div><div class="prose"><p>La cota de Oresme es generosa: para pasar de <span class="math">10</span> pide <span class="math">2^{18}=262\,144</span> términos, pero bastan <span class="math">12\,367</span>. ¿Qué tan rápido crece entonces <span class="math">H_n</span>? Como <span class="math">\ln n</span>, y la diferencia tiene nombre propio.</p></div><div class="enunciado enunciado-proposicion" id="s04-gamma"><p class="enunciado-t"><b>Proposición 4.9</b> <span class="nombre">(la constante de Euler-Mascheroni)</span></p><p>La sucesión <span class="math">d_n=H_n-\ln n</span> es decreciente y positiva. Por lo tanto converge; su límite es la <b>constante de Euler-Mascheroni</b> (<i>Euler-Mascheroni constant</i>)</p><div class="math-display" id="eq:s04-gamma">\gamma=\lim_{n\to\infty}\left(1+\frac12+\dots+\frac1n-\ln n\right)=0{,}5772156649\ldots\tag{4.4}</div></div><div class="prose"><p>La idea: comparar cada término <span class="math">\frac1k</span> con el logaritmo <span class="math">\ln(k+1)-\ln k</span>, que es casi lo mismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-gamma">Proposición 4.9</a></summary><p>Para <span class="math">x&gt;0</span>, el teorema del valor medio (<a href="https://aaramirez.github.io/mate-calculo/05-valor-medio.html" target="_blank" rel="noopener">Cálculo</a>) aplicado a <span class="math">\ln(1+t)</span> en <span class="math">[0,x]</span> da <span class="math">\ln(1+x)=\frac{x}{1+c}</span> con <span class="math">0&lt;c&lt;x</span>, de donde</p><div class="math-display">\frac{x}{1+x}&lt;\ln(1+x)&lt;x .</div><p><i>Decrece:</i> <span class="math">d_n-d_{n+1}=\ln(n+1)-\ln n-\frac1{n+1}=\ln\!\left(1+\frac1n\right)-\frac1{n+1}&gt;0</span>, por la desigualdad de la izquierda con <span class="math">x=\frac1n</span>, ya que <span class="math">\frac{1/n}{1+1/n}=\frac1{n+1}</span>.</p><p><i>Es positiva:</i> por la desigualdad de la derecha, <span class="math">\ln\!\left(1+\frac1k\right)&lt;\frac1k</span>, y sumando de <span class="math">k=1</span> a <span class="math">n</span> (una telescópica), <span class="math">\ln(n+1)&lt;H_n</span>. Entonces <span class="math">d_n&gt;\ln(n+1)-\ln n&gt;0</span>.</p><p>Una sucesión decreciente y acotada por abajo converge (<a href="02-monotonas-y-el-numero-e.html">cap. 2</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Euler estudió esta constante en 1734 y Lorenzo Mascheroni publicó en 1790 un cálculo con muchas cifras. Así, <span class="math">H_n\approx\ln n+\gamma</span>: con un millón de términos, <span class="math">\ln10^6+\gamma=14{,}3927</span>, y la suma real es <span class="math">14{,}392727</span>. Para que <span class="math">H_n</span> pase de <span class="math">100</span> hacen falta unos <span class="math">e^{100-\gamma}\approx1{,}5\cdot10^{43}</span> términos. Nadie sabe todavía si <span class="math">\gamma</span> es racional o irracional.</p></div><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos gráficas con el eje n en escala logarítmica, de 1 a un millón. A la izquierda, las sumas parciales H n de la armónica, puntos azules, y la curva logaritmo de n más gamma, en naranja: crecen juntas, como una recta en esta escala, y H n llega apenas a 14,39 con un millón de términos. A la derecha, la diferencia H n menos logaritmo de n: baja de 1 en n igual a 1 a 0,626 en n igual a 10, 0,582 en 100, 0,5777 en mil y se aplana sobre la recta punteada gamma igual a 0,5772, la constante de Euler-Mascheroni.">
+<defs><marker id="m04d7-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d7-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d7-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d7-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><clipPath id="m04d7-c1"><rect x="50.0" y="46.0" width="304.0" height="218.0"/></clipPath></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">Hₙ CRECE COMO ln n; LA DIFERENCIA SE ESTABILIZA EN γ = 0,5772…</text>
+<path d="M50.0 260.0 L358.0 260.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d7-mut)"/>
+<path d="M50.0 260.0 L50.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d7-mut)"/>
+<path d="M50.0 257.0 L50.0 263.0" class="ln"/>
+<text x="50.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M150.0 257.0 L150.0 263.0" class="ln"/>
+<text x="150.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10²</text>
+<path d="M250.0 257.0 L250.0 263.0" class="ln"/>
+<text x="250.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10⁴</text>
+<path d="M350.0 257.0 L350.0 263.0" class="ln"/>
+<text x="350.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10⁶</text>
+<path d="M47.0 190.0 L53.0 190.0" class="ln"/>
+<text x="44.0" y="194.0" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<path d="M47.0 120.0 L53.0 120.0" class="ln"/>
+<text x="44.0" y="124.0" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<path d="M47.0 50.0 L53.0 50.0" class="ln"/>
+<text x="44.0" y="54.0" class="t t-s t-mono t-m" text-anchor="end">15</text>
+<text x="350.0" y="252.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="58.0" y="48.0" class="t t-s t-m">Hₙ</text>
+<path d="M50.0 251.9 L55.0 248.7 L60.0 245.5 L65.0 242.2 L70.0 239.0 L75.0 235.8 L80.0 232.6 L85.0 229.4 L90.0 226.1 L95.0 222.9 L100.0 219.7 L105.0 216.5 L110.0 213.2 L115.0 210.0 L120.0 206.8 L125.0 203.6 L130.0 200.3 L135.0 197.1 L140.0 193.9 L145.0 190.7 L150.0 187.4 L155.0 184.2 L160.0 181.0 L165.0 177.8 L170.0 174.6 L175.0 171.3 L180.0 168.1 L185.0 164.9 L190.0 161.7 L195.0 158.4 L200.0 155.2 L205.0 152.0 L210.0 148.8 L215.0 145.5 L220.0 142.3 L225.0 139.1 L230.0 135.9 L235.0 132.6 L240.0 129.4 L245.0 126.2 L250.0 123.0 L255.0 119.8 L260.0 116.5 L265.0 113.3 L270.0 110.1 L275.0 106.9 L280.0 103.6 L285.0 100.4 L290.0 97.2 L295.0 94.0 L300.0 90.7 L305.0 87.5 L310.0 84.3 L315.0 81.1 L320.0 77.8 L325.0 74.6 L330.0 71.4 L335.0 68.2 L340.0 64.9 L345.0 61.7 L350.0 58.5" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none" clip-path="url(#m04d7-c1)"/>
+<circle cx="50.0" cy="246.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="65.1" cy="239.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="73.9" cy="234.3" r="3.8" style="fill:var(--accent)"/>
+<circle cx="84.9" cy="228.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="100.0" cy="219.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="115.1" cy="209.6" r="3.8" style="fill:var(--accent)"/>
+<circle cx="134.9" cy="197.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="150.0" cy="187.4" r="3.8" style="fill:var(--accent)"/>
+<circle cx="200.0" cy="155.2" r="3.8" style="fill:var(--accent)"/>
+<circle cx="250.0" cy="123.0" r="3.8" style="fill:var(--accent)"/>
+<circle cx="300.0" cy="90.7" r="3.8" style="fill:var(--accent)"/>
+<circle cx="350.0" cy="58.5" r="3.8" style="fill:var(--accent)"/>
+<text x="210.0" y="78.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">ln n + γ</text>
+<text x="220.0" y="204.0" class="t t-s t-mono" style="fill:var(--accent)">H₁₀₀₀₀₀₀ = 14,39</text>
+<path d="M430.0 260.0 L738.0 260.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d7-mut)"/>
+<path d="M430.0 260.0 L430.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d7-mut)"/>
+<path d="M430.0 257.0 L430.0 263.0" class="ln"/>
+<text x="430.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M530.0 257.0 L530.0 263.0" class="ln"/>
+<text x="530.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10²</text>
+<path d="M630.0 257.0 L630.0 263.0" class="ln"/>
+<text x="630.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10⁴</text>
+<path d="M730.0 257.0 L730.0 263.0" class="ln"/>
+<text x="730.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">10⁶</text>
+<path d="M427.0 204.7 L433.0 204.7" class="ln"/>
+<text x="424.0" y="208.7" class="t t-s t-mono t-m" text-anchor="end">0,6</text>
+<path d="M427.0 131.1 L433.0 131.1" class="ln"/>
+<text x="424.0" y="135.1" class="t t-s t-mono t-m" text-anchor="end">0,8</text>
+<path d="M427.0 57.4 L433.0 57.4" class="ln"/>
+<text x="424.0" y="61.4" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="730.0" y="252.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="438.0" y="48.0" class="t t-s t-m">Hₙ − ln n</text>
+<path d="M430.0 213.1 L730.0 213.1" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="430.0" cy="57.4" r="3.8" style="fill:var(--good)"/>
+<circle cx="445.1" cy="128.5" r="3.8" style="fill:var(--good)"/>
+<circle cx="453.9" cy="155.1" r="3.8" style="fill:var(--good)"/>
+<circle cx="464.9" cy="177.5" r="3.8" style="fill:var(--good)"/>
+<circle cx="480.0" cy="195.0" r="3.8" style="fill:var(--good)"/>
+<circle cx="495.1" cy="204.0" r="3.8" style="fill:var(--good)"/>
+<circle cx="514.9" cy="209.5" r="3.8" style="fill:var(--good)"/>
+<circle cx="530.0" cy="211.3" r="3.8" style="fill:var(--good)"/>
+<circle cx="580.0" cy="212.9" r="3.8" style="fill:var(--good)"/>
+<circle cx="630.0" cy="213.1" r="3.8" style="fill:var(--good)"/>
+<circle cx="680.0" cy="213.1" r="3.8" style="fill:var(--good)"/>
+<circle cx="730.0" cy="213.1" r="3.8" style="fill:var(--good)"/>
+<text x="486.0" y="187.0" class="t t-s t-mono" style="fill:var(--good)">0,626</text>
+<text x="536.0" y="201.3" class="t t-s t-mono" style="fill:var(--good)">0,582</text>
+<text x="705.0" y="231.1" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--warm)">γ = 0,5772156649…</text>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">Hₙ − ln n baja en cada paso y nunca pasa de 0: converge (cap. 2), y su límite se llama γ.</text>
+</svg></div><figcaption><b><span class="math">H_n</span> contra <span class="math">\ln n</span>.</b> Con el eje <span class="math">n</span> en escala logarítmica: a la izquierda, <span class="math">H_n</span> (puntos) sigue de cerca a <span class="math">\ln n+\gamma</span> (naranja); a la derecha, la diferencia <span class="math">H_n-\ln n</span> baja de <span class="math">1</span> a <span class="math">0{,}626</span>, <span class="math">0{,}582</span>, <span class="math">0{,}5777</span>… y se aplana sobre <span class="math">\gamma</span>.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La armónica hasta un millón con NumPy</h3></div><p>Vas a calcular con <code>numpy.cumsum</code> el primer millón de sumas parciales de la armónica, compararlas con <span class="math">\ln n</span> y repetir la cuenta en precisión simple. Trabaja en la carpeta <code>sucesiones</code> del <a href="01-sucesiones-y-limite.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>armonica.py</code> dentro de <code>sucesiones</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Sumas parciales de la serie armónica comparadas con ln n.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python armonica.py   (guarda armonica.png)</span>
+<span class="ln">"""</span>
+<span class="ln">import math</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib</span>
+<span class="ln">matplotlib.use("Agg")  # guarda un archivo, sin abrir ventana</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">N = 1_000_000</span>
+<span class="ln">n = np.arange(1, N + 1)</span>
+<span class="ln">H = np.cumsum(1.0 / n)        # H[k-1] = 1 + 1/2 + ... + 1/k</span>
+<span class="ln">d = H - np.log(n)             # la diferencia H_n - ln n</span>
+<span class="ln"></span>
+<span class="ln">for k in (10, 100, 1_000, 10_000, 100_000, 1_000_000):</span>
+<span class="ln">    print(f"n = {k:&gt;7}:  H_n = {H[k-1]:.6f}   ln n = {math.log(k):.6f}   H_n - ln n = {d[k-1]:.7f}")</span>
+<span class="ln"></span>
+<span class="ln">print("la diferencia baja en cada paso:", bool(np.all(np.diff(d) &lt; 0)))</span>
+<span class="ln">print("primer n con H_n &gt;= 10:", int(np.argmax(H &gt;= 10)) + 1)</span>
+<span class="ln"></span>
+<span class="ln"># La misma suma con números de 32 bits (float32)</span>
+<span class="ln">H32 = np.cumsum(1.0 / n.astype(np.float32), dtype=np.float32)</span>
+<span class="ln">print(f"en float32, H_n con n = 1000000: {H32[-1]:.6f}  (error {H32[-1] - H[-1]:+.4f})")</span>
+<span class="ln"></span>
+<span class="ln">plt.figure(figsize=(8, 4))</span>
+<span class="ln">plt.semilogx(n, d)</span>
+<span class="ln">plt.axhline(0.5772156649, ls="--", lw=0.8)</span>
+<span class="ln">plt.xlabel("n (escala logarítmica)")</span>
+<span class="ln">plt.ylabel("H_n - ln n")</span>
+<span class="ln">plt.grid(True)</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("armonica.png", dpi=120)</span>
+<span class="ln">print("listo: armonica.png")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo y abre <code>armonica.png</code>:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python armonica.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 armonica.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n =      10:  H_n = 2.928968   ln n = 2.302585   H_n - ln n = 0.6263832</span>
+<span class="ln">n =     100:  H_n = 5.187378   ln n = 4.605170   H_n - ln n = 0.5822073</span>
+<span class="ln">n =    1000:  H_n = 7.485471   ln n = 6.907755   H_n - ln n = 0.5777156</span>
+<span class="ln">n =   10000:  H_n = 9.787606   ln n = 9.210340   H_n - ln n = 0.5772657</span>
+<span class="ln">n =  100000:  H_n = 12.090146   ln n = 11.512925   H_n - ln n = 0.5772207</span>
+<span class="ln">n = 1000000:  H_n = 14.392727   ln n = 13.815511   H_n - ln n = 0.5772162</span>
+<span class="ln">la diferencia baja en cada paso: True</span>
+<span class="ln">primer n con H_n &gt;= 10: 12367</span>
+<span class="ln">en float32, H_n con n = 1000000: 14.357358  (error -0.0354)</span>
+<span class="ln">listo: armonica.png</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la diferencia <span class="math">H_n-\ln n</span> baja en cada paso, como dice la <a class="ref" href="#s04-gamma">Proposición 4.9</a>, y se estabiliza cerca de <span class="math">0{,}5772</span>, la constante de Euler-Mascheroni: con un millón de términos coincide en seis decimales con <span class="math">\gamma+\frac1{2n}</span>. Un millón de términos solo llevan la suma a <span class="math">14{,}39</span>. En <code>float32</code>, con unos siete dígitos significativos, la misma suma ya se equivoca en el segundo decimal: los términos chicos se pierden al sumarlos a un total grande.</p></div><div class="ml"><b>En la práctica</b><p><b>La armónica que deja de crecer.</b> En aritmética de punto flotante de 32 bits (<code>float32</code> de la norma <b>IEEE 754</b>, <i>IEEE Standard for Floating-Point Arithmetic</i>, que fija cómo guardan los números reales casi todos los procesadores), sumar <span class="math">1/n</span> uno por uno detiene la suma armónica para siempre en <span class="math">n=2\,097\,152=2^{21}</span>, con el valor <span class="math">15{,}403683</span>: desde ahí, <span class="math">1/n</span> no supera la mitad de la distancia entre <span class="math">15{,}4</span> y el siguiente número representable, <span class="math">2^{-20}</span>, y <span class="math">H+\tfrac1n</span> se redondea a <span class="math">H</span>. La serie diverge en la matemática y converge en la máquina. Por eso las bibliotecas no suman ingenuamente: <code>math.fsum</code> de Python lleva la cuenta exacta de lo que el redondeo descarta, la <b>suma compensada de Kahan</b> (<i>Kahan summation</i>) guarda el error de cada paso en una variable aparte, y <code>numpy.sum</code> suma por pares, en árbol, para que el error crezca mucho más despacio que con <code>cumsum</code>.</p></div></section>
+<section><h2>La condición necesaria: el término general tiende a cero, y por qué no basta</h2><div class="enunciado enunciado-proposicion" id="s04-necesaria"><p class="enunciado-t"><b>Proposición 4.10</b> <span class="nombre">(condición necesaria de convergencia)</span></p><p>Si <span class="math">\sum a_n</span> converge, entonces <span class="math">a_n\to0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-necesaria">Proposición 4.10</a></summary><p>Si <span class="math">S_n\to S</span>, también <span class="math">S_{n-1}\to S</span>, y <span class="math">a_n=S_n-S_{n-1}\to S-S=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Leída al revés, es el primer filtro para cualquier serie: <b>si <span class="math">a_n</span> no tiende a <span class="math">0</span>, la serie diverge</b>. Así, <span class="math">\sum\frac{n}{2n+1}</span> diverge porque sus términos tienden a <span class="math">\tfrac12</span>, y <span class="math">\sum(-1)^n</span> diverge porque sus términos no tienen límite.</p><p>Pero la condición es solo necesaria. La armónica, <span class="math">\sum\ln(1+\frac1n)</span> y <span class="math">\sum\frac1{\sqrt n}</span> (con <span class="math">S_n\ge n\cdot\frac1{\sqrt n}=\sqrt n</span>) tienen términos que tienden a <span class="math">0</span> y divergen. Que los términos se achiquen no alcanza: hace falta que se achiquen <b>lo bastante rápido</b>, y medir esa rapidez es el trabajo del <a href="05-criterios-de-convergencia.html">cap. 5</a>.</p></div><figure class="fig fig-flujo" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Diagrama de decisión para empezar a estudiar una serie. Primera pregunta: el término general a n tiende a 0. Si no, o si no existe el límite, la serie diverge por la condición necesaria. Si sí, todavía no se sabe nada. Segunda pregunta: es una serie conocida, geométrica o telescópica. Si sí, se suma con su fórmula. Si no, tercera pregunta: los términos son positivos. Si sí, criterios de comparación, integral, razón y raíz del capítulo 5. Si hay signos, convergencia absoluta, Leibniz y Dirichlet del capítulo 6. Una nota al costado: el criterio de Cauchy siempre vale, pero pide acotar bloques de la serie.">
+<defs><marker id="m04d8-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d8-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d8-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d8-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">POR DÓNDE EMPEZAR CON UNA SERIE Σ aₙ</text>
+<path d="M170 48.0 L290.0 80 L170 112.0 L50.0 80 Z" class="caja"/>
+<text x="170.0" y="77.0" class="t t-s t-b" text-anchor="middle">¿aₙ → 0?</text>
+<text x="170.0" y="93.0" class="t t-s" text-anchor="middle">(mira el término general)</text>
+<path d="M292.0 80.0 L400.0 80.0" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#m04d8-warm)"/>
+<text x="346.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="402.0" y="56.0" width="230.0" height="48.0" rx="8" class="caja"/>
+<text x="517.0" y="76.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">diverge</text>
+<text x="517.0" y="92.0" class="t t-s" text-anchor="middle">por la condición necesaria</text>
+<path d="M170.0 114.0 L170.0 146.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m04d8-good)"/>
+<text x="180.0" y="136.0" class="t t-s t-b" style="fill:var(--good)">sí: todavía no se sabe</text>
+<path d="M170 152.0 L300.0 184 L170 216.0 L40.0 184 Z" class="caja"/>
+<text x="170.0" y="181.0" class="t t-s t-b" text-anchor="middle">¿la reconoces?</text>
+<text x="170.0" y="197.0" class="t t-s" text-anchor="middle">geométrica, telescópica</text>
+<path d="M302.0 184.0 L400.0 184.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m04d8-good)"/>
+<text x="346.0" y="176.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="402.0" y="160.0" width="230.0" height="48.0" rx="8" class="caja"/>
+<text x="517.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">súmala con su fórmula</text>
+<text x="517.0" y="196.0" class="t t-s" text-anchor="middle">a/(1 − r), b₁ − lim bₙ</text>
+<path d="M170.0 218.0 L170.0 250.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m04d8-acc)"/>
+<text x="180.0" y="240.0" class="t t-s t-b" style="fill:var(--accent)">no</text>
+<path d="M170 256.0 L300.0 288 L170 320.0 L40.0 288 Z" class="caja"/>
+<text x="170.0" y="285.0" class="t t-s t-b" text-anchor="middle">¿aₙ ≥ 0?</text>
+<text x="170.0" y="301.0" class="t t-s" text-anchor="middle">términos positivos</text>
+<path d="M302.0 288.0 L400.0 288.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m04d8-acc)"/>
+<text x="346.0" y="280.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">sí</text>
+<rect x="402.0" y="264.0" width="230.0" height="48.0" rx="8" class="caja"/>
+<text x="517.0" y="284.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">criterios del cap. 5</text>
+<text x="517.0" y="300.0" class="t t-s" text-anchor="middle">comparación, integral, razón</text>
+<path d="M170.0 322.0 L170.0 346.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#m04d8-tra)"/>
+<rect x="60.0" y="348.0" width="230.0" height="26.0" rx="6" class="caja"/>
+<text x="175.0" y="365.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">con signos: cap. 6</text>
+<text x="650.0" y="350.0" class="t t-s t-m" text-anchor="end">Cauchy siempre vale, pero hay que acotar los bloques</text>
+</svg></div><figcaption><b>Por dónde empezar con una serie.</b> Primero, ¿<span class="math">a_n\to0</span>? Si no, diverge. Si sí, todavía no se sabe nada: ¿es geométrica o telescópica? Entonces se suma con su fórmula. Si no, el camino sigue con los criterios del <a href="05-criterios-de-convergencia.html">cap. 5</a> para términos positivos o del <a href="06-convergencia-absoluta.html">cap. 6</a> para series con signos. El criterio de Cauchy vale siempre, pero pide acotar bloques.</figcaption></figure></section>
+<section><h2>Linealidad y el criterio de Cauchy para series</h2><div class="prose"><p>Las series convergentes se suman y se multiplican por constantes como las sumas finitas.</p></div><div class="enunciado enunciado-proposicion" id="s04-lineal"><p class="enunciado-t"><b>Proposición 4.11</b> <span class="nombre">(linealidad)</span></p><p>Si <span class="math">\sum a_n=A</span> y <span class="math">\sum b_n=B</span>, y <span class="math">\alpha,\beta</span> son números reales, entonces <span class="math">\sum(\alpha a_n+\beta b_n)=\alpha A+\beta B</span>. Si <span class="math">\sum a_n</span> converge y <span class="math">\sum b_n</span> diverge, <span class="math">\sum(a_n+b_n)</span> diverge.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-lineal">Proposición 4.11</a></summary><p>La suma parcial de <span class="math">\sum(\alpha a_n+\beta b_n)</span> es <span class="math">\alpha S_n^{a}+\beta S_n^{b}</span>, que tiende a <span class="math">\alpha A+\beta B</span> por el álgebra de límites (<a href="01-sucesiones-y-limite.html">cap. 1</a>). Para la segunda parte: si <span class="math">\sum(a_n+b_n)</span> convergiera, <span class="math">\sum b_n=\sum\bigl((a_n+b_n)-a_n\bigr)</span> convergería por la primera. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos series divergentes pueden sumar una convergente: <span class="math">\sum1</span> y <span class="math">\sum(-1)</span> divergen, y su suma término a término es <span class="math">\sum0=0</span>. Y lo que no vale en general es reordenar ni agrupar libremente, como mostró la serie de Grandi; cuándo se puede es tema del <a href="06-convergencia-absoluta.html">cap. 6</a>.</p><p>Para decidir si una serie converge sin conocer su suma, el <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> ya tiene la herramienta: aplicada a las sumas parciales, <span class="math">S_m-S_n=a_{n+1}+\dots+a_m</span>.</p></div><div class="enunciado enunciado-teorema" id="s04-cauchy-series"><p class="enunciado-t"><b>Teorema 4.12</b> <span class="nombre">(criterio de Cauchy para series)</span></p><p>La serie <span class="math">\sum a_n</span> converge si y solo si para todo <span class="math">\varepsilon&gt;0</span> existe <span class="math">N</span> tal que</p><div class="math-display" id="eq:s04-cauchy">|a_{n+1}+a_{n+2}+\dots+a_m|&lt;\varepsilon\qquad\text{para todos }m&gt;n\ge N.\tag{4.5}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s04-cauchy-series">Teorema 4.12</a></summary><p>La serie converge si y solo si <span class="math">(S_n)</span> converge, y por el criterio de Cauchy para sucesiones del <a href="03-cauchy-y-limites-superiores.html">cap. 3</a>, si y solo si <span class="math">(S_n)</span> es de Cauchy: para todo <span class="math">\varepsilon&gt;0</span> hay <span class="math">N</span> con <span class="math">|S_m-S_n|&lt;\varepsilon</span> para <span class="math">m,n\ge N</span>. Con <span class="math">m&gt;n</span>, <span class="math">S_m-S_n=a_{n+1}+\dots+a_m</span>; con <span class="math">m=n</span> la condición es trivial. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En palabras: una serie converge si y solo si <b>los bloques lejanos suman poco</b>, por largos que sean. La condición necesaria es el caso de bloques de un solo término, <span class="math">m=n+1</span>.</p></div><div class="enunciado enunciado-ejemplo" id="s04-ej-cauchy-armonica"><p class="enunciado-t"><b>Ejemplo 4.13</b> <span class="nombre">(la armónica falla el criterio)</span></p><p>El bloque de <span class="math">\frac1{n+1}</span> a <span class="math">\frac1{2n}</span> tiene <span class="math">n</span> términos, cada uno <span class="math">\ge\frac1{2n}</span>, así que suma al menos <span class="math">\frac12</span>, por lejos que esté. Con <span class="math">\varepsilon=\frac12</span> no hay ningún <span class="math">N</span>. Es una segunda demostración de que la armónica diverge, con la misma idea de Oresme.</p></div><div class="enunciado enunciado-ejemplo" id="s04-ej-cauchy-seno"><p class="enunciado-t"><b>Ejemplo 4.14</b> <span class="nombre">(Σ sen n / n² converge)</span></p><p>Los signos de <span class="math">\operatorname{sen}n</span> no siguen ningún patrón sencillo, pero el criterio no los necesita. Para <span class="math">m&gt;n</span>:</p><div class="math-display">\left|\sum_{k=n+1}^{m}\frac{\operatorname{sen}k}{k^2}\right|\le\sum_{k=n+1}^{m}\frac{1}{k^2}&lt;\frac1n ,</div><p>con la misma cota telescópica de antes. Dado <span class="math">\varepsilon</span>, basta <span class="math">N&gt;1/\varepsilon</span>. La serie converge, aunque no sepamos sumarla. La idea de acotar por los valores absolutos se vuelve un criterio general en el <a href="06-convergencia-absoluta.html">cap. 6</a>.</p></div><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos paneles. A la izquierda, la escalera de sumas parciales de una serie convergente: entre S n y S m, un bloque sombreado marca a n más 1 más hasta a m, igual a S m menos S n, que queda dentro de una franja de altura menor que épsilon. A la derecha, la armónica: el bloque de 1 sobre n más 1 hasta 1 sobre 2n tiene n términos mayores o iguales que 1 sobre 2n, así que suma al menos un medio, sin importar cuán lejos esté: la armónica no cumple el criterio.">
+<defs><marker id="m04d9-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d9-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d9-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d9-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">CRITERIO DE CAUCHY PARA SERIES: LOS BLOQUES LEJANOS SUMAN POCO</text>
+<path d="M50.0 250.0 L358.0 250.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d9-mut)"/>
+<path d="M50.0 250.0 L50.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d9-mut)"/>
+<path d="M64.3 247.0 L64.3 253.0" class="ln"/>
+<text x="64.3" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M164.3 247.0 L164.3 253.0" class="ln"/>
+<text x="164.3" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<path d="M250.0 247.0 L250.0 253.0" class="ln"/>
+<text x="250.0" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">14</text>
+<path d="M335.7 247.0 L335.7 253.0" class="ln"/>
+<text x="335.7" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<path d="M47.0 62.0 L53.0 62.0" class="ln"/>
+<text x="44.0" y="66.0" class="t t-s t-mono t-m" text-anchor="end">π²/6</text>
+<text x="350.0" y="242.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="58.0" y="48.0" class="t t-s t-m">Sₙ</text>
+<rect x="164.3" y="69.9" width="85.7" height="5.6" style="fill:var(--warm);opacity:0.3"/>
+<path d="M57.1 135.7 L71.4 135.7 L71.4 107.1 L85.7 107.1 L85.7 94.4 L100.0 94.4 L100.0 87.3 L114.3 87.3 L114.3 82.7 L128.6 82.7 L128.6 79.6 L142.9 79.6 L142.9 77.2 L157.1 77.2 L157.1 75.4 L171.4 75.4 L171.4 74.0 L185.7 74.0 L185.7 72.9 L200.0 72.9 L200.0 71.9 L214.3 71.9 L214.3 71.1 L228.6 71.1 L228.6 70.5 L242.9 70.5 L242.9 69.9 L257.1 69.9 L257.1 69.4 L271.4 69.4 L271.4 68.9 L285.7 68.9 L285.7 68.5 L300.0 68.5 L300.0 68.2 L314.3 68.2 L314.3 67.9 L328.6 67.9 L328.6 67.6 L342.9 67.6" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none"/>
+<path d="M50.0 62.0 L350.0 62.0" class="ln ln-d"/>
+<text x="207.1" y="118.6" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">S₁₄ − S₈ = a₉ + … + a₁₄</text>
+<text x="207.1" y="134.6" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">≈ 0,049 &lt; ε</text>
+<text x="192.9" y="215.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Σ 1/n²: los bloques se achican</text>
+<path d="M430.0 250.0 L738.0 250.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d9-mut)"/>
+<path d="M430.0 250.0 L430.0 42.0" class="ln" style="stroke-width:1.1" marker-end="url(#m04d9-mut)"/>
+<path d="M444.3 247.0 L444.3 253.0" class="ln"/>
+<text x="444.3" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M572.9 247.0 L572.9 253.0" class="ln"/>
+<text x="572.9" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<path d="M715.7 247.0 L715.7 253.0" class="ln"/>
+<text x="715.7" y="265.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<path d="M427.0 197.4 L433.0 197.4" class="ln"/>
+<text x="424.0" y="201.4" class="t t-s t-mono t-m" text-anchor="end">1/4</text>
+<path d="M427.0 144.7 L433.0 144.7" class="ln"/>
+<text x="424.0" y="148.7" class="t t-s t-mono t-m" text-anchor="end">1/2</text>
+<text x="730.0" y="242.0" class="t t-s t-m" text-anchor="end">n</text>
+<text x="438.0" y="48.0" class="t t-s t-m">H₂ₙ − Hₙ</text>
+<path d="M430.0 144.7 L730.0 144.7" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.2"/>
+<rect x="439.3" y="144.7" width="10.0" height="105.3" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="453.6" y="127.2" width="10.0" height="122.8" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="467.9" y="120.2" width="10.0" height="129.8" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="482.1" y="116.4" width="10.0" height="133.6" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="496.4" y="114.1" width="10.0" height="135.9" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="510.7" y="112.5" width="10.0" height="137.5" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="525.0" y="111.3" width="10.0" height="138.7" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="539.3" y="110.4" width="10.0" height="139.6" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="553.6" y="109.8" width="10.0" height="140.2" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="567.9" y="109.2" width="10.0" height="140.8" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="582.1" y="108.8" width="10.0" height="141.2" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="596.4" y="108.4" width="10.0" height="141.6" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="610.7" y="108.0" width="10.0" height="142.0" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="625.0" y="107.8" width="10.0" height="142.2" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="639.3" y="107.5" width="10.0" height="142.5" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="653.6" y="107.3" width="10.0" height="142.7" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="667.9" y="107.1" width="10.0" height="142.9" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="682.1" y="107.0" width="10.0" height="143.0" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="696.4" y="106.8" width="10.0" height="143.2" class="" style="fill:var(--good);opacity:.8"/>
+<rect x="710.7" y="106.7" width="10.0" height="143.3" class="" style="fill:var(--good);opacity:.8"/>
+<text x="580.0" y="64.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">armónica: cada bloque suma ≥ 1/2</text>
+<text x="730.0" y="85.8" class="t t-s t-m" text-anchor="end">tiende a ln 2 ≈ 0,693</text>
+<text x="380.0" y="300.0" class="t t-s t-mono t-b" text-anchor="middle">Σ aₙ converge ⇔ para todo ε &gt; 0 hay N con |aₙ₊₁ + … + aₘ| &lt; ε si m &gt; n ≥ N</text>
+</svg></div><figcaption><b>Los bloques lejanos.</b> A la izquierda, la escalera de <span class="math">\sum\frac1{n^2}</span>; el bloque sombreado <span class="math">a_9+\dots+a_{14}=S_{14}-S_8\approx0{,}049</span> es chico, y los bloques más lejanos lo son más. A la derecha, la armónica: cada bloque de <span class="math">\frac1{n+1}</span> a <span class="math">\frac1{2n}</span> suma más de <span class="math">\tfrac12</span>, y esas sumas suben hacia <span class="math">\ln2</span> en lugar de bajar a <span class="math">0</span>.</figcaption></figure><div class="prose"><p>Dos consecuencias que se usan todo el tiempo. Primera: <b>cambiar, agregar o quitar un número finito de términos no cambia si la serie converge</b> (sí cambia la suma), porque el criterio solo mira bloques desde algún <span class="math">N</span> en adelante. Segunda: en una serie convergente, el resto tiende a <span class="math">0</span>, <span class="math">R_n\to0</span>, porque <span class="math">R_n=S-S_n</span>.</p><p><b>El balance de cuántos términos por decimal</b>, para las series de este capítulo, queda así: en las geométricas cada decimal cuesta un número fijo de términos; en las de resto <span class="math">\frac1n</span>, como la de Mengoli, cada decimal multiplica el trabajo por <span class="math">10</span>; la armónica no tiene suma que aproximar. Para las series que buscan <span class="math">e</span>, <span class="math">\pi</span> y <span class="math">\ln2</span>, los <a href="05-criterios-de-convergencia.html">cap. 5</a>, <a href="06-convergencia-absoluta.html">cap. 6</a> y <a href="10-series-de-taylor.html">cap. 10</a> hacen la misma cuenta.</p></div><figure class="fig fig-comparacion" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Tabla con cuatro series y cuántos términos hacen falta para que el resto sea menor que media millonésima, es decir, seis decimales. Geométrica de razón un medio: resto 1 sobre 2 a la N, 22 términos, unos 3,3 términos por decimal. Geométrica de razón 0,9: resto 10 por 0,9 a la N más 1, 160 términos, unos 22 por decimal. Telescópica de 1 sobre n por n más 1: resto 1 sobre n más 1, dos millones de términos, y cada decimal multiplica por 10 los términos. Armónica: no hay suma, ningún número de términos alcanza.">
+<defs><marker id="m04d10-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m04d10-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m04d10-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m04d10-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04d10-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b k-tra">¿CUÁNTOS TÉRMINOS PARA SEIS DECIMALES? (RESTO &lt; 0,5·10⁻⁶)</text>
+<rect x="20.0" y="40.0" width="720.0" height="230.0" rx="10" class="caja"/>
+<text x="40.0" y="68.0" class="t t-s t-b">serie</text>
+<text x="250.0" y="68.0" class="t t-s t-b">resto tras N términos</text>
+<text x="450.0" y="68.0" class="t t-s t-b">términos</text>
+<text x="570.0" y="68.0" class="t t-s t-b">costo por decimal</text>
+<path d="M30.0 80.0 L730.0 80.0" class="ln" style="stroke-width:1"/>
+<text x="40.0" y="112.0" class="t t-s t-mono t-b" style="fill:var(--accent)">Σ (1/2)ⁿ, n ≥ 0 → 2</text>
+<text x="250.0" y="112.0" class="t t-s t-mono">(1/2)ᴺ⁻¹</text>
+<text x="450.0" y="112.0" class="t t-s t-mono t-b">22</text>
+<text x="570.0" y="112.0" class="t t-s" style="fill:var(--good)">≈ 3,3 términos</text>
+<text x="40.0" y="152.0" class="t t-s t-mono t-b" style="fill:var(--accent)">Σ 0,9ⁿ, n ≥ 0 → 10</text>
+<text x="250.0" y="152.0" class="t t-s t-mono">10 · 0,9ᴺ</text>
+<text x="450.0" y="152.0" class="t t-s t-mono t-b">160</text>
+<text x="570.0" y="152.0" class="t t-s" style="fill:var(--good)">≈ 22 términos</text>
+<text x="40.0" y="192.0" class="t t-s t-mono t-b" style="fill:var(--accent)">Σ 1/(n(n+1)) → 1</text>
+<text x="250.0" y="192.0" class="t t-s t-mono">1/(N + 1)</text>
+<text x="450.0" y="192.0" class="t t-s t-mono t-b">2 000 000</text>
+<text x="570.0" y="192.0" class="t t-s" style="fill:var(--warm)">×10 los términos</text>
+<text x="40.0" y="232.0" class="t t-s t-mono t-b" style="fill:var(--accent)">Σ 1/n</text>
+<text x="250.0" y="232.0" class="t t-s t-mono">no hay suma</text>
+<text x="450.0" y="232.0" class="t t-s t-mono t-b">ninguno</text>
+<text x="570.0" y="232.0" class="t t-s" style="fill:var(--c-apl)">no converge</text>
+<text x="380.0" y="290.0" class="t t-s t-m" text-anchor="middle">resto geométrico: cada decimal cuesta un número fijo de términos; resto 1/N: cada decimal multiplica el trabajo por 10</text>
+</svg></div><figcaption><b>¿Cuántos términos para seis decimales?</b> Para cada serie, su resto después de <span class="math">N</span> términos, cuántos términos hacen falta para que sea menor que <span class="math">0{,}5\cdot10^{-6}</span> y cuánto cuesta cada decimal: <span class="math">22</span> términos para la geométrica de razón <span class="math">\tfrac12</span>, <span class="math">160</span> para la de razón <span class="math">0{,}9</span>, dos millones para <span class="math">\sum\frac1{n(n+1)}</span>, y ninguno alcanza para la armónica.</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="s04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Aquiles corre a <span class="math">10</span> m/s y la tortuga a <span class="math">1</span> m/s, con <span class="math">100</span> m de ventaja. Aquiles tarda <span class="math">10</span> s en llegar a donde estaba la tortuga; en ese tiempo ella avanzó <span class="math">10</span> m, que él recorre en <span class="math">1</span> s, y así. Suma los tiempos con la serie geométrica y comprueba el resultado con la ecuación del encuentro.</p></div><details class="pista"><summary>Pista</summary><p>Los tiempos son <span class="math">10+1+0{,}1+\dots</span>: primer término <span class="math">10</span>, razón <span class="math">\frac1{10}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{10}{1-1/10}=\dfrac{100}{9}\approx11{,}11</span> s. Con la ecuación: <span class="math">10t=100+t</span> da <span class="math">t=\frac{100}9</span>. El encuentro ocurre a <span class="math">\frac{1000}9\approx111{,}1</span> m de la salida de Aquiles.</p></details><div class="ejercicio" id="s04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\sum_{n=1}^{\infty}\dfrac{3}{10^n}</span> y escribe <span class="math">0{,}454545\ldots</span> como fracción irreducible.</p></div><details class="pista"><summary>Pista</summary><p>Primer término sobre uno menos la razón; el período <span class="math">45</span> da razón <span class="math">\frac1{100}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{3/10}{1-1/10}=\dfrac13</span>. Y <span class="math">0{,}4545\ldots=\dfrac{45/100}{1-1/100}=\dfrac{45}{99}=\dfrac5{11}</span>.</p></details><div class="ejercicio" id="s04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Suma <span class="math">\sum_{n=1}^{\infty}\dfrac{1}{n(n+2)}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\dfrac{1}{n(n+2)}=\dfrac12\left(\dfrac1n-\dfrac1{n+2}\right)</span>: aquí la cancelación salta un lugar.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S_n=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)</span>, porque de los <span class="math">\frac1k</span> positivos solo sobreviven los dos primeros y de los negativos los dos últimos. El límite es <span class="math">\frac12\cdot\frac32=\frac34</span>.</p></details><div class="ejercicio" id="s04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si convergen: <span class="math">\sum\dfrac{n}{2n+1}</span>, <span class="math">\sum\cos\dfrac1n</span> y <span class="math">\sum\dfrac{2^n+1}{3^n}</span>. Si converge, súmala.</p></div><details class="pista"><summary>Pista</summary><p>Las dos primeras no pasan la condición necesaria. La tercera es la suma de dos geométricas (empieza en <span class="math">n=1</span>).</p></details><details class="solucion"><summary>Solución</summary><p>La primera diverge: <span class="math">a_n\to\frac12</span>. La segunda diverge: <span class="math">\cos\frac1n\to1</span>. La tercera converge por linealidad: <span class="math">\sum_{n\ge1}\left(\frac23\right)^n+\sum_{n\ge1}\left(\frac13\right)^n=2+\frac12=\frac52</span>.</p></details><div class="ejercicio" id="s04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántos términos de <span class="math">\sum_{n=0}^{\infty}0{,}9^n</span> hacen falta para que el resto sea menor que <span class="math">0{,}5\cdot10^{-6}</span>? ¿Y de <span class="math">\sum_{n=0}^{\infty}0{,}99^n</span>?</p></div><details class="pista"><summary>Pista</summary><p>El resto después de sumar hasta <span class="math">r^N</span> es <span class="math">\frac{r^{N+1}}{1-r}</span>. Despeja <span class="math">N+1</span> con logaritmos.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">r=0{,}9</span>: <span class="math">10\cdot0{,}9^{N+1}&lt;0{,}5\cdot10^{-6}</span> da <span class="math">N+1&gt;\frac{\ln(5\cdot10^{-8})}{\ln0{,}9}\approx159{,}6</span>: <span class="math">160</span> términos. Con <span class="math">r=0{,}99</span>: <span class="math">100\cdot0{,}99^{N+1}&lt;0{,}5\cdot10^{-6}</span> da <span class="math">N+1&gt;\frac{\ln(5\cdot10^{-9})}{\ln0{,}99}\approx1901{,}8</span>: <span class="math">1902</span> términos. Acercar la razón a <span class="math">1</span> encarece cada decimal unas diez veces: de unos <span class="math">22</span> términos por decimal a unos <span class="math">229</span>.</p></details><div class="ejercicio" id="s04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\sum_{n=2}^{\infty}\ln\!\left(1-\dfrac1{n^2}\right)=-\ln2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}</span>, así que el término es <span class="math">\bigl(\ln(n-1)-\ln n\bigr)-\bigl(\ln n-\ln(n+1)\bigr)</span>: la diferencia de dos telescópicas.</p></details><details class="solucion"><summary>Solución</summary><p>Sumando de <span class="math">n=2</span> a <span class="math">N</span>, la primera telescópica da <span class="math">\ln1-\ln N</span> y la segunda <span class="math">\ln2-\ln(N+1)</span>. Entonces <span class="math">S_N=-\ln N-\ln2+\ln(N+1)=-\ln2+\ln\frac{N+1}{N}\to-\ln2</span>.</p></details><div class="ejercicio" id="s04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa la cota de Oresme para encontrar un <span class="math">n</span> con <span class="math">H_n\ge10</span> y otro con <span class="math">H_n\ge20</span>. Compara con los valores verdaderos, <span class="math">12\,367</span> y unos <span class="math">2{,}7\cdot10^{8}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">1+\frac k2\ge10</span> si <span class="math">k\ge18</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">H_{2^{18}}=H_{262\,144}\ge10</span> y, con <span class="math">k\ge38</span>, <span class="math">H_{2^{38}}\ge20</span>, con <span class="math">2^{38}\approx2{,}7\cdot10^{11}</span>. La cota pide unas 21 veces más términos de los necesarios para <span class="math">10</span>, y unas mil veces más para <span class="math">20</span>: pierde un poco en cada bloque, porque cada bloque suma casi <span class="math">\ln2\approx0{,}69</span> y no <span class="math">0{,}5</span>.</p></details><div class="ejercicio" id="s04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">(a_n)</span> decreciente con <span class="math">a_n\ge0</span> y <span class="math">\sum a_n</span> convergente. Demuestra con el criterio de Cauchy que <span class="math">n\,a_n\to0</span>. Deduce otra vez que la armónica diverge.</p></div><details class="pista"><summary>Pista</summary><p>El bloque <span class="math">a_{n+1}+\dots+a_{2n}</span> tiene <span class="math">n</span> términos, todos <span class="math">\ge a_{2n}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Dado <span class="math">\varepsilon&gt;0</span>, hay <span class="math">N</span> con <span class="math">a_{n+1}+\dots+a_{2n}&lt;\varepsilon</span> si <span class="math">n\ge N</span>. Como <span class="math">(a_n)</span> decrece, ese bloque es <span class="math">\ge n\,a_{2n}</span>, así que <span class="math">2n\,a_{2n}&lt;2\varepsilon</span>. Para los índices impares, <span class="math">(2n+1)a_{2n+1}\le(2n+1)a_{2n}\le\frac{2n+1}{2n}\cdot2\varepsilon\le3\varepsilon</span>. Entonces <span class="math">n\,a_n\to0</span>. Para la armónica, <span class="math">n\cdot\frac1n=1\not\to0</span>, así que no puede converger.</p></details><div class="ejercicio" id="s04-ejr-9"><p class="enunciado-t"><b>Ejercicio 4.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">(a_n)</span> con <span class="math">a_n\ge0</span>. Demuestra que si <span class="math">\sum a_n</span> converge, también converge <span class="math">\sum a_n^2</span>, y que el recíproco es falso.</p></div><details class="pista"><summary>Pista</summary><p>Por la condición necesaria, desde algún <span class="math">N</span> es <span class="math">a_n\le1</span>, y entonces <span class="math">a_n^2\le a_n</span>. Usa el criterio de Cauchy con los bloques desde <span class="math">N</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Hay <span class="math">N_0</span> con <span class="math">a_n\le1</span> para <span class="math">n\ge N_0</span>, y ahí <span class="math">a_n^2\le a_n</span>. Dado <span class="math">\varepsilon</span>, el criterio de Cauchy para <span class="math">\sum a_n</span> da <span class="math">N\ge N_0</span> con <span class="math">a_{n+1}+\dots+a_m&lt;\varepsilon</span> para <span class="math">m&gt;n\ge N</span>; entonces <span class="math">a_{n+1}^2+\dots+a_m^2&lt;\varepsilon</span> también, y <span class="math">\sum a_n^2</span> converge. Recíproco falso: <span class="math">\sum\frac1{n^2}</span> converge (<a href="03-cauchy-y-limites-superiores.html">cap. 3</a>) y <span class="math">\sum\frac1n</span> no.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi suma telescópica</h3></div><div class="code-copia"><pre><code>Voy a sumar una serie descomponiendo su término en fracciones simples y cancelando. No me des el resultado: revisa si la descomposición es correcta, cuántos términos sobreviven al principio y al final de $S_n$ y si tomé bien el límite. Empieza con $\sum_{n\ge1}\frac{1}{n(n+1)(n+2)}$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Converge o no?</h3></div><div class="code-copia"><pre><code>Dame diez series, mezclando geométricas, telescópicas, series que no pasan la condición necesaria y series cuyos términos tienden a $0$ pero divergen. Para cada una pídeme que decida antes de calcular y que justifique con lo de este capítulo (fórmula, condición necesaria o criterio de Cauchy); corrige mi argumento, no solo la respuesta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una serie converge si converge la sucesión de sus sumas parciales; que los términos se achiquen no alcanza. La geométrica converge exactamente cuando <span class="math">|r|&lt;1</span>, a <span class="math">\frac1{1-r}</span>, con un resto que cuesta un número fijo de términos por decimal; las telescópicas se suman porque todo se cancela salvo el primero y el último; la armónica diverge porque sus bloques, que se duplican, suman cada uno al menos <span class="math">\tfrac12</span>, y crece como <span class="math">\ln n+\gamma</span>, con <span class="math">\gamma=0{,}5772\ldots</span> El criterio de Cauchy dice que una serie converge si y solo si sus bloques lejanos suman poco, y la condición necesaria, <span class="math">a_n\to0</span>, es solo el caso de bloques de un término.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la suma de una serie?</summary><p>El límite de la sucesión de sus sumas parciales <span class="math">S_n=a_1+\dots+a_n</span>, si existe.</p></details><details><summary>¿Cuándo converge <span class="math">\sum_{n\ge0}r^n</span> y a qué?</summary><p>Si y solo si <span class="math">|r|&lt;1</span>, a <span class="math">\frac1{1-r}</span>.</p></details><details><summary>¿Cuánto vale <span class="math">\sum_{n\ge1}\frac1{n(n+1)}</span> y por qué?</summary><p><span class="math">1</span>: es telescópica, <span class="math">\frac1n-\frac1{n+1}</span>, y <span class="math">S_n=1-\frac1{n+1}</span>.</p></details><details><summary>¿Cómo agrupó Oresme los términos de la armónica?</summary><p>En bloques de <span class="math">1,2,4,8,\dots</span> términos, que suman cada uno al menos <span class="math">\tfrac12</span>.</p></details><details><summary>Si <span class="math">a_n\to0</span>, ¿la serie converge?</summary><p>No necesariamente: la armónica tiene <span class="math">a_n\to0</span> y diverge. Si <span class="math">a_n\not\to0</span>, en cambio, seguro diverge.</p></details><details><summary>¿Qué dice el criterio de Cauchy para series?</summary><p>Que converge si y solo si, para todo <span class="math">\varepsilon&gt;0</span>, los bloques <span class="math">a_{n+1}+\dots+a_m</span> con <span class="math">m&gt;n\ge N</span> tienen valor absoluto menor que <span class="math">\varepsilon</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué decía exactamente la paradoja de la flecha de Zenón, distinta de la de la dicotomía, y por qué algunos filósofos piensan que la serie geométrica no la resuelve del todo?<small>Pista: busca «Zeno's paradoxes Stanford Encyclopedia of Philosophy».</small></li><li>¿Qué es la sumación de Cesàro y qué «suma» le asigna a <span class="math">1-1+1-1+\dots</span>?<small>Pista: busca «Cesàro summation Grandi's series».</small></li><li>¿Por qué no se sabe si <span class="math">\gamma</span> es irracional, y qué relación tiene con la función zeta y la función gamma?<small>Pista: busca «Euler-Mascheroni constant open problem irrationality».</small></li><li>¿Qué son los números armónicos generalizados y el problema de apilar bloques con el mayor voladizo posible?<small>Pista: busca «book stacking problem harmonic series overhang».</small></li><li>¿Cómo funciona por dentro el algoritmo de Shewchuk que usa <code>math.fsum</code>?<small>Pista: busca «Shewchuk adaptive precision floating-point summation».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Harmonic_series_%28mathematics%29" target="_blank" rel="noopener">Harmonic series (mathematics) <small>divergencia, historia y la prueba de Oresme, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Geometric_series" target="_blank" rel="noopener">Geometric series <small>la fórmula, sus usos y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Euler%27s_constant" target="_blank" rel="noopener">Euler's constant <small>la constante γ, sus fórmulas y problemas abiertos, en inglés</small></a><a class="vid" href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series" target="_blank" rel="noopener">Series and Their Convergence (OpenStax Calculus 2) <small>sumas parciales, geométricas y telescópicas con ejercicios, en inglés</small></a><a class="vid" href="https://oeis.org/A002387" target="_blank" rel="noopener">A002387 en la OEIS <small>la <i>On-Line Encyclopedia of Integer Sequences</i> da el menor n con Hₙ ≥ k para cada k, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/math.html#math.fsum" target="_blank" rel="noopener">math.fsum <small>suma de punto flotante sin pérdida de precisión, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{if(v===0)return '0';if(v>=1e-3)return dec(v,6);const e=Math.floor(Math.log10(v));return dec(v/Math.pow(10,e),2)+'·10^'+e;};
+  const Q=()=>+$('#s4c-q').value, Nv=()=>+$('#s4c-n').value;
+  const COLS=['--accent','--c-tra','--good','--c-apl','--warm'];
+  let anim=null;
+  const dibujar=canvasWidget($('#s4c-cv'),w=>w<520?.95:.5,(ctx,w,h)=>{
+    const q=Q(),n=Nv(),arriba=Math.round(h*.36);
+    ctx.clearRect(0,0,w,h);
+    const x0=34,x1=w-18,X=v=>x0+v*(x1-x0),yb=arriba-26;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,yb);ctx.lineTo(x1,yb);ctx.stroke();
+    let p=0;
+    for(let k=0;k<n;k++){const d=(1-p)*q,hgt=Math.max(4,(arriba-50)*Math.pow(1-q,k)*0.9+4);
+      ctx.strokeStyle=tok(COLS[k%5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(p),yb);ctx.quadraticCurveTo(X(p+d/2),yb-hgt,X(p+d),yb);ctx.stroke();p+=d;}
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText('0',X(0),yb+8);ctx.fillText('1 m',X(1),yb+8);ctx.fillText(dec(q,2),X(q),yb+8);
+    dot(ctx,X(1),yb,tok('--warm'),6);dot(ctx,X(p),yb,tok('--ink'),5);
+    ctx.save();ctx.translate(0,arriba);
+    const F=frame(ctx,w,h-arriba,{x0:0,x1:31,y0:0,y1:1.1,sx:5,sy:0.25});
+    ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(1));ctx.lineTo(F.X(31),F.Y(1));ctx.stroke();ctx.setLineDash([]);
+    for(let k=0;k<=n;k++)dot(ctx,F.X(k),F.Y(1-Math.pow(1-q,k)),tok('--good'),3.6);
+    ctx.restore();
+  });
+  function leer(){
+    const q=Q(),n=Nv(),S=1-Math.pow(1-q,n),falta=Math.pow(1-q,n);
+    $('#s4c-q-o').textContent=dec(q,2);$('#s4c-n-o').textContent=n;
+    let h='<span class="big">Después de '+n+' saltos: Sₙ = '+dec(S,8)+' m; falta (1 − q)ⁿ = '+sci(falta)+' m</span>';
+    h+='<span>Los saltos miden q, q(1 − q), q(1 − q)², …: es una serie geométrica de razón 1 − q = '+dec(1-q,2)+', y su suma es q/(1 − (1 − q)) = 1.</span>';
+    const mm=Math.ceil(Math.log(1e-3)/Math.log(1-q)),at=Math.ceil(Math.log(1e-10)/Math.log(1-q));
+    h+='<span>Para quedar a menos de 1 mm del blanco hacen falta '+mm+' saltos; para quedar a menos que el ancho de un átomo (10⁻¹⁰ m), '+at+'.</span>';
+    h+='<span>Si la flecha va a velocidad constante, cada salto dura un tiempo proporcional a su largo: los tiempos también forman una geométrica, y la flecha llega en un tiempo finito.</span>';
+    if(falta<1e-3)h+='<span class="ok">A simple vista la flecha ya llegó; la serie dice que llega exactamente.</span>';
+    $('#s4c-out').innerHTML=h;dibujar();
+  }
+  function para(){if(anim){clearInterval(anim);anim=null;$('#s4c-anim').textContent='Animar';}}
+  $('#s4c-uno').addEventListener('click',()=>{para();const e=$('#s4c-n');e.value=Math.min(30,+e.value+1);leer();});
+  $('#s4c-anim').addEventListener('click',()=>{if(anim){para();return;}const e=$('#s4c-n');if(+e.value>=30)e.value=0;$('#s4c-anim').textContent='Detener';
+    anim=setInterval(()=>{e.value=+e.value+1;leer();if(+e.value>=30)para();},350);});
+  $('#s4c-cero').addEventListener('click',()=>{para();$('#s4c-n').value=0;leer();});
+  $('#s4c-q').addEventListener('input',leer);$('#s4c-n').addEventListener('input',()=>{para();leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{if(v===0)return '0';if(v>=1e-3)return dec(v,6);const e=Math.floor(Math.log10(v));return dec(v/Math.pow(10,e),2)+'·10^'+e;};
+  const M=10000,G=new Float64Array(M+1),H=new Float64Array(M+1);
+  for(let n=1;n<=M;n++){G[n]=G[n-1]+Math.pow(0.5,n-1);H[n]=H[n-1]+1/n;}
+  const gam=0.5772156649;
+  const Nv=()=>+$('#s4a-n').value, LG=()=>$('#s4a-log').checked;
+  const dibujar=canvasWidget($('#s4a-cv'),w=>w<520?.85:.5,(ctx,w,h)=>{
+    const n=Nv(),lg=LG();
+    const xm=lg?Math.max(1,Math.log10(Math.max(10,n))):Math.max(10,n);
+    const tx=k=>lg?Math.log10(k):k;
+    const ym=Math.max(3,H[n]*1.15);
+    const F=frame(ctx,w,h,{x0:0,x1:xm*1.02,y0:0,y1:ym,sx:lg?1:undefined,sy:ym>8?2:0.5});
+    if(lg){ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='left';ctx.fillText('log₁₀ n',F.p.l+F.pw-52,F.p.t+F.ph-6);}
+    F.clip();ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(F.X(0),F.Y(2));ctx.lineTo(F.X(xm*1.02),F.Y(2));ctx.stroke();
+    ctx.beginPath();for(let i=0;i<=300;i++){const k=lg?Math.pow(10,xm*1.02*i/300):Math.max(1,xm*1.02*i/300);const x=F.X(tx(k)),y=F.Y(Math.log(k)+gam);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.setLineDash([]);
+    const linea=(A,col)=>{ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.beginPath();const paso=Math.max(1,Math.floor(n/600));for(let k=1;k<=n;k+=paso){const x=F.X(tx(k)),y=F.Y(A[k]);k===1?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.lineTo(F.X(tx(n)),F.Y(A[n]));ctx.stroke();};
+    linea(G,tok('--accent'));linea(H,tok('--warm'));
+    ctx.restore();
+    if(n<=60)for(let k=1;k<=n;k++){dot(ctx,F.X(tx(k)),F.Y(G[k]),tok('--accent'),3);dot(ctx,F.X(tx(k)),F.Y(H[k]),tok('--warm'),3);}
+    dot(ctx,F.X(tx(n)),F.Y(G[n]),tok('--accent'),5);dot(ctx,F.X(tx(n)),F.Y(H[n]),tok('--warm'),5);
+  });
+  function leer(){
+    const n=Nv();$('#s4a-n-o').textContent=n;
+    let h='<span class="big">Geométrica: S'+n+' = '+dec(G[n],10)+'   ·   Armónica: H'+n+' = '+dec(H[n],6)+'</span>';
+    h+='<span>Último término sumado: geométrica 1/2^'+(n-1)+' = '+sci(Math.pow(0.5,n-1))+'; armónica 1/'+n+' = '+sci(1/n)+'.</span>';
+    h+='<span>A la geométrica le falta 2 − S'+n+' = '+sci(2-G[n])+' para llegar a 2. La armónica está a '+dec(H[n]-Math.log(n),5)+' de ln n: esa diferencia baja hacia γ = 0,57722.</span>';
+    if(n>=22)h+='<span class="ok">Desde 22 términos la geométrica ya no cambia en el sexto decimal: su suma es 2.</span>';
+    if(n>=12367)h+='';else if(n>=1000)h+='<span class="warn">Con '+n+' términos la armónica va por '+dec(H[n],3)+'. Para pasar de 10 hacen falta 12 367 términos; para pasar de 100, unos 1,5·10⁴³. No se detiene nunca.</span>';
+    $('#s4a-out').innerHTML=h;dibujar();
+  }
+  const sumar=d=>{const e=$('#s4a-n');e.value=Math.min(M,+e.value+d);leer();};
+  $('#s4a-1').addEventListener('click',()=>sumar(1));$('#s4a-10').addEventListener('click',()=>sumar(10));$('#s4a-100').addEventListener('click',()=>sumar(100));
+  $('#s4a-0').addEventListener('click',()=>{$('#s4a-n').value=1;leer();});
+  $('#s4a-n').addEventListener('input',leer);$('#s4a-log').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{const a=Math.abs(v);if(a===0)return '0';if(a>=1e-3&&a<1e6)return dec(v,6);const e=Math.floor(Math.log10(a));return dec(v/Math.pow(10,e),2)+'·10^'+e;};
+  const R=()=>+$('#s4b-r').value, Nv=()=>+$('#s4b-n').value;
+  const sumas=(r,N)=>{const S=[];let s=0,t=1;for(let n=0;n<=N;n++){s+=t;S.push(s);t*=r;}return S;};
+  const dibujar=canvasWidget($('#s4b-cv'),w=>w<520?.95:.55,(ctx,w,h)=>{
+    const r=R(),N=Nv(),S=sumas(r,N),conv=Math.abs(r)<1,L=conv?1/(1-r):null;
+    const barra=46,hh=h-barra;
+    let lo=Math.min(0,...S),hi=Math.max(2,...S);if(L!==null){lo=Math.min(lo,L);hi=Math.max(hi,L);}
+    lo=Math.max(lo,-30);hi=Math.min(hi,30);const pad=(hi-lo)*.08;
+    const F=frame(ctx,w,hh,{x0:-1,x1:Math.max(10,N)+1,y0:lo-pad,y1:hi+pad});
+    F.clip();
+    if(L!==null){ctx.setLineDash([6,4]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(F.X(-1),F.Y(L));ctx.lineTo(F.X(Math.max(10,N)+1),F.Y(L));ctx.stroke();ctx.setLineDash([]);}
+    ctx.strokeStyle=tok(conv?'--accent':'--warm');ctx.lineWidth=1.4;ctx.beginPath();S.forEach((v,n)=>{n?ctx.lineTo(F.X(n),F.Y(v)):ctx.moveTo(F.X(n),F.Y(v));});ctx.stroke();
+    ctx.restore();
+    S.forEach((v,n)=>{if(v>=lo-pad&&v<=hi+pad)dot(ctx,F.X(n),F.Y(v),tok(conv?'--accent':'--warm'),N>40?2.6:3.6);});
+    const y=hh+20,x0=F.p.l,x1=w-10,X=v=>x0+(v+1.5)/3*(x1-x0);
+    ctx.globalAlpha=.25;ctx.fillStyle=tok('--warm');ctx.fillRect(x0,y-8,X(-1)-x0,16);ctx.fillRect(X(1),y-8,x1-X(1),16);ctx.fillStyle=tok('--good');ctx.fillRect(X(-1),y-8,X(1)-X(-1),16);ctx.globalAlpha=1;
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    [-1.5,-1,0,1,1.5].forEach(v=>ctx.fillText(dec(v,v%1?1:0),X(v),y+10));
+    dot(ctx,X(r),y,tok('--ink'),6);
+  });
+  function leer(){
+    const r=R(),N=Nv(),S=sumas(r,N),conv=Math.abs(r)<1-1e-12;
+    $('#s4b-r-o').textContent=dec(r,2);$('#s4b-n-o').textContent=N;
+    let h='<span class="big">S'+N+' = 1 + r + … + r^'+N+' = '+sci(S[N])+'</span>';
+    if(Math.abs(r-1)>1e-12)h+='<span>Fórmula cerrada: S_N = (1 − r^(N+1))/(1 − r) = '+sci((1-Math.pow(r,N+1))/(1-r))+'.</span>';
+    if(conv){
+      const L=1/(1-r),Rn=L-S[N];
+      h+='<span class="ok">|r| < 1: la serie converge a 1/(1 − r) = '+sci(L)+'.</span>';
+      h+='<span>Resto R_N = r^(N+1)/(1 − r) = '+sci(Rn)+'.</span>';
+      if(Math.abs(r)<1e-12)h+='<span>Con r = 0 la suma es 1 desde el primer término.</span>';
+      else{let M=0;while(Math.abs(Math.pow(r,M+1)/(1-r))>=0.5e-6&&M<100000)M++;h+='<span>Para seis decimales (|R_N| < 0,5·10⁻⁶) hacen falta '+(M+1)+' términos, n = 0 hasta '+M+'; cada decimal cuesta '+dec(Math.log(10)/-Math.log(Math.abs(r)),1)+' términos.</span>';}
+      if(r<0)h+='<span>Con r negativo el resto cambia de signo en cada paso: las sumas quedan alternadamente arriba y abajo de la suma.</span>';
+    } else if(Math.abs(r-1)<1e-12)h+='<span class="warn">r = 1: S_N = N + 1 → ∞. No converge.</span>';
+    else if(Math.abs(r+1)<1e-12)h+='<span class="warn">r = −1: las sumas valen 1, 0, 1, 0, … y no se acercan a nada (la serie de Grandi).</span>';
+    else if(r>1)h+='<span class="warn">r > 1: los términos crecen y S_N → ∞.</span>';
+    else h+='<span class="warn">r < −1: las sumas oscilan con amplitud creciente; no converge.</span>';
+    $('#s4b-out').innerHTML=h;dibujar();
+  }
+  document.querySelectorAll('[id="04-lab-2"] [data-r]').forEach(b=>b.addEventListener('click',()=>{$('#s4b-r').value=b.dataset.r;leer();}));
+  $('#s4b-r').addEventListener('input',leer);$('#s4b-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const SUC=[
+    {b:n=>1/n,lab:n=>'1/'+n,lim:0,nom:'1/n'},
+    {b:n=>1/Math.sqrt(n),lab:n=>'1/√'+n,lim:0,nom:'1/√n'},
+    {b:n=>-Math.log(n),lab:n=>'(−ln '+n+')',lim:-Infinity,nom:'−ln n'}];
+  let can=0;
+  const I=()=>+$('#s4d-suc').value, Nv=()=>+$('#s4d-n').value;
+  function tira(){
+    const S=SUC[I()],N=Nv();can=Math.min(can,N-1);
+    let t='';
+    for(let k=1;k<=N;k++){
+      const izq=k===1?'<span class="s4d-q">'+S.lab(1)+'</span>':(k-1<=can?'<span class="s4d-x">'+S.lab(k)+'</span>':S.lab(k));
+      const der=k===N?'<span class="s4d-q">'+S.lab(N+1)+'</span>':(k<=can?'<span class="s4d-x">'+S.lab(k+1)+'</span>':S.lab(k+1));
+      t+=(k>1?' + ':'')+'<span class="s4d-t">('+izq+' − '+der+')</span>';
+    }
+    t+='<br>= '+(can>=N-1?'<span class="s4d-q">'+S.lab(1)+' − '+S.lab(N+1)+'</span>':'… quedan '+(N-1-can)+' pares por cancelar');
+    $('#s4d-tira').innerHTML=t;
+  }
+  const dibujar=canvasWidget($('#s4d-cv'),w=>w<520?.7:.4,(ctx,w,h)=>{
+    const S=SUC[I()],N=Nv(),Sn=n=>S.b(1)-S.b(n+1);
+    const ymax=I()===2?Math.log(41)*1.08:1.1;
+    const F=frame(ctx,w,h,{x0:0,x1:41,y0:0,y1:ymax,sx:5,sy:I()===2?1:0.25});
+    if(S.lim!==-Infinity){const L=S.b(1)-S.lim;ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(L));ctx.lineTo(F.X(41),F.Y(L));ctx.stroke();ctx.setLineDash([]);}
+    for(let n=1;n<=40;n++)dot(ctx,F.X(n),F.Y(Sn(n)),n===N?tok('--warm'):tok('--accent'),n===N?6:3);
+  });
+  function leer(){
+    const S=SUC[I()],N=Nv();
+    $('#s4d-n-o').textContent=N;tira();
+    const Sn=S.b(1)-S.b(N+1);
+    let h='<span class="big">S'+N+' = b₁ − b'+(N+1)+' = '+dec(Sn,6)+'</span>';
+    h+='<span>Pares cancelados: '+can+' de '+(N-1)+'. En general Sₙ = b₁ − bₙ₊₁, con bₙ = '+S.nom+'.</span>';
+    if(S.lim===-Infinity)h+='<span class="warn">bₙ = −ln n no converge: Sₙ = ln(n + 1) → ∞. Los términos ln(1 + 1/n) tienden a 0 y aun así la serie diverge.</span>';
+    else h+='<span class="ok">bₙ → 0, así que la serie converge a b₁ − 0 = '+dec(S.b(1),0)+'. El resto tras n términos es bₙ₊₁ = '+(I()===0?'1/(n + 1)':'1/√(n + 1)')+': para seis decimales hacen falta '+(I()===0?'2 000 000':'4·10¹²')+' términos.</span>';
+    $('#s4d-out').innerHTML=h;dibujar();
+  }
+  $('#s4d-can').addEventListener('click',()=>{can=Math.min(Nv()-1,can+1);leer();});
+  $('#s4d-todo').addEventListener('click',()=>{can=Nv()-1;leer();});
+  $('#s4d-des').addEventListener('click',()=>{can=Math.max(0,can-1);leer();});
+  $('#s4d-suc').addEventListener('change',()=>{can=0;leer();});
+  $('#s4d-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const KM=20,BL=[0],HK=[1];
+  {let h=1;for(let j=1;j<=KM;j++){let s=0;for(let n=Math.pow(2,j-1)+1;n<=Math.pow(2,j);n++)s+=1/n;BL.push(s);h+=s;HK.push(h);}}
+  const Kv=()=>+$('#s4e-k').value;
+  let anim=null;
+  const dibujar=canvasWidget($('#s4e-cv'),w=>w<520?1.0:.45,(ctx,w,h)=>{
+    const k=Kv(),mov=w<520,a1=mov?w:Math.round(w*.5),h1=mov?Math.round(h*.5):h;
+    const F=frame(ctx,a1,h1,{x0:0,x1:KM+1,y0:0,y1:0.75,sx:5,sy:0.25});
+    ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0.5));ctx.lineTo(F.X(KM+1),F.Y(0.5));ctx.stroke();ctx.setLineDash([]);
+    const bw=(F.X(1)-F.X(0))*.7;
+    for(let j=1;j<=k;j++){ctx.fillStyle=tok('--good');ctx.globalAlpha=j===k?1:.6;ctx.fillRect(F.X(j)-bw/2,F.Y(BL[j]),bw,F.Y(0)-F.Y(BL[j]));}ctx.globalAlpha=1;
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='left';ctx.fillText('bloque j',F.p.l+F.pw-60,F.p.t+F.ph-6);
+    ctx.save();if(mov)ctx.translate(0,h1+6);else ctx.translate(a1+8,0);
+    const G=frame(ctx,mov?w:w-a1-8,mov?h-h1-6:h,{x0:0,x1:KM+1,y0:0,y1:15,sx:5,sy:5});
+    const L=(f,col)=>{ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();for(let j=0;j<=k;j++){j?ctx.lineTo(G.X(j),G.Y(f(j))):ctx.moveTo(G.X(j),G.Y(f(j)));}ctx.stroke();for(let j=0;j<=k;j++)dot(ctx,G.X(j),G.Y(f(j)),col,3);};
+    L(j=>1+j/2,tok('--warm'));L(j=>HK[j],tok('--accent'));
+    ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('k',G.p.l+G.pw-12,G.p.t+G.ph-6);
+    ctx.restore();
+  });
+  function leer(){
+    const k=Kv();$('#s4e-k-o').textContent=k;
+    const t=Math.pow(2,k);
+    let h='<span class="big">H'+t+' = '+dec(HK[k],5)+' ≥ 1 + '+k+'/2 = '+dec(1+k/2,1)+'</span>';
+    if(k>0)h+='<span>Bloque '+k+': de 1/'+(Math.pow(2,k-1)+1)+' a 1/'+t+', '+Math.pow(2,k-1)+' términos, cada uno ≥ 1/'+t+'. Suma real '+dec(BL[k],5)+' ≥ '+Math.pow(2,k-1)+'·(1/'+t+') = 1/2.</span>';
+    h+='<span>Las sumas de los bloques suben de 1/2 hacia ln 2 ≈ 0,6931: la cota de Oresme regala menos de 0,2 por bloque, pero la suma igual crece sin fin.</span>';
+    h+='<span>Con la cota, superar 10 exige 2¹⁸ = 262 144 términos; en realidad bastan 12 367. Superar 100 necesita unos 1,5·10⁴³ términos.</span>';
+    if(k>=18)h+='<span class="ok">La cota ya pasó de 10: H'+t+' > 10. Ninguna suma finita detiene a la armónica.</span>';
+    $('#s4e-out').innerHTML=h;dibujar();
+  }
+  function para(){if(anim){clearInterval(anim);anim=null;$('#s4e-anim').textContent='Animar';}}
+  $('#s4e-mas').addEventListener('click',()=>{para();const e=$('#s4e-k');e.value=Math.min(KM,+e.value+1);leer();});
+  $('#s4e-anim').addEventListener('click',()=>{if(anim){para();return;}const e=$('#s4e-k');if(+e.value>=KM)e.value=0;$('#s4e-anim').textContent='Detener';
+    anim=setInterval(()=>{e.value=+e.value+1;leer();if(+e.value>=KM)para();},400);});
+  $('#s4e-cero').addEventListener('click',()=>{para();$('#s4e-k').value=0;leer();});
+  $('#s4e-k').addEventListener('input',()=>{para();leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

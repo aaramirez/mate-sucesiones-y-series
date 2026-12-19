@@ -4,7 +4,7 @@ Sucesiones de números reales, series numéricas y sus criterios de convergencia
 
 **Ver en línea:** https://aaramirez.github.io/mate-sucesiones-y-series/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 10 capítulos con laboratorios interactivos, diagramas, ejercicios resueltos y prácticas.
 
 | # | Capítulo |
 |---|---|

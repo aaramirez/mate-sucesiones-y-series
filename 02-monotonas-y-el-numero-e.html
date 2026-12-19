@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monótonas y el número e · Sucesiones y series · Sucesiones y series</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sucesiones de números reales, series numéricas y sus criterios de convergencia, sucesiones y series de funciones con la convergencia uniforme, y series de potencias y de Taylor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="monotonas-y-el-numero-e">
+<header class="topbar"><a class="brand" href="index.html">Sucesiones y <b>series</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 10</span><h1>Sucesiones monótonas, subsucesiones y el número e</h1><p class="lede">Para usar la definición ε-N hay que conocer el límite de antemano. ¿Y si no se conoce? ¿Cómo se sabe que (1 + 1/n)ⁿ se acerca a algún número antes de saber que ese número se llama e? Este capítulo responde con dos teoremas que prueban la convergencia sin nombrar el límite: toda sucesión monótona y acotada converge, y toda sucesión acotada tiene una subsucesión convergente (Bolzano-Weierstrass). Con ellos se define e, se demuestra que el método de Herón calcula √2 duplicando las cifras correctas en cada paso y se aprende a leer una sucesión que no converge a través de sus subsucesiones.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="01-sucesiones-y-limite.html">cap. 1</a>, cada demostración de convergencia empezaba con un candidato <span class="math">L</span> y medía <span class="math">|a_n-L|</span>. Pero las sucesiones más interesantes del curso definen su límite: <span class="math">(1+\frac1n)^n</span> es la manera de construir <span class="math">e</span>, y la recurrencia de Herón es una manera de construir <span class="math">\sqrt2</span>. Hace falta un criterio que asegure que <b>hay</b> límite sin decir cuál es. El primero se apoya en la completitud de los números reales.</p></div></section>
+<section><h2>Toda sucesión monótona y acotada converge (con el axioma del supremo)</h2><div class="analogia"><b>Imagínalo así</b><p>Alguien sube una escalera en una habitación con techo. Nunca baja un escalón y nunca atraviesa el techo. Los escalones pueden ser cada vez más bajos, pero tiene que haber una altura a la que se acerca: la más baja de todas las alturas que nunca supera. Esa altura puede estar por debajo del techo, pero existe. En los números reales, esa «altura más baja que nunca se supera» es el supremo, y su existencia es un axioma.</p></div><div class="enunciado enunciado-definicion" id="s02-monotona"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(sucesión monótona)</span></p><p><span class="math">(a_n)</span> es <b>creciente</b> (<i>increasing</i>) si <span class="math">a_n\le a_{n+1}</span> para todo <span class="math">n</span>, y <b>estrictamente creciente</b> si <span class="math">a_n&lt;a_{n+1}</span>. Es <b>decreciente</b> (<i>decreasing</i>) si <span class="math">a_n\ge a_{n+1}</span> para todo <span class="math">n</span>. Es <b>monótona</b> (<i>monotone</i>) si es creciente o decreciente.</p></div><div class="prose"><p>Las truncaciones decimales <span class="math">d_n</span> de <span class="math">\sqrt2</span> del <a href="01-sucesiones-y-limite.html">cap. 1</a> son crecientes: <span class="math">1\le1{,}4\le1{,}41\le\cdots</span>; <span class="math">\frac1n</span> es decreciente; <span class="math">(-1)^n</span> no es monótona. Para saber si una sucesión es creciente se estudia el signo de <span class="math">a_{n+1}-a_n</span> o, si los términos son positivos, si el cociente <span class="math">\frac{a_{n+1}}{a_n}</span> es mayor o menor que 1.</p><p>El axioma que hace falta está en <a href="https://aaramirez.github.io/mate-numeros/07-supremo.html" target="_blank" rel="noopener">Sistemas numéricos</a>: todo conjunto de números reales no vacío y acotado superiormente tiene un <b>supremo</b> (<i>supremum</i>), una cota superior menor que todas las demás. Si <span class="math">S=\sup A</span>, entonces <span class="math">a\le S</span> para todo <span class="math">a\in A</span> y, para cada <span class="math">\varepsilon&gt;0</span>, <span class="math">S-\varepsilon</span> ya no es cota: hay algún <span class="math">a\in A</span> con <span class="math">a&gt;S-\varepsilon</span>.</p></div><div class="enunciado enunciado-teorema" id="s02-monotona-conv"><p class="enunciado-t"><b>Teorema 2.2</b> <span class="nombre">(convergencia monótona)</span></p><p>Toda sucesión creciente y acotada superiormente converge, y su límite es <span class="math">\sup\{a_n:n\ge1\}</span>. Toda sucesión decreciente y acotada inferiormente converge a <span class="math">\inf\{a_n:n\ge1\}</span>.</p></div><div class="prose"><p>La idea: el supremo <span class="math">S</span> del rango es la altura de la analogía. Como <span class="math">S-\varepsilon</span> no es cota, algún término la supera, y como la sucesión no baja, todos los siguientes también.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-monotona-conv">Teorema 2.2</a></summary><p>Sea <span class="math">(a_n)</span> creciente y acotada superiormente. Su rango <span class="math">A=\{a_n:n\ge1\}</span> no es vacío y está acotado, así que tiene supremo <span class="math">S</span>. Dado <span class="math">\varepsilon&gt;0</span>, <span class="math">S-\varepsilon</span> no es cota superior de <span class="math">A</span>: hay un <span class="math">N</span> con <span class="math">a_N&gt;S-\varepsilon</span>. Para <span class="math">n\ge N</span>, como la sucesión es creciente y <span class="math">S</span> es cota,</p><div class="math-display">S-\varepsilon&lt;a_N\le a_n\le S&lt;S+\varepsilon ,</div><p>es decir, <span class="math">|a_n-S|&lt;\varepsilon</span>. Así <span class="math">a_n\to S</span>. Si <span class="math">(a_n)</span> es decreciente y acotada inferiormente, <span class="math">(-a_n)</span> es creciente y acotada superiormente, converge a <span class="math">\sup(-a_n)=-\inf a_n</span>, y el álgebra de límites da <span class="math">a_n\to\inf a_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="La escalera bajo el techo. Los puntos de la sucesión creciente a sub n igual a 2 menos 1 sobre n suben en escalones cada vez más bajos. Arriba, una recta de techo M igual a 2,6, una cota cualquiera, y más abajo la recta del supremo S igual a 2, la menor de las cotas. La sucesión se pega a S, no a M. Una franja de S menos épsilon a S, con épsilon igual a 0,2, muestra el primer término que la supera, a sub 6, y todos los siguientes quedan entre S menos épsilon y S.">
+<defs><marker id="s02-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="70.0" y="150.0" width="600.0" height="30.0" rx="0" style="fill:var(--good-soft);stroke-width:1.4"/>
+<path d="M70.0 300.0 L670.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="304.0" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M70.0 225.0 L670.0 225.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="229.0" class="t t-s t-m" text-anchor="end">1,5</text>
+<path d="M70.0 150.0 L670.0 150.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="154.0" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 75.0 L670.0 75.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="79.0" class="t t-s t-m" text-anchor="end">2,5</text>
+<path d="M70.0 330.0 L678.0 330.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d1-muted)"/>
+<path d="M70.0 330.0 L70.0 24.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d1-muted)"/>
+<path d="M99.3 330.0 L99.3 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="99.3" y="346.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M216.3 330.0 L216.3 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="216.3" y="346.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M245.6 330.0 L245.6 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="245.6" y="346.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M362.7 330.0 L362.7 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="362.7" y="346.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M509.0 330.0 L509.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="509.0" y="346.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M655.4 330.0 L655.4 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="655.4" y="346.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="680.0" y="334.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="26.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M70.0 60.0 L670.0 60.0" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="674.0" y="64.0" class="t t-s t-b" text-anchor="start">techo M</text>
+<path d="M70.0 150.0 L670.0 150.0" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.8"/>
+<text x="674.0" y="154.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">S = sup</text>
+<text x="674.0" y="184.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">S − ε</text>
+<path d="M99.3 300.0 L128.5 300.0 L128.5 225.0 L157.8 225.0 L157.8 200.0 L187.1 200.0 L187.1 187.5 L216.3 187.5 L216.3 180.0 L245.6 180.0 L245.6 175.0 L274.9 175.0 L274.9 171.4 L304.1 171.4 L304.1 168.8 L333.4 168.8 L333.4 166.7 L362.7 166.7 L362.7 165.0 L392.0 165.0 L392.0 163.6 L421.2 163.6 L421.2 162.5 L450.5 162.5 L450.5 161.5 L479.8 161.5 L479.8 160.7 L509.0 160.7 L509.0 160.0 L538.3 160.0 L538.3 159.4 L567.6 159.4 L567.6 158.8 L596.8 158.8 L596.8 158.3 L626.1 158.3 L626.1 157.9 L655.4 157.9 L655.4 157.5 L667.1 157.5" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<circle cx="99.3" cy="300.0" r="4.2" style="fill:var(--accent)"/>
+<circle cx="128.5" cy="225.0" r="4.2" style="fill:var(--accent)"/>
+<circle cx="157.8" cy="200.0" r="4.2" style="fill:var(--accent)"/>
+<circle cx="187.1" cy="187.5" r="4.2" style="fill:var(--accent)"/>
+<circle cx="216.3" cy="180.0" r="4.2" style="fill:var(--accent)"/>
+<circle cx="245.6" cy="175.0" r="4.2" style="fill:var(--good)"/>
+<circle cx="274.9" cy="171.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="304.1" cy="168.8" r="4.2" style="fill:var(--good)"/>
+<circle cx="333.4" cy="166.7" r="4.2" style="fill:var(--good)"/>
+<circle cx="362.7" cy="165.0" r="4.2" style="fill:var(--good)"/>
+<circle cx="392.0" cy="163.6" r="4.2" style="fill:var(--good)"/>
+<circle cx="421.2" cy="162.5" r="4.2" style="fill:var(--good)"/>
+<circle cx="450.5" cy="161.5" r="4.2" style="fill:var(--good)"/>
+<circle cx="479.8" cy="160.7" r="4.2" style="fill:var(--good)"/>
+<circle cx="509.0" cy="160.0" r="4.2" style="fill:var(--good)"/>
+<circle cx="538.3" cy="159.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="567.6" cy="158.8" r="4.2" style="fill:var(--good)"/>
+<circle cx="596.8" cy="158.3" r="4.2" style="fill:var(--good)"/>
+<circle cx="626.1" cy="157.9" r="4.2" style="fill:var(--good)"/>
+<circle cx="655.4" cy="157.5" r="4.2" style="fill:var(--good)"/>
+<text x="251.6" y="210.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">a₆ = 1,833 &gt; S − ε: primer término en la franja</text>
+<text x="304.1" y="52.0" class="t t-s t-m" text-anchor="start">cualquier cota sirve de techo; el límite es la menor</text>
+</svg></div><figcaption><b>La escalera bajo el techo.</b> Los puntos <span class="math">(n,a_n)</span> de una sucesión creciente suben en escalones cada vez más bajos. Arriba, una recta de techo <span class="math">M</span> (una cota cualquiera) y, un poco más abajo, la recta del supremo <span class="math">S</span>, la menor de las cotas. La sucesión se pega a <span class="math">S</span>, no a <span class="math">M</span>. Una franja <span class="math">S-\varepsilon</span> muestra el primer término que la supera, <span class="math">a_N</span>, y todos los siguientes quedan entre <span class="math">S-\varepsilon</span> y <span class="math">S</span>.</figcaption></figure><figure class="fig fig-flujo" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Esquema de la demostración del teorema de convergencia monótona en cuatro pasos. Paso 1: el rango es no vacío y acotado, así que el axioma del supremo da S. Paso 2: dado épsilon, S menos épsilon no es cota, así que existe a sub N mayor que S menos épsilon. Paso 3: la sucesión crece, así que a sub n es mayor o igual que a sub N para n mayor o igual que N. Paso 4: S es cota, así que a sub n es menor o igual que S. Las cuatro cajas desembocan en valor absoluto de a sub n menos S menor que épsilon para todo n mayor o igual que N. Al costado, en gris, la nota de que el paso 1 falla en los racionales.">
+<defs><marker id="s02-d2-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="s02-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="30.0" width="168.0" height="86.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="104.0" y="56.0" class="t t-s t-b" text-anchor="middle">① Rango no vacío y acotado</text>
+<text x="104.0" y="84.0" class="t t-s t-mono" text-anchor="middle">axioma: existe S = sup</text>
+<path d="M188.0 73.0 L202.0 73.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d2-muted)"/>
+<path d="M104.0 116.0 L380.0 186.0" class="ln" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#s02-d2-acc)"/>
+<rect x="204.0" y="30.0" width="168.0" height="86.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="288.0" y="56.0" class="t t-s t-b" text-anchor="middle">② S − ε no es cota</text>
+<text x="288.0" y="84.0" class="t t-s t-mono" text-anchor="middle">existe aN &gt; S − ε</text>
+<path d="M372.0 73.0 L386.0 73.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d2-muted)"/>
+<path d="M288.0 116.0 L380.0 186.0" class="ln" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#s02-d2-acc)"/>
+<rect x="388.0" y="30.0" width="168.0" height="86.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="472.0" y="56.0" class="t t-s t-b" text-anchor="middle">③ la sucesión crece</text>
+<text x="472.0" y="84.0" class="t t-s t-mono" text-anchor="middle">aₙ ≥ aN si n ≥ N</text>
+<path d="M556.0 73.0 L570.0 73.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d2-muted)"/>
+<path d="M472.0 116.0 L380.0 186.0" class="ln" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#s02-d2-acc)"/>
+<rect x="572.0" y="30.0" width="168.0" height="86.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="656.0" y="56.0" class="t t-s t-b" text-anchor="middle">④ S es cota superior</text>
+<text x="656.0" y="84.0" class="t t-s t-mono" text-anchor="middle">aₙ ≤ S para todo n</text>
+<path d="M656.0 116.0 L380.0 186.0" class="ln" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#s02-d2-acc)"/>
+<rect x="170.0" y="190.0" width="420.0" height="56.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="380.0" y="214.0" class="t t-b t-mono" text-anchor="middle">S − ε &lt; aN ≤ aₙ ≤ S &lt; S + ε</text>
+<text x="380.0" y="236.0" class="t t-s" text-anchor="middle">|aₙ − S| &lt; ε para todo n ≥ N: aₙ → S</text>
+<rect x="20.0" y="268.0" width="720.0" height="48.0" rx="8" class="caja" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="380.0" y="288.0" class="t t-s t-m" text-anchor="middle">En ℚ falla el paso ①: las truncaciones 1; 1,4; 1,41; … de √2 son crecientes y acotadas,</text>
+<text x="380.0" y="306.0" class="t t-s t-m" text-anchor="middle">pero su rango no tiene supremo racional. El axioma del supremo es lo que distingue a ℝ.</text>
+</svg></div><figcaption><b>El esquema de la demostración, en cuatro pasos.</b> ① El rango es no vacío y acotado: el axioma da <span class="math">S=\sup</span>. ② Dado <span class="math">\varepsilon</span>, <span class="math">S-\varepsilon</span> no es cota: existe <span class="math">a_N&gt;S-\varepsilon</span>. ③ La sucesión crece: <span class="math">a_n\ge a_N</span> para <span class="math">n\ge N</span>. ④ <span class="math">S</span> es cota: <span class="math">a_n\le S</span>. Las cuatro cajas desembocan en <span class="math">|a_n-S|&lt;\varepsilon</span> para todo <span class="math">n\ge N</span>. A un costado, en gris, la caja que falla en los racionales: el paso ①.</figcaption></figure><div class="prose"><p>Si una sucesión creciente no está acotada superiormente, tiende a <span class="math">+\infty</span>: dada una altura <span class="math">M</span>, algún término la supera y los siguientes también. Así, <b>una sucesión monótona siempre tiene límite</b>, finito o infinito.</p></div><div class="enunciado enunciado-ejemplo" id="s02-ej-raiz"><p class="enunciado-t"><b>Ejemplo 2.3</b> <span class="nombre">(una raíz anidada)</span></p><p>Sea <span class="math">a_1=1</span> y <span class="math">a_{n+1}=\sqrt{2+a_n}</span>: <span class="math">1</span>; <span class="math">1{,}732\ldots</span>; <span class="math">1{,}9318\ldots</span>; <span class="math">1{,}9828\ldots</span> Por inducción, <span class="math">a_n&lt;2</span>: vale para <span class="math">n=1</span>, y si <span class="math">a_n&lt;2</span>, entonces <span class="math">a_{n+1}&lt;\sqrt{4}=2</span>. También es creciente: <span class="math">a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)&gt;0</span>. Por el teorema converge a algún <span class="math">L</span>, con <span class="math">1\le L\le2</span>. Tomando límite en la recurrencia (la raíz es continua), <span class="math">L=\sqrt{2+L}</span>, de donde <span class="math">L^2-L-2=0</span> y <span class="math">L=2</span>.</p></div><div class="prose"><p>El orden importa: primero se prueba que hay límite y después se lo calcula con la recurrencia. Sin el primer paso se llega a disparates. Con <span class="math">b_1=1</span> y <span class="math">b_{n+1}=2b_n</span>, «tomar límite» da <span class="math">L=2L</span>, o sea <span class="math">L=0</span>, y la sucesión es <span class="math">1,2,4,8,\dots</span>, que tiende a <span class="math">+\infty</span>.</p></div></section>
+<section><h2>El número e como límite de (1 + 1/n)ⁿ</h2><div class="prose"><p>Un peso prestado al 100 % anual se convierte en 2 pesos al cabo del año. Si el interés se capitaliza dos veces, al 50 % cada semestre, se convierte en <span class="math">1{,}5^2=2{,}25</span>; si se capitaliza <span class="math">n</span> veces, en</p><div class="math-display" id="eq:s02-en">e_n=\Bigl(1+\frac1n\Bigr)^{n}.\tag{2.1}</div><p>Capitalizar más seguido rinde más. ¿Sin tope? Jakob Bernoulli planteó la pregunta en 1683. La respuesta es que hay tope, y ese tope es <span class="math">e</span>.</p></div><div class="enunciado enunciado-teorema" id="s02-e"><p class="enunciado-t"><b>Teorema 2.4</b> <span class="nombre">(el número e)</span></p><p>La sucesión <span class="math">e_n=(1+\frac1n)^n</span> es estrictamente creciente y <span class="math">2\le e_n&lt;3</span> para todo <span class="math">n</span>. Por lo tanto converge. Su límite se llama <b>número <span class="math">e</span></b>:</p><div class="math-display">e=\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^{n}=2{,}718281828459\ldots</div></div><div class="prose"><p>La idea: el binomio de Newton escribe <span class="math">e_n</span> como una suma de <span class="math">n+1</span> términos. Al pasar de <span class="math">n</span> a <span class="math">n+1</span>, cada término crece y aparece uno nuevo. Y cada término es a lo sumo <span class="math">\frac1{k!}</span>, que es a lo sumo <span class="math">\frac1{2^{k-1}}</span>, y esos suman menos que 3.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-e">Teorema 2.4</a></summary><p>Por el binomio, <span class="math">e_n=\sum_{k=0}^{n}\binom nk\frac1{n^k}</span>, y para <span class="math">k\ge1</span></p><div class="math-display" id="eq:s02-termino">\binom nk\frac1{n^k}=\frac{n(n-1)\cdots(n-k+1)}{k!\,n^k}=\frac1{k!}\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}n\Bigr).\tag{2.2}</div><p><b>Crece.</b> Cada factor <span class="math">1-\frac jn</span> aumenta al cambiar <span class="math">n</span> por <span class="math">n+1</span>, así que el término <span class="math">k</span> de <span class="math">e_{n+1}</span> es mayor o igual que el término <span class="math">k</span> de <span class="math">e_n</span> (y mayor si <span class="math">k\ge2</span>). Además <span class="math">e_{n+1}</span> tiene un término más, el de <span class="math">k=n+1</span>, que es positivo. Por lo tanto <span class="math">e_n&lt;e_{n+1}</span>.</p><p><b>No pasa de 3.</b> Cada factor <span class="math">1-\frac jn</span> está entre 0 y 1, así que el término <span class="math">k</span> es a lo sumo <span class="math">\frac1{k!}</span>. Y <span class="math">k!=1\cdot2\cdot3\cdots k\ge2^{k-1}</span>, porque cada factor desde el 2 es al menos 2. Entonces</p><div class="math-display">e_n\le1+\sum_{k=1}^{n}\frac1{k!}\le1+\sum_{k=1}^{n}\frac1{2^{k-1}}=1+\frac{1-(1/2)^n}{1-1/2}&lt;1+2=3 .</div><p>Como <span class="math">e_1=2</span> y la sucesión crece, <span class="math">2\le e_n&lt;3</span>. El <a class="ref" href="#s02-monotona-conv">Teorema 2.2</a> da la convergencia. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La demostración por el binomio, término a término. Para cada k de 0 a 4, cuatro barras: el término k de e sub 3 en azul, el de e sub 4 en verde, el techo 1 sobre k factorial y el techo 1 sobre 2 a la k menos 1. Los términos k igual a 0 y 1 valen 1 en las cuatro. El de k igual a 2 pasa de 0,333 a 0,375; el de k igual a 3, de 0,037 a 0,0625; y e sub 4 trae un término nuevo, k igual a 4, de 0,0039. A la derecha, las sumas: e sub 3 igual a 2,370, e sub 4 igual a 2,441, la suma de los 1 sobre k factorial hasta 4 igual a 2,708 y la de los techos 1 sobre 2 a la k menos 1 igual a 2,875, menor que 3.">
+<path d="M40.0 320.0 L520.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M40.0 260.0 L520.0 260.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="34.0" y="264.0" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M40.0 200.0 L520.0 200.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="34.0" y="204.0" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M40.0 140.0 L520.0 140.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="34.0" y="144.0" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M40.0 80.0 L520.0 80.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="34.0" y="84.0" class="t t-s t-m" text-anchor="end">1</text>
+<rect x="56.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="75.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="94.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.4"/>
+<rect x="113.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="94.0" y="338.0" class="t t-s t-b" text-anchor="middle">k = 0</text>
+<rect x="150.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="169.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="188.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.4"/>
+<rect x="207.0" y="80.0" width="16.0" height="240.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="188.0" y="338.0" class="t t-s t-b" text-anchor="middle">k = 1</text>
+<rect x="244.0" y="240.0" width="16.0" height="80.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="263.0" y="230.0" width="16.0" height="90.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="282.0" y="200.0" width="16.0" height="120.0" rx="0" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.4"/>
+<rect x="301.0" y="200.0" width="16.0" height="120.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="282.0" y="338.0" class="t t-s t-b" text-anchor="middle">k = 2</text>
+<text x="282.0" y="188.0" class="t t-s t-mono" text-anchor="middle">0,333 → 0,375</text>
+<rect x="338.0" y="311.1" width="16.0" height="8.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="357.0" y="305.0" width="16.0" height="15.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="376.0" y="280.0" width="16.0" height="40.0" rx="0" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.4"/>
+<rect x="395.0" y="260.0" width="16.0" height="60.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="376.0" y="338.0" class="t t-s t-b" text-anchor="middle">k = 3</text>
+<text x="376.0" y="248.0" class="t t-s t-mono" text-anchor="middle">0,037 → 0,0625</text>
+<rect x="451.0" y="318.5" width="16.0" height="1.5" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="470.0" y="310.0" width="16.0" height="10.0" rx="0" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 4;stroke-width:1.4"/>
+<rect x="489.0" y="290.0" width="16.0" height="30.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="470.0" y="338.0" class="t t-s t-b" text-anchor="middle">k = 4</text>
+<text x="470.0" y="278.0" class="t t-s t-mono" text-anchor="middle">0 → 0,0039</text>
+<circle cx="40.0" cy="380.0" r="5" style="fill:var(--accent)"/>
+<text x="49.0" y="384.0" class="t t-s" text-anchor="start">término de e₃</text>
+<circle cx="162.0" cy="380.0" r="5" style="fill:var(--good)"/>
+<text x="171.0" y="384.0" class="t t-s" text-anchor="start">término de e₄</text>
+<circle cx="284.0" cy="380.0" r="5" style="fill:var(--warm)"/>
+<text x="293.0" y="384.0" class="t t-s" text-anchor="start">techo 1/k!</text>
+<circle cx="406.0" cy="380.0" r="5" style="fill:var(--muted)"/>
+<text x="415.0" y="384.0" class="t t-s" text-anchor="start">techo 1/2ᵏ⁻¹</text>
+<text x="560.0" y="60.0" class="t t-b" text-anchor="start">Sumas</text>
+<text x="560.0" y="92.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">e₃</text>
+<text x="740.0" y="92.0" class="t t-s t-mono" text-anchor="end">2,370</text>
+<text x="560.0" y="120.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">e₄</text>
+<text x="740.0" y="120.0" class="t t-s t-mono" text-anchor="end">2,441</text>
+<text x="560.0" y="148.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Σ 1/k! (k ≤ 4)</text>
+<text x="740.0" y="148.0" class="t t-s t-mono" text-anchor="end">2,708</text>
+<text x="560.0" y="176.0" class="t t-s t-b" text-anchor="start" style="fill:var(--muted)">1 + Σ 1/2ᵏ⁻¹</text>
+<text x="740.0" y="176.0" class="t t-s t-mono" text-anchor="end">2,875</text>
+<text x="560.0" y="220.0" class="t t-b t-mono" text-anchor="start">e₃ &lt; e₄ &lt; Σ 1/k! &lt; 3</text>
+<text x="560.0" y="246.0" class="t t-s t-m" text-anchor="start">cada término crece y</text>
+<text x="560.0" y="262.0" class="t t-s t-m" text-anchor="start">aparece uno nuevo;</text>
+<text x="560.0" y="278.0" class="t t-s t-m" text-anchor="start">ninguno pasa su techo</text>
+</svg></div><figcaption><b>La demostración por el binomio, término a término.</b> Para cada <span class="math">k</span> de 0 a 4, cuatro barras: el término <span class="math">k</span> de <span class="math">e_3</span> (azul), el de <span class="math">e_4</span> (verde), el techo <span class="math">\frac1{k!}</span> (punteado) y el techo <span class="math">\frac1{2^{k-1}}</span> (gris). Los términos <span class="math">k=0</span> y <span class="math">k=1</span> valen 1 en todas; el de <span class="math">k=2</span> pasa de <span class="math">\frac12(1-\frac13)=0{,}333</span> a <span class="math">\frac12(1-\frac14)=0{,}375</span>; el de <span class="math">k=3</span>, de <span class="math">0{,}037</span> a <span class="math">0{,}0625</span>; y <span class="math">e_4</span> trae un término nuevo, <span class="math">k=4</span>, de <span class="math">0{,}0039</span>. A la derecha, las sumas: <span class="math">e_3=2{,}370</span>, <span class="math">e_4=2{,}441</span> y los dos techos, <span class="math">2{,}708</span> y <span class="math">2{,}875</span>, por debajo de 3.</figcaption></figure><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Demostración animada: expande (1 + 1/n)ⁿ con el binomio y compara cada término con el del n siguiente para ver que crece y no pasa de 3</h3></div><p class="hint">Mueve <span class="math">n</span> o pulsa «Animar» para recorrer los términos <span class="math">k=0,1,\dots,n+1</span> de la expansión. Las barras azules son los términos de <span class="math">e_n</span>, las verdes los de <span class="math">e_{n+1}</span> y el contorno punteado el techo <span class="math">\frac1{k!}</span>. La lectura compara cada par, suma las dos columnas y muestra la cadena <span class="math">e_n&lt;e_{n+1}&lt;1+\sum\frac1{k!}&lt;3</span>.</p><div class="ctls">
+  <label class="ctl">n = <output id="s2c-n-o"></output>
+    <input id="s2c-n" type="range" min="1" max="12" step="1" value="4"></label>
+  <label class="ctl">Términos mostrados: k hasta <output id="s2c-k-o"></output>
+    <input id="s2c-k" type="range" min="0" max="13" step="1" value="5"></label>
+  <label class="ctl"><span><input id="s2c-log" type="checkbox"> Escala logarítmica (para ver los términos chicos)</span></label>
+</div>
+<div class="btns"><button type="button" id="s2c-anim" class="primary">Animar</button><button type="button" id="s2c-paso">k + 1</button></div>
+<canvas id="s2c-cv" role="img" aria-label="Diagrama de barras de los términos de la expansión binomial. Para cada k, una barra azul con el término k de e sub n, una barra verde con el término k de e sub n más 1 y un contorno punteado naranja con el techo 1 sobre k factorial. La barra verde nunca es más baja que la azul y ninguna pasa el techo."></canvas>
+<p class="hint">El término k de eₙ es (1/k!)(1 − 1/n)(1 − 2/n)⋯(1 − (k − 1)/n). Para k > n vale 0: eₙ tiene solo n + 1 términos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>término k de eₙ</span><span><i style="background:var(--good)"></i>término k de eₙ₊₁</span><span><i style="background:var(--warm)"></i>techo 1/k!</span></div>
+<div class="readout texto" id="s2c-out" aria-live="polite"></div></div><div class="prose"><p>El límite se acerca despacio. Estos son los primeros valores:</p><div class="tbl"><table><thead><tr><th><span class="math">n</span></th><th><span class="math">e_n</span></th><th><span class="math">e-e_n</span></th><th><span class="math">\dfrac{e}{2n}</span></th></tr></thead><tbody><tr><td><span class="math">1</span></td><td><span class="math">2</span></td><td><span class="math">0{,}718</span></td><td><span class="math">1{,}359</span></td></tr><tr><td><span class="math">10</span></td><td><span class="math">2{,}5937\ldots</span></td><td><span class="math">0{,}1245</span></td><td><span class="math">0{,}1359</span></td></tr><tr><td><span class="math">100</span></td><td><span class="math">2{,}7048\ldots</span></td><td><span class="math">0{,}01347</span></td><td><span class="math">0{,}01359</span></td></tr><tr><td><span class="math">1000</span></td><td><span class="math">2{,}7169\ldots</span></td><td><span class="math">0{,}001358</span></td><td><span class="math">0{,}001359</span></td></tr><tr><td><span class="math">10\,000</span></td><td><span class="math">2{,}71814\ldots</span></td><td><span class="math">0{,}0001359</span></td><td><span class="math">0{,}0001359</span></td></tr></tbody></table></div><p>La última columna anticipa el ritmo: el error es cerca de <span class="math">\frac{e}{2n}</span>. La cuenta usa el polinomio de Taylor de <span class="math">\ln(1+x)</span> (<a href="https://aaramirez.github.io/mate-calculo/07-taylor.html" target="_blank" rel="noopener">Cálculo, cap. 7</a>): <span class="math">n\ln(1+\frac1n)=1-\frac1{2n}+\frac1{3n^2}-\cdots</span>, así que <span class="math">e_n=e\cdot e^{-1/(2n)+\cdots}\approx e\bigl(1-\frac1{2n}\bigr)</span>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Un decimal más cuesta diez veces más términos. Una fila por cada n: 1, 10, 100, 1000 y 10 000. En cada una, el valor de e sub n con sus cifras correctas de e en verde: ninguna decimal, ninguna, una, dos y tres. Una barra en escala logarítmica muestra el error e menos e sub n, que baja de 0,72 a 0,00014, y al lado el valor de e sobre 2n, casi igual.">
+<text x="30.0" y="30.0" class="t t-b" text-anchor="start">n</text>
+<text x="130.0" y="30.0" class="t t-b" text-anchor="start">eₙ = (1 + 1/n)ⁿ</text>
+<text x="330.0" y="30.0" class="t t-b" text-anchor="start">error e − eₙ (escala logarítmica)</text>
+<text x="650.0" y="30.0" class="t t-b" text-anchor="start">e/(2n)</text>
+<text x="30.0" y="75.0" class="t t-mono" text-anchor="start">1</text>
+<text x="130" y="75" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">2,</tspan><tspan style="fill:var(--muted)">000000</tspan></text>
+<rect x="330.0" y="60.0" width="232.3" height="20.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="568.3" y="75.0" class="t t-s t-mono" text-anchor="start">0,7183</text>
+<text x="650.0" y="75.0" class="t t-s t-mono" text-anchor="start">1,359</text>
+<text x="30.0" y="125.0" class="t t-mono" text-anchor="start">10</text>
+<text x="130" y="125" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">2,</tspan><tspan style="fill:var(--muted)">593742</tspan></text>
+<rect x="330.0" y="110.0" width="191.7" height="20.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="527.7" y="125.0" class="t t-s t-mono" text-anchor="start">0,1245</text>
+<text x="650.0" y="125.0" class="t t-s t-mono" text-anchor="start">0,1359</text>
+<text x="30.0" y="175.0" class="t t-mono" text-anchor="start">100</text>
+<text x="130" y="175" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">2,7</tspan><tspan style="fill:var(--muted)">04814</tspan></text>
+<rect x="330.0" y="160.0" width="140.2" height="20.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="476.2" y="175.0" class="t t-s t-mono" text-anchor="start">0,01347</text>
+<text x="650.0" y="175.0" class="t t-s t-mono" text-anchor="start">0,01359</text>
+<text x="30.0" y="225.0" class="t t-mono" text-anchor="start">1 000</text>
+<text x="130" y="225" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">2,71</tspan><tspan style="fill:var(--muted)">6924</tspan></text>
+<rect x="330.0" y="210.0" width="87.1" height="20.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="423.1" y="225.0" class="t t-s t-mono" text-anchor="start">0,001358</text>
+<text x="650.0" y="225.0" class="t t-s t-mono" text-anchor="start">0,001359</text>
+<text x="30.0" y="275.0" class="t t-mono" text-anchor="start">10 000</text>
+<text x="130" y="275" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">2,718</tspan><tspan style="fill:var(--muted)">146</tspan></text>
+<rect x="330.0" y="260.0" width="33.8" height="20.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="369.8" y="275.0" class="t t-s t-mono" text-anchor="start">0,0001359</text>
+<text x="650.0" y="275.0" class="t t-s t-mono" text-anchor="start">0,0001359</text>
+<text x="30.0" y="318.0" class="t t-s t-m" text-anchor="start">Cada fila multiplica n por 10 y gana un solo decimal: el error se divide por 10, como e/(2n).</text>
+</svg></div><figcaption><b>Un decimal más cuesta diez veces más términos.</b> Barras horizontales en escala logarítmica para <span class="math">n=1</span>, <span class="math">10</span>, <span class="math">100</span>, <span class="math">1000</span> y <span class="math">10\,000</span>, con el valor de <span class="math">e_n</span> y sus cifras correctas de <span class="math">e</span> resaltadas en verde: ninguna, ninguna, una (<span class="math">2{,}7</span>), dos (<span class="math">2{,}71</span>) y tres (<span class="math">2{,}718</span>). La columna del error <span class="math">e-e_n</span> baja de <span class="math">0{,}72</span> a <span class="math">0{,}00014</span>, siempre pegada a <span class="math">e/(2n)</span>.</figcaption></figure><div class="prose"><p>Una sucesión creciente da aproximaciones por defecto, pero no dice cuánto falta. Para encerrar a <span class="math">e</span> hace falta una compañera que baje.</p></div><div class="enunciado enunciado-proposicion" id="s02-fn"><p class="enunciado-t"><b>Proposición 2.5</b> <span class="nombre">(la compañera que baja)</span></p><p><span class="math">f_n=\bigl(1+\frac1n\bigr)^{n+1}</span> es estrictamente decreciente, y para todo <span class="math">n</span></p><div class="math-display" id="eq:s02-encierro">e_n&lt;e&lt;f_n,\qquad f_n-e_n=\frac{e_n}{n}&lt;\frac3n .\tag{2.3}</div></div><div class="prose"><p>La idea: el cociente de dos términos consecutivos de <span class="math">(f_n)</span> se compara con 1 usando la desigualdad de Bernoulli del <a href="01-sucesiones-y-limite.html">cap. 1</a>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-fn">Proposición 2.5</a></summary><p>Para <span class="math">n\ge2</span>,</p><div class="math-display">\frac{f_{n-1}}{f_n}=\frac{\bigl(\frac{n}{n-1}\bigr)^{n}}{\bigl(\frac{n+1}{n}\bigr)^{n+1}}=\Bigl(\frac{n^2}{n^2-1}\Bigr)^{n}\frac{n}{n+1}=\Bigl(1+\frac1{n^2-1}\Bigr)^{n}\frac{n}{n+1}.</div><p>Por Bernoulli, <span class="math">\bigl(1+\frac1{n^2-1}\bigr)^n\ge1+\frac{n}{n^2-1}&gt;1+\frac1n=\frac{n+1}{n}</span>, así que el cociente es mayor que 1 y <span class="math">f_{n-1}&gt;f_n</span>. Además <span class="math">f_n=e_n\bigl(1+\frac1n\bigr)=e_n+\frac{e_n}{n}</span>, y <span class="math">\frac{e_n}{n}&lt;\frac3n\to0</span>; por el álgebra de límites, <span class="math">f_n\to e</span>. Una sucesión estrictamente creciente queda por debajo de su límite y una estrictamente decreciente, por encima: <span class="math">e_n&lt;e&lt;f_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n=1000</span>, <span class="math">2{,}71692&lt;e&lt;2{,}71964</span>: dos decimales seguros. Para seis decimales con <span class="math">(1+\frac1n)^n</span> el error debe bajar de <span class="math">0{,}5\cdot10^{-6}</span>, y <span class="math">\frac e{2n}&lt;5\cdot10^{-7}</span> pide <span class="math">n</span> mayor que unos <span class="math">2{,}7</span> millones. La serie <span class="math">\sum\frac1{k!}</span>, que aparece como techo en la demostración, da esos seis decimales con solo diez términos; el <a href="10-series-de-taylor.html">cap. 10</a> se ocupa de ella.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="e atrapado entre dos sucesiones. Para n de 1 a 30, los puntos azules de e sub n igual a 1 más 1 sobre n a la n suben desde 2, y los naranjas de f sub n igual a 1 más 1 sobre n a la n más 1 bajan desde 4. La recta punteada y igual a e queda siempre entre las dos. Un corchete en n igual a 10 marca el intervalo de 2,594 a 2,853, de ancho cerca de 0,26.">
+<defs><marker id="s02-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M70.0 311.4 L670.0 311.4" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="315.4" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 243.2 L670.0 243.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="247.2" class="t t-s t-m" text-anchor="end">2,5</text>
+<path d="M70.0 175.0 L670.0 175.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="179.0" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M70.0 106.8 L670.0 106.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="110.8" class="t t-s t-m" text-anchor="end">3,5</text>
+<path d="M70.0 38.6 L670.0 38.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="42.6" class="t t-s t-m" text-anchor="end">4</text>
+<path d="M70.0 325.0 L678.0 325.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d5-muted)"/>
+<path d="M70.0 325.0 L70.0 19.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d5-muted)"/>
+<path d="M89.7 325.0 L89.7 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="89.7" y="341.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M168.4 325.0 L168.4 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="168.4" y="341.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M266.7 325.0 L266.7 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="266.7" y="341.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M365.1 325.0 L365.1 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="365.1" y="341.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M463.4 325.0 L463.4 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="463.4" y="341.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M561.8 325.0 L561.8 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="561.8" y="341.0" class="t t-s t-m" text-anchor="middle">25</text>
+<path d="M660.2 325.0 L660.2 329.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="660.2" y="341.0" class="t t-s t-m" text-anchor="middle">30</text>
+<text x="680.0" y="329.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="21.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M70.0 213.4 L670.0 213.4" class="ln ln-d" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="674.0" y="217.4" class="t t-b" text-anchor="start" style="fill:var(--good)">e</text>
+<circle cx="89.7" cy="311.4" r="4" style="fill:var(--accent)"/>
+<circle cx="89.7" cy="38.6" r="4" style="fill:var(--warm)"/>
+<circle cx="109.3" cy="277.3" r="4" style="fill:var(--accent)"/>
+<circle cx="109.3" cy="123.9" r="4" style="fill:var(--warm)"/>
+<circle cx="129.0" cy="260.9" r="4" style="fill:var(--accent)"/>
+<circle cx="129.0" cy="153.1" r="4" style="fill:var(--warm)"/>
+<circle cx="148.7" cy="251.2" r="4" style="fill:var(--accent)"/>
+<circle cx="148.7" cy="167.9" r="4" style="fill:var(--warm)"/>
+<circle cx="168.4" cy="244.8" r="4" style="fill:var(--accent)"/>
+<circle cx="168.4" cy="176.9" r="4" style="fill:var(--warm)"/>
+<circle cx="188.0" cy="240.2" r="4" style="fill:var(--accent)"/>
+<circle cx="188.0" cy="182.9" r="4" style="fill:var(--warm)"/>
+<circle cx="207.7" cy="236.8" r="4" style="fill:var(--accent)"/>
+<circle cx="207.7" cy="187.2" r="4" style="fill:var(--warm)"/>
+<circle cx="227.4" cy="234.2" r="4" style="fill:var(--accent)"/>
+<circle cx="227.4" cy="190.5" r="4" style="fill:var(--warm)"/>
+<circle cx="247.0" cy="232.1" r="4" style="fill:var(--accent)"/>
+<circle cx="247.0" cy="193.0" r="4" style="fill:var(--warm)"/>
+<circle cx="266.7" cy="230.4" r="4" style="fill:var(--accent)"/>
+<circle cx="266.7" cy="195.0" r="4" style="fill:var(--warm)"/>
+<circle cx="286.4" cy="229.0" r="4" style="fill:var(--accent)"/>
+<circle cx="286.4" cy="196.7" r="4" style="fill:var(--warm)"/>
+<circle cx="306.1" cy="227.8" r="4" style="fill:var(--accent)"/>
+<circle cx="306.1" cy="198.1" r="4" style="fill:var(--warm)"/>
+<circle cx="325.7" cy="226.7" r="4" style="fill:var(--accent)"/>
+<circle cx="325.7" cy="199.2" r="4" style="fill:var(--warm)"/>
+<circle cx="345.4" cy="225.8" r="4" style="fill:var(--accent)"/>
+<circle cx="345.4" cy="200.3" r="4" style="fill:var(--warm)"/>
+<circle cx="365.1" cy="225.1" r="4" style="fill:var(--accent)"/>
+<circle cx="365.1" cy="201.1" r="4" style="fill:var(--warm)"/>
+<circle cx="384.8" cy="224.4" r="4" style="fill:var(--accent)"/>
+<circle cx="384.8" cy="201.9" r="4" style="fill:var(--warm)"/>
+<circle cx="404.4" cy="223.8" r="4" style="fill:var(--accent)"/>
+<circle cx="404.4" cy="202.6" r="4" style="fill:var(--warm)"/>
+<circle cx="424.1" cy="223.2" r="4" style="fill:var(--accent)"/>
+<circle cx="424.1" cy="203.2" r="4" style="fill:var(--warm)"/>
+<circle cx="443.8" cy="222.7" r="4" style="fill:var(--accent)"/>
+<circle cx="443.8" cy="203.7" r="4" style="fill:var(--warm)"/>
+<circle cx="463.4" cy="222.3" r="4" style="fill:var(--accent)"/>
+<circle cx="463.4" cy="204.2" r="4" style="fill:var(--warm)"/>
+<circle cx="483.1" cy="221.9" r="4" style="fill:var(--accent)"/>
+<circle cx="483.1" cy="204.6" r="4" style="fill:var(--warm)"/>
+<circle cx="502.8" cy="221.5" r="4" style="fill:var(--accent)"/>
+<circle cx="502.8" cy="205.0" r="4" style="fill:var(--warm)"/>
+<circle cx="522.5" cy="221.2" r="4" style="fill:var(--accent)"/>
+<circle cx="522.5" cy="205.4" r="4" style="fill:var(--warm)"/>
+<circle cx="542.1" cy="220.9" r="4" style="fill:var(--accent)"/>
+<circle cx="542.1" cy="205.7" r="4" style="fill:var(--warm)"/>
+<circle cx="561.8" cy="220.6" r="4" style="fill:var(--accent)"/>
+<circle cx="561.8" cy="206.0" r="4" style="fill:var(--warm)"/>
+<circle cx="581.5" cy="220.3" r="4" style="fill:var(--accent)"/>
+<circle cx="581.5" cy="206.3" r="4" style="fill:var(--warm)"/>
+<circle cx="601.1" cy="220.1" r="4" style="fill:var(--accent)"/>
+<circle cx="601.1" cy="206.6" r="4" style="fill:var(--warm)"/>
+<circle cx="620.8" cy="219.8" r="4" style="fill:var(--accent)"/>
+<circle cx="620.8" cy="206.8" r="4" style="fill:var(--warm)"/>
+<circle cx="640.5" cy="219.6" r="4" style="fill:var(--accent)"/>
+<circle cx="640.5" cy="207.0" r="4" style="fill:var(--warm)"/>
+<circle cx="660.2" cy="219.4" r="4" style="fill:var(--accent)"/>
+<circle cx="660.2" cy="207.3" r="4" style="fill:var(--warm)"/>
+<path d="M278.7 195.0 L286.7 195.0 L286.7 230.4 L278.7 230.4" class="ln" style="stroke:var(--ink);stroke-width:1.4"/>
+<path d="M286.7 212.7 L357.1 90.7" class="ln ln-d" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="359.1" y="54.7" width="220.0" height="70.0" rx="6" class="caja"/>
+<text x="369.1" y="72.7" class="t t-s t-b" text-anchor="start">en n = 10:</text>
+<text x="369.1" y="90.7" class="t t-s t-mono" text-anchor="start">e₁₀ = 2,594 &lt; e &lt; f₁₀ = 2,853</text>
+<text x="369.1" y="110.7" class="t t-s" text-anchor="start">ancho e₁₀/10 ≈ 0,26</text>
+<text x="117.3" y="42.6" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">fₙ = (1 + 1/n)ⁿ⁺¹ baja</text>
+<text x="117.3" y="315.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">eₙ = (1 + 1/n)ⁿ sube</text>
+</svg></div><figcaption><b>e atrapado entre dos sucesiones.</b> Para <span class="math">n</span> de 1 a 30, los puntos azules de <span class="math">e_n</span> suben desde 2 y los naranjas de <span class="math">f_n</span> bajan desde 4. La recta punteada <span class="math">y=e</span> queda siempre entre las dos. Un corchete en <span class="math">n=10</span> marca el intervalo <span class="math">[2{,}594;\ 2{,}853]</span>, de ancho <span class="math">e_{10}/10\approx0{,}26</span>.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lado a lado, (1 + 1/n)ⁿ, que sube, y (1 + 1/n)ⁿ⁺¹, que baja: mira el número e quedar atrapado entre las dos</h3></div><p class="hint">Mueve <span class="math">n</span> (de 1 a 100 000, en escala logarítmica). La gráfica muestra las dos sucesiones hasta ese <span class="math">n</span> y la recta <span class="math">y=e</span>; el recuadro amplía el intervalo <span class="math">[e_n,f_n]</span> alrededor de <span class="math">e</span>. La lectura da el intervalo, su ancho y cuántos decimales de <span class="math">e</span> quedan garantizados.</p><div class="ctls">
+  <label class="ctl">n = <output id="s2d-n-o"></output>
+    <input id="s2d-n" type="range" min="0" max="500" step="1" value="100"></label>
+</div>
+<div class="btns"><button type="button" id="s2d-x10" class="primary">n × 10</button><button type="button" id="s2d-uno">Volver a n = 1</button></div>
+<canvas id="s2d-cv" role="img" aria-label="A la izquierda, las sucesiones e sub n, creciente, en azul, y f sub n, decreciente, en naranja, desde n igual a 1 hasta el n elegido, con la recta y igual a e punteada en verde entre las dos. A la derecha, un recuadro amplía el intervalo de e sub n a f sub n y marca dónde cae e."></canvas>
+<p class="hint">El deslizador va en escala logarítmica, de 1 a 100 000. El eje horizontal de la gráfica también es logarítmico.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>eₙ = (1 + 1/n)ⁿ</span><span><i style="background:var(--warm)"></i>fₙ = (1 + 1/n)ⁿ⁺¹</span><span><i style="background:var(--good)"></i>e</span></div>
+<div class="readout texto" id="s2d-out" aria-live="polite"></div></div><div class="prose"><p>La misma prueba, con <span class="math">x</span> en lugar de 1, muestra que <span class="math">\bigl(1+\frac xn\bigr)^n\to e^x</span>, el interés compuesto continuo a la tasa <span class="math">x</span>. Funciones da la exponencial (<a href="https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html" target="_blank" rel="noopener">Funciones, cap. 8</a>), y Cálculo usa el límite en la variable real (<a href="https://aaramirez.github.io/mate-calculo/02-limites.html" target="_blank" rel="noopener">cap. 2</a>), cuya existencia descansa en este teorema.</p></div></section>
+<section><h2>Recurrencias: √2 por el método de Herón</h2><div class="prose"><p>Herón de Alejandría describió, hacia el siglo I, un método para sacar raíces cuadradas que ya se usaba en Babilonia. Su idea es geométrica: buscar un cuadrado de área 2.</p></div><div class="analogia"><b>Imagínalo así</b><p>Se quiere un cuadrado de área 2. Se empieza con un rectángulo de área 2 cualquiera: lado <span class="math">x</span> y lado <span class="math">\frac2x</span>. Si <span class="math">x</span> es demasiado grande, <span class="math">\frac2x</span> es demasiado chico, y viceversa. El promedio de los dos lados queda en medio, más cerca del lado del cuadrado. Se toma ese promedio como el lado nuevo, se calcula el otro lado para que el área siga siendo 2, y se repite. El rectángulo se va pareciendo cada vez más a un cuadrado.</p></div><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 270" role="img" aria-label="Del rectángulo al cuadrado. Tres rectángulos de área 2 dibujados a escala: el primero de 2 por 1; el segundo de 1,5 por 1,333; el tercero de 1,4167 por 1,4118, casi un cuadrado. Bajo cada uno, el promedio de sus lados, que es el lado largo del siguiente. Sobre cada rectángulo, un cuadrado punteado de lado raíz de 2, 1,41421, como referencia.">
+<defs><marker id="s02-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="90.0" width="180.0" height="90.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="40.0" y="52.7" width="127.3" height="127.3" rx="0" class="ln" style="stroke:var(--good);stroke-dasharray:4 4;stroke-width:1.4"/>
+<text x="130.0" y="140.0" class="t t-s t-b" text-anchor="middle">área 2</text>
+<text x="130.0" y="202.0" class="t t-s t-mono" text-anchor="middle">2 × 1</text>
+<text x="130.0" y="222.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">promedio (2 + 1)/2 = 1,5</text>
+<rect x="290.0" y="60.0" width="135.0" height="120.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="290.0" y="52.7" width="127.3" height="127.3" rx="0" class="ln" style="stroke:var(--good);stroke-dasharray:4 4;stroke-width:1.4"/>
+<text x="357.5" y="125.0" class="t t-s t-b" text-anchor="middle">área 2</text>
+<text x="357.5" y="202.0" class="t t-s t-mono" text-anchor="middle">1,5 × 1,333</text>
+<text x="357.5" y="222.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">promedio = 17/12 ≈ 1,4167</text>
+<rect x="520.0" y="52.9" width="127.5" height="127.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="520.0" y="52.7" width="127.3" height="127.3" rx="0" class="ln" style="stroke:var(--good);stroke-dasharray:4 4;stroke-width:1.4"/>
+<text x="583.8" y="121.5" class="t t-s t-b" text-anchor="middle">área 2</text>
+<text x="583.8" y="202.0" class="t t-s t-mono" text-anchor="middle">1,4167 × 1,4118</text>
+<text x="583.8" y="222.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">casi un cuadrado</text>
+<path d="M230.0 110.0 L280.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d6-muted)"/>
+<path d="M435.0 110.0 L510.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d6-muted)"/>
+<text x="40.0" y="255.0" class="t t-s" text-anchor="start" style="fill:var(--good)">En punteado verde, el cuadrado de lado √2 = 1,41421…: cada paso se le parece más.</text>
+</svg></div><figcaption><b>Del rectángulo al cuadrado.</b> Tres rectángulos de área 2 dibujados a escala. El primero, de <span class="math">2\times1</span>; el segundo, de <span class="math">1{,}5\times1{,}333</span>; el tercero, de <span class="math">1{,}4167\times1{,}4118</span>, casi un cuadrado. Bajo cada uno, el promedio de sus lados, que es el lado largo del siguiente. Un cuadrado punteado de lado √2 = 1,41421… sirve de referencia.</figcaption></figure><div class="enunciado enunciado-definicion" id="s02-heron"><p class="enunciado-t"><b>Definición 2.6</b> <span class="nombre">(recurrencia de Herón para √2)</span></p><div class="math-display" id="eq:s02-heron">x_1=2,\qquad x_{n+1}=\frac12\Bigl(x_n+\frac2{x_n}\Bigr).\tag{2.4}</div></div><div class="prose"><p>Los primeros términos son <span class="math">2</span>; <span class="math">1{,}5</span>; <span class="math">1{,}41666\ldots</span>; <span class="math">1{,}41421568\ldots</span>; <span class="math">1{,}41421356237469\ldots</span>, y <span class="math">\sqrt2=1{,}41421356237309\ldots</span> Son las fracciones <span class="math">2</span>, <span class="math">\frac32</span>, <span class="math">\frac{17}{12}</span>, <span class="math">\frac{577}{408}</span>, <span class="math">\frac{665\,857}{470\,832}</span>: todos los términos son racionales, aunque el límite no lo es. El <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> usa justamente esa sucesión para mostrar por qué los racionales tienen huecos.</p></div><div class="enunciado enunciado-teorema" id="s02-heron-conv"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(Herón converge a √2)</span></p><p>La sucesión <a class="ref" href="#eq:s02-heron">(2.4)</a> es decreciente, cumple <span class="math">x_n\ge\sqrt2</span> para todo <span class="math">n</span> y converge a <span class="math">\sqrt2</span>. Además, con <span class="math">\varepsilon_n=x_n-\sqrt2</span>,</p><div class="math-display" id="eq:s02-cuadratica">\varepsilon_{n+1}=\frac{\varepsilon_n^2}{2x_n}\le\frac{\varepsilon_n^2}{2\sqrt2}.\tag{2.5}</div></div><div class="prose"><p>La idea: una cuenta de una línea da <a class="ref" href="#eq:s02-cuadratica">(2.5)</a>, que dice a la vez que ningún término baja de <span class="math">\sqrt2</span> y que el error se eleva al cuadrado. Lo demás es convergencia monótona.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-heron-conv">Teorema 2.7</a></summary><p>Todos los términos son positivos, por inducción. Restando <span class="math">\sqrt2</span>,</p><div class="math-display">x_{n+1}-\sqrt2=\frac{x_n^2-2\sqrt2\,x_n+2}{2x_n}=\frac{(x_n-\sqrt2)^2}{2x_n}\ge0 ,</div><p>lo que prueba <a class="ref" href="#eq:s02-cuadratica">(2.5)</a> y que <span class="math">x_{n+1}\ge\sqrt2</span>; también <span class="math">x_1=2\ge\sqrt2</span>. <b>Decrece:</b> <span class="math">x_n-x_{n+1}=\frac{x_n^2-2}{2x_n}\ge0</span>, porque <span class="math">x_n\ge\sqrt2</span>. Una sucesión decreciente y acotada inferiormente converge, por el <a class="ref" href="#s02-monotona-conv">Teorema 2.2</a>; sea <span class="math">L</span> su límite, con <span class="math">L\ge\sqrt2&gt;0</span>. Tomando límite en <a class="ref" href="#eq:s02-heron">(2.4)</a> (el álgebra de límites, con <span class="math">L\ne0</span>), <span class="math">L=\frac12(L+\frac2L)</span>, de donde <span class="math">L^2=2</span> y <span class="math">L=\sqrt2</span>. La desigualdad de <a class="ref" href="#eq:s02-cuadratica">(2.5)</a> sale de <span class="math">x_n\ge\sqrt2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El valor inicial no importa mucho: si <span class="math">x_1</span> es cualquier número positivo, la misma cuenta da <span class="math">x_2\ge\sqrt2</span>, y desde <span class="math">x_2</span> la sucesión decrece hacia <span class="math">\sqrt2</span>. Con <span class="math">x_1=2</span> decrece desde el principio.</p></div><figure class="fig fig-flujo" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Herón como algoritmo. Entrada: el número a mayor que 0, un valor inicial x mayor que 0 y una tolerancia. Se calcula el otro lado a sobre x, se promedia con x igual a un medio de x más a sobre x, y se pregunta si el valor absoluto de x al cuadrado menos a ya es menor que la tolerancia. Si no, se repite; si sí, se devuelve x. Al costado, la garantía del teorema: desde el segundo paso los x bajan hacia raíz de a y nunca la cruzan.">
+<defs><marker id="s02-d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="s02-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="s02-d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="70.0" y="20.0" width="300.0" height="50.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="220.0" y="42.0" class="t t-s t-b" text-anchor="middle">Entrada: a &gt; 0, x &gt; 0, tolerancia</text>
+<text x="220.0" y="60.0" class="t t-s t-m" text-anchor="middle">(para √2: a = 2, x = 2)</text>
+<path d="M220.0 70.0 L220.0 96.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d7-muted)"/>
+<rect x="70.0" y="100.0" width="300.0" height="44.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="220.0" y="127.0" class="t t-s" text-anchor="middle">otro lado del rectángulo: a / x</text>
+<path d="M220.0 144.0 L220.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d7-muted)"/>
+<rect x="70.0" y="174.0" width="300.0" height="44.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="220.0" y="201.0" class="t t-s t-b t-mono" text-anchor="middle">promedio:  x ← ½ (x + a/x)</text>
+<path d="M220.0 218.0 L220.0 244.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d7-muted)"/>
+<path d="M220 248 L350 288 L220 328 L90 288 Z" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="220.0" y="292.0" class="t t-s t-b" text-anchor="middle">¿|x² − a| &lt; tolerancia?</text>
+<path d="M220.0 328.0 L220.0 360.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s02-d7-good)"/>
+<text x="228.0" y="348.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="110.0" y="364.0" width="220.0" height="40.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="220.0" y="389.0" class="t t-s t-b" text-anchor="middle">devuelve x ≈ √a</text>
+<path d="M90 288 L35 288 L35 196 L66 196" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#s02-d7-warm)"/>
+<text x="28.0" y="250.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">no</text>
+<rect x="430.0" y="120.0" width="310.0" height="160.0" rx="8" class="caja" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="446.0" y="146.0" class="t t-s t-b" text-anchor="start">La garantía del teorema</text>
+<text x="446.0" y="174.0" class="t t-s" text-anchor="start">· x₂ ≥ √a, sea cual sea x₁ &gt; 0</text>
+<text x="446.0" y="196.0" class="t t-s" text-anchor="start">· desde x₂, los x decrecen</text>
+<text x="446.0" y="218.0" class="t t-s" text-anchor="start">· nunca cruzan √a: error ≥ 0</text>
+<text x="446.0" y="240.0" class="t t-s" text-anchor="start">· error nuevo = error² / (2x)</text>
+<text x="446.0" y="262.0" class="t t-s" text-anchor="start">· las cifras correctas se duplican</text>
+</svg></div><figcaption><b>Herón como algoritmo.</b> Entrada: el número <span class="math">a&gt;0</span>, un valor inicial <span class="math">x&gt;0</span> y una tolerancia. Se calcula el otro lado <span class="math">a/x</span>, se promedia, <span class="math">x\leftarrow\frac12(x+a/x)</span>, y se pregunta si <span class="math">|x^2-a|</span> ya es menor que la tolerancia. Si no, se repite; si sí, se devuelve <span class="math">x</span>. Al costado, la garantía del teorema: desde el segundo paso los <span class="math">x</span> bajan hacia √a y nunca la cruzan.</figcaption></figure><div class="prose"><p>La fórmula <a class="ref" href="#eq:s02-cuadratica">(2.5)</a> explica la velocidad. Como <span class="math">2\sqrt2\approx2{,}83</span>, si el error tiene <span class="math">d</span> ceros después de la coma, el siguiente tiene unos <span class="math">2d</span>: <b>las cifras correctas se duplican</b> en cada paso. Es la <b>convergencia cuadrática</b> (<i>quadratic convergence</i>). Herón es el método de Newton aplicado a <span class="math">x^2-2=0</span> (<a href="https://aaramirez.github.io/mate-calculo/07-taylor.html" target="_blank" rel="noopener">Cálculo, cap. 7</a>), y el estudio general del orden de convergencia es de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Las cifras correctas se duplican. Una tabla con los términos x sub 1 a x sub 6 de Herón para raíz de 2, escritos con 15 decimales. En cada uno, las cifras que coinciden con raíz de 2, 1,414213562373095, están en verde y las demás en gris. En x sub 3, x sub 4 y x sub 5 coinciden 2, 5 y 11 decimales, y x sub 6 coincide en todos los que caben en la fila. A la derecha, el error de cada término: 0,59; 0,086; 0,0025; 2,1 por 10 a la menos 6; 1,6 por 10 a la menos 12 y 9 por 10 a la menos 25.">
+<text x="30.0" y="32.0" class="t t-b" text-anchor="start">término</text>
+<text x="130.0" y="32.0" class="t t-b" text-anchor="start">valor con 15 decimales</text>
+<text x="470.0" y="32.0" class="t t-b" text-anchor="middle">decimales</text>
+<text x="640.0" y="32.0" class="t t-b" text-anchor="middle">error</text>
+<text x="30.0" y="70.0" class="t t-b t-mono" text-anchor="start">x₁</text>
+<text x="130" y="70" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700"></tspan><tspan style="fill:var(--muted)">2,000000000000000</tspan></text>
+<text x="470.0" y="70.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="640.0" y="70.0" class="t t-mono" text-anchor="middle">0,59</text>
+<text x="30.0" y="110.0" class="t t-b t-mono" text-anchor="start">x₂</text>
+<text x="130" y="110" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">1,</tspan><tspan style="fill:var(--muted)">500000000000000</tspan></text>
+<text x="470.0" y="110.0" class="t t-mono t-b" text-anchor="middle">0</text>
+<text x="640.0" y="110.0" class="t t-mono" text-anchor="middle">0,086</text>
+<text x="30.0" y="150.0" class="t t-b t-mono" text-anchor="start">x₃</text>
+<text x="130" y="150" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">1,41</tspan><tspan style="fill:var(--muted)">6666666666667</tspan></text>
+<text x="470.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">2</text>
+<text x="640.0" y="150.0" class="t t-mono" text-anchor="middle">0,0025</text>
+<text x="30.0" y="190.0" class="t t-b t-mono" text-anchor="start">x₄</text>
+<text x="130" y="190" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">1,41421</tspan><tspan style="fill:var(--muted)">5686274510</tspan></text>
+<text x="470.0" y="190.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">5</text>
+<text x="640.0" y="190.0" class="t t-mono" text-anchor="middle">2,1·10⁻⁶</text>
+<text x="30.0" y="230.0" class="t t-b t-mono" text-anchor="start">x₅</text>
+<text x="130" y="230" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">1,41421356237</tspan><tspan style="fill:var(--muted)">4690</tspan></text>
+<text x="470.0" y="230.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">11</text>
+<text x="640.0" y="230.0" class="t t-mono" text-anchor="middle">1,6·10⁻¹²</text>
+<text x="30.0" y="270.0" class="t t-b t-mono" text-anchor="start">x₆</text>
+<text x="130" y="270" class="t t-mono" style="font-size:15px"><tspan style="fill:var(--good);font-weight:700">1,414213562373095</tspan><tspan style="fill:var(--muted)"></tspan></text>
+<text x="470.0" y="270.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">15+</text>
+<text x="640.0" y="270.0" class="t t-mono" text-anchor="middle">9·10⁻²⁵</text>
+<text x="30.0" y="318.0" class="t t-s t-m" text-anchor="start">√2 = 1,414213562373095…   En cada paso, los decimales correctos pasan de d a unos 2d.</text>
+</svg></div><figcaption><b>Las cifras correctas se duplican.</b> Una tabla con los términos <span class="math">x_1</span> a <span class="math">x_6</span> escritos con 15 decimales. En cada uno, las cifras que coinciden con √2 = 1,414213562373095… están en verde y las demás en gris. En <span class="math">x_3</span>, <span class="math">x_4</span> y <span class="math">x_5</span> coinciden 2, 5 y 11 decimales, y <span class="math">x_6</span> coincide en todos los que caben en la fila. A la derecha, el error de cada término: <span class="math">0{,}59</span>; <span class="math">0{,}086</span>; <span class="math">0{,}0025</span>; <span class="math">2{,}1\cdot10^{-6}</span>; <span class="math">1{,}6\cdot10^{-12}</span> y <span class="math">9\cdot10^{-25}</span>.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La escalera de Herón: mueve el valor inicial y mira la sucesión bajar hacia √2</h3></div><p class="hint">Mueve el valor inicial <span class="math">x_1</span> (de 0,2 a 5) y elige el número <span class="math">a</span> cuya raíz se busca. La gráfica dibuja la curva <span class="math">g(x)=\frac12(x+\frac ax)</span> y la recta <span class="math">y=x</span>; la escalera va de <span class="math">x_1</span> a <span class="math">g(x_1)</span>, de ahí a la recta, y así hasta el punto fijo <span class="math">\sqrt a</span>. La lectura lista los términos con sus decimales correctos. Prueba un <span class="math">x_1</span> menor que <span class="math">\sqrt a</span>: el primer paso salta por encima y desde ahí baja.</p><div class="opciones">
+  <label>Raíz que se busca
+    <select id="s2a-a">
+      <option value="2">√2 (a = 2)</option>
+      <option value="3">√3 (a = 3)</option>
+      <option value="10">√10 (a = 10)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Valor inicial x₁ = <output id="s2a-x-o"></output>
+    <input id="s2a-x" type="range" min="0.2" max="5" step="0.05" value="2"></label>
+  <label class="ctl">Pasos dibujados: <output id="s2a-k-o"></output>
+    <input id="s2a-k" type="range" min="1" max="7" step="1" value="4"></label>
+</div>
+<canvas id="s2a-cv" role="img" aria-label="La curva g de x igual a un medio de x más a sobre x en azul y la recta y igual a x en gris. Una escalera naranja parte de x sub 1 en el eje horizontal, sube hasta la curva, va horizontal hasta la recta y baja a la curva otra vez, acercándose al punto fijo raíz de a, marcado en verde donde la curva corta a la recta."></canvas>
+<p class="hint">Cada escalón es un paso de Herón: subir a la curva calcula xₙ₊₁ = g(xₙ), ir a la recta lo copia al eje horizontal.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>g(x) = ½(x + a/x)</span><span><i style="background:var(--muted)"></i>y = x</span><span><i style="background:var(--warm)"></i>la escalera</span><span><i style="background:var(--good)"></i>√a, el punto fijo</span></div>
+<div class="readout texto" id="s2a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Herón con 60 cifras: contar los decimales correctos</h3></div><p>Vas a iterar Herón para <span class="math">\sqrt2</span> y para <span class="math">\sqrt{10}</span> con 60 cifras significativas de mpmath (viene con SymPy) y a contar los decimales correctos de cada paso. Usa la carpeta <code>sucesiones</code> del <a href="01-sucesiones-y-limite.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>heron.py</code> y ejecútalo con <code>python heron.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Herón para raíz de 2 y raíz de 10, con 60 cifras: cuántos decimales correctos da cada paso."""</span>
+<span class="ln">from mpmath import floor, log10, mp, mpf, sqrt</span>
+<span class="ln"></span>
+<span class="ln">mp.dps = 60   # trabajar con 60 cifras significativas</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def heron(a, pasos):</span>
+<span class="ln">    raiz = sqrt(mpf(a))</span>
+<span class="ln">    x = mpf(a)            # x_1 = a (para a = 2, x_1 = 2)</span>
+<span class="ln">    print(f"\nHerón para la raíz de {a} = {mp.nstr(raiz, 25)}")</span>
+<span class="ln">    for i in range(1, pasos + 1):</span>
+<span class="ln">        error = abs(x - raiz)</span>
+<span class="ln">        decimales = int(floor(-log10(error))) if error &gt; 0 else mp.dps</span>
+<span class="ln">        print(f"  x_{i:&lt;2} = {mp.nstr(x, 25):28}  error = {mp.nstr(error, 3):10}  decimales correctos: {max(decimales, 0)}")</span>
+<span class="ln">        x = (x + a / x) / 2</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">heron(2, 7)</span>
+<span class="ln">heron(10, 8)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Anota, para cada raíz, la columna de decimales correctos y compárala con la fórmula <a class="ref" href="#eq:s02-cuadratica">(2.5)</a>.</span></li></ol><p><b>Qué observar:</b> para <span class="math">\sqrt2</span>, los decimales correctos son 0, 1, 2, 5, 11, 24 y 48: desde el tercer paso se duplican (y un poco más, porque el error se divide además por <span class="math">2x_n\approx2{,}83</span>). Para <span class="math">\sqrt{10}</span>, empezar en <span class="math">x_1=10</span> cuesta tres pasos sin ningún decimal correcto (10; 5,5; 3,659…), mientras la sucesión baja hacia <span class="math">3{,}16</span>; después aparecen 1, 3, 8, 17 y 35 decimales. La duplicación empieza solo cuando el error ya es menor que 1: lejos de la raíz, Herón avanza poco más que dividiendo por 2.</p></div></section>
+<section><h2>Subsucesiones y sus límites</h2><div class="prose"><p>La sucesión <span class="math">a_n=(-1)^n\bigl(1+\frac1n\bigr)</span> no converge: sus términos saltan entre valores cerca de <span class="math">-1</span> y cerca de <span class="math">1</span>. Pero dentro de ella hay dos sucesiones que sí convergen: los términos pares, <span class="math">1+\frac1{2k}\to1</span>, y los impares, <span class="math">-\bigl(1+\frac1{2k-1}\bigr)\to-1</span>. Las subsucesiones, definidas en el <a href="01-sucesiones-y-limite.html">cap. 1</a>, son la herramienta para describir una sucesión que no converge.</p></div><div class="enunciado enunciado-teorema" id="s02-sub"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(las subsucesiones heredan el límite)</span></p><p>Si <span class="math">a_n\to L</span>, toda subsucesión <span class="math">(a_{n_k})</span> también tiende a <span class="math">L</span>.</p></div><div class="prose"><p>La idea: el <span class="math">N</span> que sirve para la sucesión sirve para la subsucesión, porque los índices <span class="math">n_k</span> van al menos tan rápido como <span class="math">k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-sub">Teorema 2.8</a></summary><p>Dado <span class="math">\varepsilon&gt;0</span>, hay <span class="math">N</span> con <span class="math">|a_n-L|&lt;\varepsilon</span> para <span class="math">n\ge N</span>. Como <span class="math">n_k\ge k</span> (cap. 1), si <span class="math">k\ge N</span> entonces <span class="math">n_k\ge N</span> y <span class="math">|a_{n_k}-L|&lt;\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="s02-criterio-div"><p class="enunciado-t"><b>Corolario 2.9</b> <span class="nombre">(criterio de divergencia)</span></p><p>Si una sucesión tiene dos subsucesiones con límites distintos, o una subsucesión que no converge, entonces diverge.</p></div><div class="prose"><p>Así se prueba en una línea que <span class="math">(-1)^n(1+\frac1n)</span> diverge: sus pares tienden a 1 y sus impares a <span class="math">-1</span>. Lo mismo para <span class="math">\cos\frac{2\pi n}3</span>, cuyas subsucesiones <span class="math">n=3k</span> valen siempre 1. El recíproco parcial también es útil: si los pares y los impares tienden al mismo <span class="math">L</span>, toda la sucesión tiende a <span class="math">L</span> (ejercicio 6).</p></div><figure class="fig fig-esquema" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Una sucesión que no converge, vista en dos subsucesiones. Los puntos de menos uno a la n por 1 más 1 sobre n, para n de 1 a 24. Los de índice par, en verde, bajan hacia la recta y igual a 1; los de índice impar, en naranja, suben hacia y igual a menos 1. Las dos rectas punteadas son los límites de las subsucesiones, y la sucesión completa, unida por una línea gris, salta entre ellas sin acercarse a ninguna.">
+<defs><marker id="s02-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M70.0 306.8 L670.0 306.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="310.8" class="t t-s t-m" text-anchor="end">−2</text>
+<path d="M70.0 240.9 L670.0 240.9" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="244.9" class="t t-s t-m" text-anchor="end">−1</text>
+<path d="M70.0 109.1 L670.0 109.1" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="113.1" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M70.0 43.2 L670.0 43.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="47.2" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 175.0 L678.0 175.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d9-muted)"/>
+<path d="M70.0 320.0 L70.0 24.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d9-muted)"/>
+<path d="M94.5 320.0 L94.5 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="94.5" y="336.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M192.4 320.0 L192.4 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="192.4" y="336.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M314.9 320.0 L314.9 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="314.9" y="336.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M437.3 320.0 L437.3 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="437.3" y="336.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M559.8 320.0 L559.8 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="559.8" y="336.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M657.8 320.0 L657.8 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="657.8" y="336.0" class="t t-s t-m" text-anchor="middle">24</text>
+<text x="680.0" y="179.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="26.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M94.5 306.8 L119.0 76.1 L143.5 262.9 L168.0 92.6 L192.4 254.1 L216.9 98.1 L241.4 250.3 L265.9 100.9 L290.4 248.2 L314.9 102.5 L339.4 246.9 L363.9 103.6 L388.4 246.0 L412.9 104.4 L437.3 245.3 L461.8 105.0 L486.3 244.8 L510.8 105.4 L535.3 244.4 L559.8 105.8 L584.3 244.0 L608.8 106.1 L633.3 243.8 L657.8 106.3" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<path d="M70.0 109.1 L670.0 109.1" class="ln ln-d" style="stroke:var(--good);stroke-width:1.6"/>
+<path d="M70.0 240.9 L670.0 240.9" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.6"/>
+<circle cx="94.5" cy="306.8" r="4.4" style="fill:var(--warm)"/>
+<circle cx="119.0" cy="76.1" r="4.4" style="fill:var(--good)"/>
+<circle cx="143.5" cy="262.9" r="4.4" style="fill:var(--warm)"/>
+<circle cx="168.0" cy="92.6" r="4.4" style="fill:var(--good)"/>
+<circle cx="192.4" cy="254.1" r="4.4" style="fill:var(--warm)"/>
+<circle cx="216.9" cy="98.1" r="4.4" style="fill:var(--good)"/>
+<circle cx="241.4" cy="250.3" r="4.4" style="fill:var(--warm)"/>
+<circle cx="265.9" cy="100.9" r="4.4" style="fill:var(--good)"/>
+<circle cx="290.4" cy="248.2" r="4.4" style="fill:var(--warm)"/>
+<circle cx="314.9" cy="102.5" r="4.4" style="fill:var(--good)"/>
+<circle cx="339.4" cy="246.9" r="4.4" style="fill:var(--warm)"/>
+<circle cx="363.9" cy="103.6" r="4.4" style="fill:var(--good)"/>
+<circle cx="388.4" cy="246.0" r="4.4" style="fill:var(--warm)"/>
+<circle cx="412.9" cy="104.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="437.3" cy="245.3" r="4.4" style="fill:var(--warm)"/>
+<circle cx="461.8" cy="105.0" r="4.4" style="fill:var(--good)"/>
+<circle cx="486.3" cy="244.8" r="4.4" style="fill:var(--warm)"/>
+<circle cx="510.8" cy="105.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="535.3" cy="244.4" r="4.4" style="fill:var(--warm)"/>
+<circle cx="559.8" cy="105.8" r="4.4" style="fill:var(--good)"/>
+<circle cx="584.3" cy="244.0" r="4.4" style="fill:var(--warm)"/>
+<circle cx="608.8" cy="106.1" r="4.4" style="fill:var(--good)"/>
+<circle cx="633.3" cy="243.8" r="4.4" style="fill:var(--warm)"/>
+<circle cx="657.8" cy="106.3" r="4.4" style="fill:var(--good)"/>
+<text x="674.0" y="113.1" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">pares → 1</text>
+<text x="674.0" y="244.9" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">impares → −1</text>
+<text x="128.8" y="74.1" class="t t-s" text-anchor="start" style="fill:var(--good)">a₂ = 1,5</text>
+<text x="104.3" y="310.8" class="t t-s" text-anchor="start" style="fill:var(--warm)">a₁ = −2</text>
+</svg></div><figcaption><b>Una sucesión que no converge, vista en dos subsucesiones.</b> Los puntos de <span class="math">(-1)^n(1+\frac1n)</span> para <span class="math">n</span> de 1 a 24. Los de índice par, en verde, bajan hacia la recta <span class="math">y=1</span>; los de índice impar, en naranja, suben hacia <span class="math">y=-1</span>. Las dos rectas punteadas son los límites de las subsucesiones, y la sucesión completa salta entre ellas sin acercarse a ninguna.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una sucesión acotada que no converge, y las subsucesiones que sí lo hacen, resaltadas en colores</h3></div><p class="hint">Elige una sucesión acotada que no converge. En las periódicas, cada color es una subsucesión (los pares y los impares, o los índices que dejan el mismo resto al dividir por 3 o por 4) y la lectura da su límite. Con <span class="math">\operatorname{sen}n</span>, elige un valor objetivo <span class="math">t</span>: el laboratorio extrae una subsucesión con <span class="math">|\operatorname{sen}n_k-t|&lt;\frac1k</span>, que tiende a <span class="math">t</span>, aunque nadie sepa escribir sus índices con una fórmula.</p><div class="opciones">
+  <label>Sucesión acotada que no converge
+    <select id="s2b-suc">
+      <option value="0">(−1)ⁿ (1 + 1/n): pares e impares</option>
+      <option value="1">cos(2πn/3) + 1/n: restos al dividir por 3</option>
+      <option value="2">sen(πn/2) (1 − 1/n): restos al dividir por 4</option>
+      <option value="3">sen n: una subsucesión hacia el valor t</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Términos: n hasta <output id="s2b-n-o"></output>
+    <input id="s2b-n" type="range" min="12" max="600" step="1" value="60"></label>
+  <label class="ctl">Valor objetivo t (solo para sen n) = <output id="s2b-t-o"></output>
+    <input id="s2b-t" type="range" min="-1" max="1" step="0.01" value="0.5"></label>
+</div>
+<canvas id="s2b-cv" role="img" aria-label="Gráfica de los puntos n, a sub n de la sucesión elegida. Cada subsucesión está pintada de un color y su límite aparece como una recta punteada del mismo color. Con seno de n, los términos están en gris y la subsucesión extraída hacia el valor t está resaltada en verde y unida por una línea."></canvas>
+<p class="hint">En las tres primeras, cada color junta los índices n que dejan el mismo resto al dividir por 2, 3 o 4.</p>
+<div class="legend" id="s2b-ley"></div>
+<div class="readout texto" id="s2b-out" aria-live="polite"></div></div><div class="prose"><p>Los números a los que tienden las subsucesiones de una sucesión son sus <b>valores de acumulación</b> o <b>puntos de acumulación</b> de la sucesión; el mayor y el menor son el límite superior y el límite inferior, el tema del <a href="03-cauchy-y-limites-superiores.html">cap. 3</a>.</p></div></section>
+<section><h2>Toda sucesión tiene una subsucesión monótona</h2><div class="prose"><p>El teorema de convergencia monótona pide una sucesión monótona. Casi ninguna lo es; pero todas esconden una subsucesión que sí.</p></div><div class="enunciado enunciado-definicion" id="s02-pico"><p class="enunciado-t"><b>Definición 2.10</b> <span class="nombre">(pico)</span></p><p>El término <span class="math">a_m</span> es un <b>pico</b> (<i>peak</i>) de la sucesión si es mayor que todos los que vienen después: <span class="math">a_m&gt;a_n</span> para todo <span class="math">n&gt;m</span>.</p></div><div class="prose"><p>Imagina los términos como edificios en fila, uno por cada <span class="math">n</span>, y alguien parado en la azotea del edificio <span class="math">m</span> mirando hacia la derecha. El término <span class="math">a_m</span> es un pico si desde ahí no ve ningún edificio tan alto como el suyo.</p></div><div class="enunciado enunciado-teorema" id="s02-sub-monotona"><p class="enunciado-t"><b>Teorema 2.11</b> <span class="nombre">(subsucesión monótona)</span></p><p>Toda sucesión de números reales tiene una subsucesión monótona.</p></div><div class="prose"><p>La idea: o hay infinitos picos, y en fila forman una subsucesión decreciente, o hay finitos, y después del último cada término tiene a su derecha uno igual o más alto, con el que se arma una subsucesión creciente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-sub-monotona">Teorema 2.11</a></summary><p><b>Caso 1: infinitos picos.</b> Sean <span class="math">m_1&lt;m_2&lt;\cdots</span> sus índices. Como <span class="math">a_{m_k}</span> es pico y <span class="math">m_{k+1}&gt;m_k</span>, <span class="math">a_{m_k}&gt;a_{m_{k+1}}</span>: la subsucesión <span class="math">(a_{m_k})</span> es estrictamente decreciente.</p><p><b>Caso 2: finitos picos (quizás ninguno).</b> Sea <span class="math">n_1</span> un índice mayor que todos los de los picos. Como <span class="math">a_{n_1}</span> no es pico, hay <span class="math">n_2&gt;n_1</span> con <span class="math">a_{n_2}\ge a_{n_1}</span>. Como <span class="math">n_2</span> también está después del último pico, <span class="math">a_{n_2}</span> no es pico y hay <span class="math">n_3&gt;n_2</span> con <span class="math">a_{n_3}\ge a_{n_2}</span>. Siguiendo así (por inducción) se obtiene una subsucesión creciente <span class="math">(a_{n_k})</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="El algoritmo de los picos y la cadena de Bolzano-Weierstrass. Arriba, 16 términos de una sucesión como barras; después de ellos todos los términos son menores que 0,5. Los picos, más altos que todo lo que tienen a la derecha, son los términos 2, 4, 6, 8, 10, 12, 14 y 16, en verde; los demás, en gris, tienen una flecha al término siguiente, que es más alto. Los picos en fila bajan: 3,4; 2,9; 2,4; 2,1; 1,9; 1,5; 1,2; 0,8, una subsucesión decreciente. Abajo, la cadena de la demostración: acotada, tiene una subsucesión monótona, esa subsucesión es acotada, converge.">
+<defs><marker id="s02-d10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M40.0 260.0 L720.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="50.0" y="128.0" width="32.0" height="132.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="66.0" y="276.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="66.0" y="122.0" class="t t-s t-mono" text-anchor="middle">2,2</text>
+<path d="M76.0 142.0 Q87.0 128.0 100.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="92.0" y="56.0" width="32.0" height="204.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="108.0" y="276.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="108.0" y="50.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">3,4</text>
+<rect x="134.0" y="200.0" width="32.0" height="60.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="276.0" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="150.0" y="194.0" class="t t-s t-mono" text-anchor="middle">1,0</text>
+<path d="M160.0 214.0 Q171.0 200.0 184.0 212.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="176.0" y="86.0" width="32.0" height="174.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="192.0" y="276.0" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="192.0" y="80.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">2,9</text>
+<rect x="218.0" y="152.0" width="32.0" height="108.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="234.0" y="276.0" class="t t-s t-m" text-anchor="middle">5</text>
+<text x="234.0" y="146.0" class="t t-s t-mono" text-anchor="middle">1,8</text>
+<path d="M244.0 166.0 Q255.0 152.0 268.0 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="260.0" y="116.0" width="32.0" height="144.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="276.0" y="276.0" class="t t-s t-m" text-anchor="middle">6</text>
+<text x="276.0" y="110.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">2,4</text>
+<rect x="302.0" y="206.0" width="32.0" height="54.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="318.0" y="276.0" class="t t-s t-m" text-anchor="middle">7</text>
+<text x="318.0" y="200.0" class="t t-s t-mono" text-anchor="middle">0,9</text>
+<path d="M328.0 220.0 Q339.0 206.0 352.0 218.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="344.0" y="134.0" width="32.0" height="126.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="360.0" y="276.0" class="t t-s t-m" text-anchor="middle">8</text>
+<text x="360.0" y="128.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">2,1</text>
+<rect x="386.0" y="164.0" width="32.0" height="96.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="402.0" y="276.0" class="t t-s t-m" text-anchor="middle">9</text>
+<text x="402.0" y="158.0" class="t t-s t-mono" text-anchor="middle">1,6</text>
+<path d="M412.0 178.0 Q423.0 164.0 436.0 176.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="428.0" y="146.0" width="32.0" height="114.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="444.0" y="276.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="444.0" y="140.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">1,9</text>
+<rect x="470.0" y="218.0" width="32.0" height="42.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="486.0" y="276.0" class="t t-s t-m" text-anchor="middle">11</text>
+<text x="486.0" y="212.0" class="t t-s t-mono" text-anchor="middle">0,7</text>
+<path d="M496.0 232.0 Q507.0 218.0 520.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="512.0" y="170.0" width="32.0" height="90.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="528.0" y="276.0" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="528.0" y="164.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">1,5</text>
+<rect x="554.0" y="194.0" width="32.0" height="66.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="570.0" y="276.0" class="t t-s t-m" text-anchor="middle">13</text>
+<text x="570.0" y="188.0" class="t t-s t-mono" text-anchor="middle">1,1</text>
+<path d="M580.0 208.0 Q591.0 194.0 604.0 206.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="596.0" y="188.0" width="32.0" height="72.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="612.0" y="276.0" class="t t-s t-m" text-anchor="middle">14</text>
+<text x="612.0" y="182.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">1,2</text>
+<rect x="638.0" y="224.0" width="32.0" height="36.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="654.0" y="276.0" class="t t-s t-m" text-anchor="middle">15</text>
+<text x="654.0" y="218.0" class="t t-s t-mono" text-anchor="middle">0,6</text>
+<path d="M664.0 238.0 Q675.0 224.0 688.0 236.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s02-d10-muted)"/>
+<rect x="680.0" y="212.0" width="32.0" height="48.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="696.0" y="276.0" class="t t-s t-m" text-anchor="middle">16</text>
+<text x="696.0" y="206.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">0,8</text>
+<path d="M108.0 56.0 L192.0 86.0 L276.0 116.0 L360.0 134.0 L444.0 146.0 L528.0 170.0 L612.0 188.0 L696.0 212.0" class="ln ln-d" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="40.0" y="24.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">Picos (verde): ningún término posterior los iguala. Los picos en fila forman una subsucesión decreciente.</text>
+<text x="720.0" y="300.0" class="t t-s t-m" text-anchor="end">después del término 16, todos son menores que 0,5</text>
+<rect x="20.0" y="340.0" width="150.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="95.0" y="368.0" class="t t-s t-b" text-anchor="middle">(aₙ) acotada</text>
+<path d="M170.0 363.0 L186.0 363.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d10-muted)"/>
+<rect x="190.0" y="340.0" width="220.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="300.0" y="368.0" class="t t-s t-b" text-anchor="middle">tiene una subsucesión monótona</text>
+<path d="M410.0 363.0 L426.0 363.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d10-muted)"/>
+<rect x="430.0" y="340.0" width="180.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="520.0" y="368.0" class="t t-s t-b" text-anchor="middle">es acotada y monótona</text>
+<path d="M610.0 363.0 L626.0 363.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s02-d10-muted)"/>
+<rect x="630.0" y="340.0" width="110.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="685.0" y="368.0" class="t t-s t-b" text-anchor="middle">converge</text>
+<text x="300.0" y="408.0" class="t t-s t-m" text-anchor="middle">teorema de los picos</text>
+<text x="605.0" y="408.0" class="t t-s t-m" text-anchor="middle">convergencia monótona</text>
+</svg></div><figcaption><b>El algoritmo de los picos y la cadena de Bolzano-Weierstrass.</b> Arriba, 16 términos como barras. Los picos (más altos que todo lo que tienen a la derecha) están en verde, con una flecha que mira hacia la derecha sin encontrar nada más alto; los demás, en gris, con una flecha al primer término igual o mayor. Los picos verdes en fila bajan: forman una subsucesión decreciente. Abajo, la cadena de la demostración: acotada → tiene subsucesión monótona → esa subsucesión es acotada → converge.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El algoritmo de los picos: término a término, mira marcarse los que solo ven valores menores a su derecha y salir la subsucesión monótona</h3></div><p class="hint">Elige una sucesión y pulsa «Paso» (o «Todo»). Cada término se examina en orden: si es un pico se pinta de verde; si no, una flecha señala el primer término de su derecha que es igual o más alto. Al terminar, la lectura dice en qué caso de la demostración cae la sucesión y resalta la subsucesión monótona. Para decidir si un término es pico, el laboratorio mira los 3000 términos siguientes; en las sucesiones elegidas eso basta, y la lectura dice por qué.</p><div class="opciones">
+  <label>Sucesión
+    <select id="s2e-suc">
+      <option value="0">(−1)ⁿ (1 + 1/n)</option>
+      <option value="1">n/(n + 1) + 3/n²</option>
+      <option value="2">n/(n + 1)</option>
+      <option value="3">sen n</option>
+      <option value="4">cos(2πn/3)</option>
+    </select>
+  </label>
+</div>
+<div class="btns"><button type="button" id="s2e-paso" class="primary">Paso</button><button type="button" id="s2e-todo">Todo</button><button type="button" id="s2e-reini">Reiniciar</button></div>
+<canvas id="s2e-cv" role="img" aria-label="Los 30 primeros términos de la sucesión elegida como bastones verticales con un punto. Los términos ya examinados que son picos se pintan de verde; los que no lo son, de gris, con una flecha curva hasta el primer término posterior igual o más alto. Al terminar, la subsucesión monótona queda resaltada y unida por una línea."></canvas>
+<p class="hint">Un término es pico si es mayor que todos los que vienen después. Para decidirlo, el laboratorio revisa los 3000 términos siguientes.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>sin examinar</span><span><i style="background:var(--good)"></i>pico</span><span><i style="background:var(--line)"></i>no es pico</span><span><i style="background:var(--warm)"></i>subsucesión monótona</span></div>
+<div class="readout texto" id="s2e-out" aria-live="polite"></div></div><div class="prose"><p>En <span class="math">\operatorname{sen}n</span> no hay picos: ningún término llega a 1, y siempre hay más adelante términos más cerca de 1 (el <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> explica por qué). La demostración cae en el caso 2 y produce una subsucesión creciente que se acerca a 1. En <span class="math">\cos\frac{2\pi n}{3}</span> el valor 1 se repite y tampoco hay picos (pico pide «mayor», no «mayor o igual»): la subsucesión creciente es la constante <span class="math">1,1,1,\dots</span></p></div></section>
+<section><h2>Teorema de Bolzano-Weierstrass para sucesiones</h2><div class="prose"><p>Juntando las dos piezas se obtiene uno de los teoremas centrales del análisis.</p></div><div class="enunciado enunciado-teorema" id="s02-bw"><p class="enunciado-t"><b>Teorema 2.12</b> <span class="nombre">(Bolzano-Weierstrass)</span></p><p>Toda sucesión acotada de números reales tiene una subsucesión convergente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s02-bw">Teorema 2.12</a></summary><p>Por el <a class="ref" href="#s02-sub-monotona">Teorema 2.11</a>, la sucesión tiene una subsucesión monótona. Esa subsucesión es acotada, porque sus términos son términos de la sucesión original. Por el <a class="ref" href="#s02-monotona-conv">Teorema 2.2</a>, converge. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Bernard Bolzano demostró en 1817 una versión de este resultado para probar el teorema de los valores intermedios, y Karl Weierstrass lo convirtió, hacia 1860, en una herramienta de uso general. Hay otra demostración clásica, por <b>bisección</b> (<i>bisection</i>): si todos los términos están en <span class="math">[-M,M]</span>, una de las dos mitades contiene infinitos términos; se elige esa, se la parte otra vez, y los intervalos encajados se cierran sobre un punto al que se acerca una subsucesión. La versión para conjuntos, con la compacidad, es de <a href="https://aaramirez.github.io/mate-analisis-real/temario.html" target="_blank" rel="noopener">Análisis real</a>.</p><p>El teorema no dice cuál es la subsucesión ni cuál es su límite, y eso es lo que lo hace poderoso. Algunos usos:</p><ul><li><b>Funciones continuas en un intervalo cerrado alcanzan su máximo.</b> Si <span class="math">f</span> es continua en <span class="math">[a,b]</span> y <span class="math">f(x_n)</span> se acerca al supremo de <span class="math">f</span>, Bolzano-Weierstrass da una subsucesión <span class="math">x_{n_k}\to c\in[a,b]</span>, y la continuidad (el criterio de Heine del <a href="01-sucesiones-y-limite.html">cap. 1</a>) da <span class="math">f(c)=\sup f</span>. Es el teorema de Weierstrass de <a href="https://aaramirez.github.io/mate-calculo/03-continuidad.html" target="_blank" rel="noopener">Cálculo, cap. 3</a>.</li><li><b>Las sucesiones de Cauchy convergen.</b> El <a href="03-cauchy-y-limites-superiores.html">cap. 3</a> lo prueba encontrando primero, con este teorema, una subsucesión convergente.</li><li><b>Un límite sin fórmula.</b> <span class="math">\operatorname{sen}n</span> tiene subsucesiones convergentes aunque no se conozcan sus índices: el teorema garantiza que existen.</li></ul><p>Una sucesión no acotada puede no tener ninguna subsucesión convergente: <span class="math">a_n=n</span>. Y el teorema es falso en los racionales: las truncaciones <span class="math">d_n</span> de <span class="math">\sqrt2</span> son racionales y acotadas, y ninguna subsucesión suya tiene límite racional, porque todas tienden a <span class="math">\sqrt2</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Interés compuesto, raíces cuadradas y cálculos de precisión.</b> Los bancos expresan tasas con capitalización mensual o diaria; la capitalización continua, con factor <span class="math">e^{rt}</span>, es el límite de <span class="math">(1+\frac rn)^{nt}</span> y es la convención de los modelos de valuación de opciones como Black-Scholes; las anualidades y perpetuidades son de <a href="https://aaramirez.github.io/mate-matematica-financiera/temario.html" target="_blank" rel="noopener">Matemática financiera</a>. La recurrencia de Herón vive en el software: algunos procesadores y bibliotecas calculan raíces y divisiones partiendo de una aproximación de pocas cifras, leída de una tabla, y la refinan con dos o tres pasos de Newton, que duplican las cifras en cada paso; la norma 754 del IEEE (<i>Institute of Electrical and Electronics Engineers</i>) exige que <code>sqrt</code> devuelva el resultado correctamente redondeado. Las bibliotecas de precisión arbitraria como mpmath o GMP (<i>GNU Multiple Precision</i>), que se usan para calcular millones de cifras de <span class="math">\sqrt2</span> o de <span class="math">e</span>, eligen siempre algoritmos de convergencia cuadrática o más rápida por la misma razón: cada paso duplica lo que ya se tiene.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="s02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si son monótonas y acotadas: <span class="math">a_n=\dfrac{n}{n+1}</span>, <span class="math">b_n=\dfrac{(-1)^n}{n}</span>, <span class="math">c_n=\dfrac{n!}{n^n}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Estudia <span class="math">a_{n+1}-a_n</span> y el cociente <span class="math">\frac{c_{n+1}}{c_n}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_{n+1}-a_n=\frac{1}{(n+1)(n+2)}&gt;0</span>: creciente, acotada por 1, converge a 1. <span class="math">(b_n)</span> no es monótona (cambia de signo), pero es acotada. <span class="math">\frac{c_{n+1}}{c_n}=\frac{(n+1)\,n^n}{(n+1)^{n+1}}=\bigl(\frac{n}{n+1}\bigr)^n&lt;1</span>: decreciente y positiva, así que converge (su límite es 0, porque <span class="math">c_n\le\frac1n</span>).</p></details><div class="ejercicio" id="s02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula los cuatro primeros términos de Herón para <span class="math">\sqrt3</span> con <span class="math">x_1=2</span>, como fracciones, y el error del cuarto.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x_{n+1}=\frac12\bigl(x_n+\frac3{x_n}\bigr)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2</span>, <span class="math">\frac74=1{,}75</span>, <span class="math">\frac{97}{56}=1{,}732142\ldots</span>, <span class="math">\frac{18\,817}{10\,864}=1{,}7320508100\ldots</span> Como <span class="math">\sqrt3=1{,}7320508075\ldots</span>, el error del cuarto es cerca de <span class="math">2{,}5\cdot10^{-9}</span>.</p></details><div class="ejercicio" id="s02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">a_1=0</span> y <span class="math">a_{n+1}=\sqrt{6+a_n}</span>. Demuestra que converge y calcula su límite.</p></div><details class="pista"><summary>Pista</summary><p>Prueba por inducción que <span class="math">0\le a_n&lt;3</span> y que es creciente.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a_n&lt;3</span>, <span class="math">a_{n+1}&lt;\sqrt9=3</span>. Y <span class="math">a_{n+1}^2-a_n^2=6+a_n-a_n^2=(3-a_n)(2+a_n)&gt;0</span>, así que crece. Converge a <span class="math">L</span> con <span class="math">L=\sqrt{6+L}</span>, <span class="math">L^2-L-6=0</span>, <span class="math">L=3</span>.</p></details><div class="ejercicio" id="s02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa <span class="math">e_n&lt;e&lt;f_n</span> para encontrar el menor <span class="math">n</span> con el que el intervalo <span class="math">[e_n,f_n]</span> tiene ancho menor que <span class="math">0{,}01</span>.</p></div><details class="pista"><summary>Pista</summary><p>El ancho es <span class="math">\frac{e_n}{n}</span>, y <span class="math">e_n</span> está cerca de <span class="math">2{,}7</span> para <span class="math">n</span> grande.</p></details><details class="solucion"><summary>Solución</summary><p>Hay que tener <span class="math">\frac{e_n}{n}&lt;0{,}01</span>, es decir <span class="math">e_n&lt;0{,}01n</span>. Con <span class="math">n=271</span>, <span class="math">e_{271}\approx2{,}7133</span> y <span class="math">0{,}01\cdot271=2{,}71</span>: no alcanza. Con <span class="math">n=272</span>, <span class="math">e_{272}\approx2{,}7133&lt;2{,}72</span>: sí. El menor es <span class="math">n=272</span>.</p></details><div class="ejercicio" id="s02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\bigl(1-\frac1n\bigr)^n\to\frac1e</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">1-\frac1n=\frac{n-1}{n}=\frac{1}{1+\frac1{n-1}}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bigl(1-\frac1n\bigr)^n=\frac{1}{\bigl(1+\frac1{n-1}\bigr)^{n}}=\frac{1}{f_{n-1}}</span>, y <span class="math">f_{n-1}\to e</span> por la <a class="ref" href="#s02-fn">Proposición 2.5</a>. El cociente da <span class="math">\frac1e</span>.</p></details><div class="ejercicio" id="s02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">a_{2k}\to L</span> y <span class="math">a_{2k-1}\to L</span>, entonces <span class="math">a_n\to L</span>.</p></div><details class="pista"><summary>Pista</summary><p>Toma el mayor de los dos <span class="math">N</span> y tradúcelo a índices de la sucesión completa.</p></details><details class="solucion"><summary>Solución</summary><p>Dado <span class="math">\varepsilon</span>, hay <span class="math">K_1</span> con <span class="math">|a_{2k}-L|&lt;\varepsilon</span> para <span class="math">k\ge K_1</span> y <span class="math">K_2</span> con <span class="math">|a_{2k-1}-L|&lt;\varepsilon</span> para <span class="math">k\ge K_2</span>. Con <span class="math">N=2\max(K_1,K_2)</span>, todo <span class="math">n\ge N</span> es <span class="math">2k</span> o <span class="math">2k-1</span> con <span class="math">k\ge\max(K_1,K_2)</span>, y <span class="math">|a_n-L|&lt;\varepsilon</span>.</p></details><div class="ejercicio" id="s02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Generaliza Herón: para <span class="math">a&gt;0</span> y <span class="math">x_1&gt;0</span> cualquiera, <span class="math">x_{n+1}=\frac12\bigl(x_n+\frac a{x_n}\bigr)</span>. Demuestra que <span class="math">x_n\to\sqrt a</span>.</p></div><details class="pista"><summary>Pista</summary><p>Repite la cuenta <span class="math">x_{n+1}-\sqrt a=\frac{(x_n-\sqrt a)^2}{2x_n}</span> y empieza desde <span class="math">n=2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La cuenta da <span class="math">x_{n+1}\ge\sqrt a</span> para todo <span class="math">n\ge1</span>, así que <span class="math">x_n\ge\sqrt a</span> desde <span class="math">n=2</span>. Desde ahí <span class="math">x_n-x_{n+1}=\frac{x_n^2-a}{2x_n}\ge0</span>: decreciente y acotada inferiormente por <span class="math">\sqrt a</span>. Converge a <span class="math">L\ge\sqrt a&gt;0</span> con <span class="math">L=\frac12(L+\frac aL)</span>, de donde <span class="math">L=\sqrt a</span>. Quitar el primer término no cambia el límite.</p></details><div class="ejercicio" id="s02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\operatorname{sen}n</span> tiene una subsucesión convergente y que toda subsucesión convergente suya tiene límite en <span class="math">[-1,1]</span>. ¿Puedes dar una explícitamente?</p></div><details class="pista"><summary>Pista</summary><p>Bolzano-Weierstrass para la primera parte; para la segunda, si <span class="math">-1\le x_k\le1</span> y <span class="math">x_k\to L</span>, ¿puede <span class="math">L</span> estar fuera?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|\operatorname{sen}n|\le1</span>, así que Bolzano-Weierstrass da una subsucesión convergente. Si <span class="math">x_k\to L&gt;1</span>, con <span class="math">\varepsilon=L-1</span> habría términos mayores que <span class="math">1</span>, imposible; igual con <span class="math">L&lt;-1</span>. Dar una explícita es otra cosa: el teorema garantiza que existe, pero no dice cómo encontrarla. El laboratorio 2 la construye buscando, término a término.</p></details><div class="ejercicio" id="s02-ejr-9"><p class="enunciado-t"><b>Ejercicio 2.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">(a_n)</span> acotada y tal que todas sus subsucesiones convergentes tienen el mismo límite <span class="math">L</span>. Demuestra que <span class="math">a_n\to L</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si no convergiera a <span class="math">L</span>, habría un <span class="math">\varepsilon</span> y una subsucesión que se queda a distancia <span class="math">\ge\varepsilon</span> de <span class="math">L</span>. Aplícale Bolzano-Weierstrass.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a_n\not\to L</span>, hay <span class="math">\varepsilon&gt;0</span> tal que <span class="math">|a_n-L|\ge\varepsilon</span> para infinitos <span class="math">n</span>; con ellos se forma una subsucesión <span class="math">(a_{n_k})</span>. Es acotada, así que tiene una subsucesión convergente, cuyo límite <span class="math">M</span> cumple <span class="math">|M-L|\ge\varepsilon</span>. Es una subsucesión convergente de <span class="math">(a_n)</span> con límite distinto de <span class="math">L</span>, contra la hipótesis.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otra recurrencia, paso a paso</h3></div><div class="code-copia"><pre><code>Dame una recurrencia $a_{n+1}=g(a_n)$ distinta de Herón que converja por el teorema de convergencia monótona. No me digas el límite. Guíame con preguntas para que yo pruebe por inducción que es monótona y acotada, y solo después pídeme que calcule el límite con la ecuación $L=g(L)$. Si me salto el orden, avísame con un contraejemplo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi prueba de que (1 + 1/n)ⁿ crece</h3></div><div class="code-copia"><pre><code>Te voy a mostrar mi demostración de que $(1+\frac1n)^n$ es creciente y acotada por 3, con el binomio de Newton. Revisa que compare los términos correctos de $e_n$ y $e_{n+1}$, que no olvide el término nuevo y que la cota $k!\ge2^{k-1}$ esté justificada. Señala el primer paso flojo sin escribirme la demostración.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Monótona y acotada basta para converger: no hace falta saber hacia dónde. El supremo, que el axioma garantiza, es el límite. Así se define <span class="math">e</span> como el tope de <span class="math">(1+\frac1n)^n</span>, encerrado entre ella y <span class="math">(1+\frac1n)^{n+1}</span>, y así se prueba que Herón llega a <span class="math">\sqrt2</span> duplicando las cifras correctas en cada paso. Cuando una sucesión no es monótona, siempre esconde una subsucesión que sí lo es, y si es acotada esa subsucesión converge: es el teorema de Bolzano-Weierstrass, que asegura un límite sin dar ninguna fórmula para él.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué teorema garantiza que <span class="math">(1+\frac1n)^n</span> converge sin conocer su límite?</summary><p>El de convergencia monótona: la sucesión es creciente y está acotada por 3.</p></details><details><summary>¿Por qué no basta resolver <span class="math">L=g(L)</span> para encontrar el límite de una recurrencia?</summary><p>Porque esa ecuación solo dice cuál sería el límite si existe; <span class="math">b_{n+1}=2b_n</span> da <span class="math">L=0</span> y diverge.</p></details><details><summary>¿Cuántos términos de <span class="math">(1+\frac1n)^n</span> hacen falta, más o menos, para seis decimales de <span class="math">e</span>?</summary><p>Unos 2,7 millones, porque el error es cerca de <span class="math">e/(2n)</span>.</p></details><details><summary>¿Qué pasa con las cifras correctas en cada paso de Herón cerca de la raíz y por qué?</summary><p>Se duplican, porque el error nuevo es <span class="math">\varepsilon_n^2/(2x_n)</span>: proporcional al cuadrado del anterior.</p></details><details><summary>¿Cómo se prueba con subsucesiones que una sucesión diverge?</summary><p>Mostrando dos subsucesiones con límites distintos, como los pares y los impares de <span class="math">(-1)^n(1+\frac1n)</span>.</p></details><details><summary>¿Qué dice Bolzano-Weierstrass y qué no dice?</summary><p>Que toda sucesión acotada tiene una subsucesión convergente; no dice cuál es ni cuál es su límite.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué fracción continua tiene <span class="math">\sqrt2</span> y qué relación hay entre sus convergentes y los términos de Herón, como <span class="math">\frac{17}{12}</span> y <span class="math">\frac{577}{408}</span>?<small>Pista: busca «continued fraction sqrt 2 convergents Pell numbers».</small></li><li>¿Qué decía la tablilla babilónica 7289 de la colección de Yale (<i>Yale Babylonian Collection</i>, YBC) sobre <span class="math">\sqrt2</span> y cuántas cifras correctas tenía?<small>Pista: busca «YBC 7289 square root of 2».</small></li><li>¿Por qué el número <span class="math">e</span> es irracional, y qué demostración dio Fourier?<small>Pista: busca «proof that e is irrational Fourier».</small></li><li>¿Qué es la <b>media aritmético-geométrica</b> de Gauss y por qué también duplica las cifras correctas en cada paso?<small>Pista: busca «arithmetic-geometric mean quadratic convergence».</small></li><li>¿Qué es un espacio compacto y qué tiene que ver con Bolzano-Weierstrass?<small>Pista: busca «sequential compactness Bolzano-Weierstrass».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Monotone_convergence_theorem" target="_blank" rel="noopener">Monotone convergence theorem <small>el teorema para sucesiones y sus versiones para series e integrales, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bolzano%E2%80%93Weierstrass_theorem" target="_blank" rel="noopener">Bolzano–Weierstrass theorem <small>las dos demostraciones y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/E_%28mathematical_constant%29" target="_blank" rel="noopener">e (mathematical constant) <small>la historia de <span class="math">e</span> y el problema del interés compuesto de Bernoulli, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Methods_of_computing_square_roots" target="_blank" rel="noopener">Methods of computing square roots <small>el método de Herón y otros algoritmos para raíces, en inglés</small></a><a class="vid" href="https://mpmath.org/doc/current/" target="_blank" rel="noopener">mpmath <small>la biblioteca de precisión arbitraria de la práctica, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Weierstrass/" target="_blank" rel="noopener">Karl Weierstrass en MacTutor <small>su vida y su papel en la fundamentación del análisis, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',');
+  const fact=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r;};
+  const T=(n,k)=>{if(k>n)return 0;let r=1/fact(k);for(let j=1;j<k;j++)r*=1-j/n;return r;};
+  const N=()=>+$('#s2c-n').value, KV=()=>Math.min(+$('#s2c-k').value,N()+1);
+  let anim=null;
+  const dibujar=canvasWidget($('#s2c-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const n=N(),kv=KV(),lg=$('#s2c-log').checked,M=n+2;
+    const p={l:44,r:10,t:12,b:26},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const Y=v=>lg?p.t+ph*(Math.max(Math.log10(Math.max(v,1e-9)),-8)/-8):p.t+ph*(1-v/1.05);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    const marcas=lg?[1,1e-2,1e-4,1e-6,1e-8]:[0.25,0.5,0.75,1];
+    marcas.forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText(lg?'10^'+Math.round(Math.log10(v)):coma(v,2),p.l-5,Y(v));});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.stroke();
+    const gw=pw/M,bw=Math.min(18,gw*0.32);
+    for(let k=0;k<M;k++){
+      const gx=p.l+k*gw+gw/2;
+      if(k===kv){ctx.fillStyle=tok('--accent-soft');ctx.fillRect(gx-gw/2+2,p.t,gw-4,ph);}
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(String(k),gx,p.t+ph+6);
+      const techo=1/fact(k);ctx.strokeStyle=tok('--warm');ctx.setLineDash([4,3]);ctx.lineWidth=1.4;ctx.strokeRect(gx-bw-3,Y(techo),2*bw+6,p.t+ph-Y(techo));ctx.setLineDash([]);
+      if(k>kv)continue;
+      const a=T(n,k),b=T(n+1,k);
+      if(a>0){ctx.fillStyle=tok('--accent');ctx.fillRect(gx-bw,Y(a),bw-1,p.t+ph-Y(a));}
+      if(b>0){ctx.fillStyle=tok('--good');ctx.fillRect(gx+1,Y(b),bw-1,p.t+ph-Y(b));}
+    }
+  });
+  function leer(){
+    const n=N();$('#s2c-k').max=n+1;const kv=KV();
+    $('#s2c-n-o').textContent=n;$('#s2c-k-o').textContent=kv;
+    let en=0,en1=0,sf=0;for(let k=0;k<=n+1;k++){en+=T(n,k);en1+=T(n+1,k);sf+=1/fact(k);}
+    let pa=0,pb=0;for(let k=0;k<=kv;k++){pa+=T(n,k);pb+=T(n+1,k);}
+    const a=T(n,kv),b=T(n+1,kv),f=1/fact(kv);
+    let h='<span class="big">k = '+kv+': término de e'+n+' = '+coma(a,6)+', término de e'+(n+1)+' = '+coma(b,6)+', techo 1/'+kv+'! = '+coma(f,6)+'</span>';
+    if(kv<=1)h+='<span>Los términos k = 0 y k = 1 valen 1 para todo n: son 1 y n·(1/n).</span>';
+    else if(kv===n+1)h+='<span class="ok">Término nuevo: e'+n+' no tiene término '+kv+' y e'+(n+1)+' sí. Es positivo, y por eso la suma crece.</span>';
+    else h+='<span>Cada factor (1 − j/n) crece al pasar a (1 − j/(n + 1)): el término verde supera al azul en '+coma(b-a,6)+'.</span>';
+    h+='<span>Sumas hasta k = '+kv+': '+coma(pa,6)+' (azul) y '+coma(pb,6)+' (verde).</span>';
+    h+='<span class="ok">e'+n+' = '+coma(en,6)+' < e'+(n+1)+' = '+coma(en1,6)+' < 1 + 1 + 1/2! + ⋯ + 1/'+(n+1)+'! = '+coma(sf,6)+' < 3</span>';
+    $('#s2c-out').innerHTML=h;dibujar();
+  }
+  function parar(){if(anim){clearInterval(anim);anim=null;$('#s2c-anim').textContent='Animar';}}
+  $('#s2c-anim').addEventListener('click',()=>{if(anim){parar();return;}$('#s2c-k').value=0;leer();$('#s2c-anim').textContent='Detener';
+    anim=setInterval(()=>{const e=$('#s2c-k');if(+e.value>=N()+1){parar();return;}e.value=+e.value+1;leer();},700);});
+  $('#s2c-paso').addEventListener('click',()=>{parar();const e=$('#s2c-k');e.value=+e.value>=N()+1?0:+e.value+1;leer();});
+  $('#s2c-n').addEventListener('input',()=>{parar();$('#s2c-k').value=N()+1;leer();});
+  $('#s2c-k').addEventListener('input',()=>{parar();leer();});$('#s2c-log').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',');
+  const en=n=>Math.pow(1+1/n,n), fn=n=>Math.pow(1+1/n,n+1);
+  const N=()=>Math.max(1,Math.round(Math.pow(10,+$('#s2d-n').value/100)));
+  const dibujar=canvasWidget($('#s2d-cv'),w=>w<520?1.0:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const n=N(),movil=w<520;
+    const gw=movil?w:w*0.64,p={l:40,r:10,t:12,b:24},pw=gw-p.l-p.r,ph=(movil?h*0.58:h)-p.t-p.b;
+    const lo=1.9,hi=4.1,ln=Math.log10(Math.max(n,10));
+    const X=k=>p.l+Math.log10(k)/ln*pw,Y=v=>p.t+(hi-v)/(hi-lo)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    [2,2.5,3,3.5,4].forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText(coma(v,1),p.l-5,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';for(let k=0;Math.pow(10,k)<=Math.max(n,10);k++)ctx.fillText(String(Math.pow(10,k)),X(Math.pow(10,k)),p.t+ph+6);
+    ctx.strokeStyle=tok('--good');ctx.setLineDash([6,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.l,Y(Math.E));ctx.lineTo(p.l+pw,Y(Math.E));ctx.stroke();ctx.setLineDash([]);
+    const M=Math.min(n,300);
+    [[en,'--accent'],[fn,'--warm']].forEach(([f,c])=>{
+      if(n<=60){for(let k=1;k<=n;k++)dot(ctx,X(k),Y(f(k)),tok(c),3.4);}
+      else{ctx.strokeStyle=tok(c);ctx.lineWidth=2.4;ctx.beginPath();for(let i=0;i<=M;i++){const k=Math.pow(n,i/M);i?ctx.lineTo(X(k),Y(f(k))):ctx.moveTo(X(k),Y(f(k)));}ctx.stroke();}
+      dot(ctx,X(n),Y(f(n)),tok(c),5.5);});
+    // recuadro ampliado
+    const bx=movil?20:gw+16,by=movil?h*0.62:20,bw=movil?w-40:w-gw-30,bh=movil?h*0.34:h-60;
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1.2;ctx.strokeRect(bx,by,bw,bh);
+    const a=en(n),b=fn(n),ma=(b-a)*0.25,y0=a-ma,y1=b+ma;
+    const YY=v=>by+bh-14-(v-y0)/(y1-y0)*(bh-28),cx=bx+bw*0.34;
+    ctx.fillStyle=tok('--good-soft');ctx.fillRect(cx-16,YY(b),32,YY(a)-YY(b));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx,YY(a));ctx.lineTo(cx,YY(b));ctx.stroke();
+    dot(ctx,cx,YY(b),tok('--warm'),5.5);dot(ctx,cx,YY(a),tok('--accent'),5.5);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-22,YY(Math.E));ctx.lineTo(cx+22,YY(Math.E));ctx.stroke();
+    ctx.font='12px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';
+    const d=Math.min(10,Math.max(3,Math.ceil(-Math.log10(b-a))+2));
+    ctx.fillStyle=tok('--warm');ctx.fillText('f'+(n<1000?n:'ₙ')+' = '+coma(b,d),cx+28,YY(b));
+    ctx.fillStyle=tok('--good');ctx.fillText('e',cx+28,YY(Math.E));
+    ctx.fillStyle=tok('--accent');ctx.fillText('e'+(n<1000?n:'ₙ')+' = '+coma(a,d),cx+28,YY(a));
+    ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-display');ctx.fillText('ampliación ×'+Math.round((hi-lo)/(y1-y0)*ph/(bh-28)).toLocaleString('es'),bx+6,by+10);
+  });
+  function leer(){
+    const n=N(),a=en(n),b=fn(n);
+    $('#s2d-n-o').textContent=n.toLocaleString('es');
+    const sa=a.toFixed(12),sb=b.toFixed(12);let k=0;while(k<sa.length&&sa[k]===sb[k])k++;
+    const dec=Math.max(0,k-2);
+    let h='<span class="big">'+coma(a,8)+' < e < '+coma(b,8)+'</span>';
+    h+='<span>Ancho del intervalo: fₙ − eₙ = eₙ/n = '+coma(b-a,8)+' (menor que 3/n = '+coma(3/n,8)+').</span>';
+    h+='<span>e − eₙ = '+coma(Math.E-a,8)+', cerca de e/(2n) = '+coma(Math.E/(2*n),8)+'.</span>';
+    h+='<span class="'+(dec?'ok':'warn')+'">'+(dec?'Decimales de e garantizados por el intervalo: '+dec+' (los dos extremos empiezan con '+coma(+sa.slice(0,k),dec)+').':'Los extremos todavía no coinciden ni en el primer decimal.')+'</span>';
+    h+='<span>Cada ×10 en n da cerca de un decimal más: para 6 decimales harían falta millones de términos. La serie Σ 1/k! los da con 10 (capítulo 10).</span>';
+    $('#s2d-out').innerHTML=h;dibujar();
+  }
+  $('#s2d-n').addEventListener('input',leer);
+  $('#s2d-x10').addEventListener('click',()=>{const e=$('#s2d-n');e.value=Math.min(500,+e.value+100);leer();});
+  $('#s2d-uno').addEventListener('click',()=>{$('#s2d-n').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const A=()=>+$('#s2a-a').value, X1=()=>+$('#s2a-x').value, K=()=>+$('#s2a-k').value;
+  const g=(x,a)=>(x+a/x)/2;
+  function iterados(){const a=A();let x=X1();const t=[x];for(let i=0;i<7;i++){x=g(x,a);t.push(x);}return t;}
+  const dibujar=canvasWidget($('#s2a-cv'),w=>w<520?.95:.6,(ctx,w,h)=>{
+    const a=A(),t=iterados(),k=K(),r=Math.sqrt(a);
+    const top=Math.min(Math.max(t[0],t[1],r)*1.12,30);
+    const F=frame(ctx,w,h,{x0:0,x1:top,y0:0,y1:top*(h/w<0.8?0.75:1)});
+    curve(ctx,F,x=>x,tok('--muted'),1.6);
+    curve(ctx,F,x=>g(x,a),tok('--accent'),2.6);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(t[0]),F.Y(0));
+    for(let i=0;i<k;i++){ctx.lineTo(F.X(t[i]),F.Y(t[i+1]));ctx.lineTo(F.X(t[i+1]),F.Y(t[i+1]));}
+    ctx.stroke();ctx.restore();
+    for(let i=0;i<=k;i++){if(t[i]<=F.x1)dot(ctx,F.X(t[i]),F.Y(0),tok('--warm'),i===0?5.5:4);}
+    dot(ctx,F.X(r),F.Y(r),tok('--good'),6);
+    ctx.font='600 13px '+tok('--f-display');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='bottom';
+    if(t[0]<=F.x1)ctx.fillText('x₁',F.X(t[0]),F.Y(0)-6);
+    ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.fillText('√'+a,F.X(r)+8,F.Y(r)+4);
+  });
+  function leer(){
+    const a=A(),t=iterados(),k=K(),r=Math.sqrt(a);
+    $('#s2a-x-o').textContent=coma(X1(),2);$('#s2a-k-o').textContent=k;
+    const filas=[];
+    for(let i=0;i<=k;i++){const e=Math.abs(t[i]-r),d=e===0?15:Math.max(0,Math.min(15,Math.floor(-Math.log10(e))));
+      filas.push('x'+(i+1)+' = '+coma(t[i],15).slice(0,17)+'   error '+(e<1e-15?'< 10^−15':e.toExponential(1).replace('.',',').replace('e','·10^'))+'   decimales correctos: '+d);}
+    let h='<span class="big">√'+a+' = '+coma(r,15)+'</span>'+filas.map(s=>'<span>'+s+'</span>').join('');
+    if(X1()<r)h+='<span class="warn">x₁ < √'+a+': el primer paso salta por encima de la raíz (x₂ = '+coma(t[1],4)+') y desde ahí la sucesión baja, como dice el teorema.</span>';
+    else h+='<span class="ok">x₁ ≥ √'+a+': la sucesión baja desde el principio y nunca cruza √'+a+'.</span>';
+    h+='<span>Cerca de la raíz, error nuevo = error² / (2xₙ): las cifras correctas se duplican. El laboratorio usa coma flotante de 64 bits, así que no ve más allá de unos 15 decimales.</span>';
+    $('#s2a-out').innerHTML=h;dibujar();
+  }
+  ['#s2a-x','#s2a-k'].forEach(id=>$(id).addEventListener('input',leer));$('#s2a-a').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const COLS=['--good','--warm','--accent','--c-tra'];
+  const S=[
+    {f:n=>(n%2?-1:1)*(1+1/n),p:2,nom:['n par','n impar'],orden:[0,1],lim:[1,-1],lt:['1','−1']},
+    {f:n=>Math.cos(2*Math.PI*n/3)+1/n,p:3,nom:['n = 3k','n = 3k + 1','n = 3k + 2'],orden:[0,1,2],lim:[1,-0.5,-0.5],lt:['1','−1/2','−1/2']},
+    {f:n=>Math.sin(Math.PI*n/2)*(1-1/n),p:4,nom:['n = 4k','n = 4k + 1','n = 4k + 2','n = 4k + 3'],orden:[0,1,2,3],lim:[0,1,0,-1],lt:['0','1','0','−1']}
+  ];
+  const NV=()=>+$('#s2b-n').value, T=()=>+$('#s2b-t').value, I=()=>+$('#s2b-suc').value;
+  function extraer(t,nv){const idx=[];let n=0;for(let k=1;;k++){let m=n+1;while(m<=nv&&Math.abs(Math.sin(m)-t)>=1/k)m++;if(m>nv)break;idx.push(m);n=m;}return idx;}
+  const dibujar=canvasWidget($('#s2b-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const i=I(),nv=NV();
+    const p={l:36,r:12,t:12,b:24},pw=w-p.l-p.r,ph=h-p.t-p.b,lo=-2.2,hi=2.2;
+    const X=n=>p.l+(n-0.5)/(nv+0.5)*pw,Y=v=>p.t+(hi-v)/(hi-lo)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    [-2,-1,0,1,2].forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText(coma(v,0),p.l-5,Y(v));});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('1',X(1),p.t+ph+6);ctx.fillText(String(nv),p.l+pw-14,p.t+ph+6);
+    const r=nv>300?1.8:(nv>100?2.6:3.6);
+    if(i<3){const s=S[i];
+      s.lim.forEach((L,c)=>{ctx.strokeStyle=tok(COLS[c]);ctx.setLineDash([6,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.l,Y(L)+(c%2?2:0));ctx.lineTo(p.l+pw,Y(L)+(c%2?2:0));ctx.stroke();ctx.setLineDash([]);});
+      for(let n=1;n<=nv;n++)dot(ctx,X(n),Y(s.f(n)),tok(COLS[n%s.p]),r);}
+    else{const t=T(),idx=extraer(t,nv);
+      for(let n=1;n<=nv;n++)dot(ctx,X(n),Y(Math.sin(n)),tok('--line'),r*0.8);
+      ctx.strokeStyle=tok('--good');ctx.setLineDash([6,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.l,Y(t));ctx.lineTo(p.l+pw,Y(t));ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=1.2;ctx.beginPath();idx.forEach((n,k)=>{k?ctx.lineTo(X(n),Y(Math.sin(n))):ctx.moveTo(X(n),Y(Math.sin(n)));});ctx.stroke();
+      idx.forEach(n=>dot(ctx,X(n),Y(Math.sin(n)),tok('--good'),r+1.2));}
+  });
+  function leer(){
+    const i=I(),nv=NV(),t=T();
+    $('#s2b-n-o').textContent=nv;$('#s2b-t-o').textContent=coma(t,2);
+    let h='',ley='';
+    if(i<3){const s=S[i];
+      s.orden.forEach(c=>{let last=0;for(let n=nv;n>=1;n--)if(n%s.p===c){last=n;break;}
+        h+='<span><b style="color:var('+COLS[c]+')">●</b> '+s.nom[c]+': último término a'+last+' = '+coma(s.f(last),4)+' → límite '+s.lt[c]+'</span>';
+        ley+='<span><i style="background:var('+COLS[c]+')"></i>'+s.nom[c]+'</span>';});
+      const dif=new Set(s.lt).size;
+      h='<span class="big">'+dif+' límites distintos entre sus subsucesiones: la sucesión no converge.</span>'+h;
+      h+='<span>Cada subsucesión converge, y juntas cubren todos los índices. Por el criterio de divergencia, dos límites distintos bastan para probar que la sucesión completa diverge.</span>';}
+    else{const idx=extraer(t,nv);
+      ley='<span><i style="background:var(--line)"></i>sen n</span><span><i style="background:var(--good)"></i>subsucesión hacia t</span>';
+      h='<span class="big">Subsucesión de sen n con |sen nₖ − t| < 1/k: '+idx.length+' términos hasta n = '+nv+'.</span>';
+      h+='<span>Índices: '+idx.slice(0,14).join(', ')+(idx.length>14?', …':'')+'</span>';
+      if(idx.length){const n=idx[idx.length-1];h+='<span>Último: sen '+n+' = '+coma(Math.sin(n),5)+', a '+coma(Math.abs(Math.sin(n)-t),5)+' de t (menos que 1/'+idx.length+').</span>';}
+      h+='<span class="ok">Como |sen nₖ − t| < 1/k, la subsucesión tiende a t. Hay una así para cada t de [−1, 1]: todos son valores de acumulación (capítulo 3). Bolzano-Weierstrass solo garantiza uno; aquí se buscaron a mano.</span>';}
+    $('#s2b-ley').innerHTML=ley;$('#s2b-out').innerHTML=h;dibujar();
+  }
+  ['#s2b-n','#s2b-t'].forEach(id=>$(id).addEventListener('input',leer));$('#s2b-suc').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,arrow}=window.Lab;
+  const coma=(v,d)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const VER=30,MIRA=3000;
+  const S=[
+    {f:n=>(n%2?-1:1)*(1+1/n),ult:Infinity,por:'Los pares 1 + 1/n son picos: los pares siguientes son menores y los impares, negativos. Hay infinitos picos.'},
+    {f:n=>n/(n+1)+3/(n*n),ult:3,por:'Desde n = 4 los términos son menores que 1 y se acercan a 1: ninguno es pico. Solo a₁, a₂ y a₃ lo son.'},
+    {f:n=>n/(n+1),ult:0,por:'Es creciente: cada término tiene a su derecha uno más alto. No hay picos.'},
+    {f:n=>Math.sin(n),ult:0,por:'sen n nunca vale 1 y más adelante siempre hay términos más cerca de 1 (capítulo 3): no hay picos.'},
+    {f:n=>Math.cos(2*Math.PI*n/3),ult:0,por:'El valor máximo, 1, se repite cada tres términos, y un pico debe ser mayor que todos los siguientes, no igual: no hay picos.'}
+  ];
+  let m=0;
+  const I=()=>+$('#s2e-suc').value;
+  function siguienteMayorIgual(f,k){const v=f(k);for(let j=k+1;j<=k+MIRA;j++)if(f(j)>=v-1e-12)return j;return 0;}
+  function esPico(f,k){return siguienteMayorIgual(f,k)===0;}
+  function subsucesion(){const s=S[I()],f=s.f,idx=[];
+    if(s.ult===Infinity){for(let k=1;k<=VER;k++)if(esPico(f,k))idx.push(k);return idx;}
+    let k=s.ult+1;idx.push(k);while(idx.length<12){k=siguienteMayorIgual(f,k);if(!k)break;idx.push(k);}return idx;}
+  const dibujar=canvasWidget($('#s2e-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const s=S[I()],f=s.f;
+    let lo=0,hi=0;for(let k=1;k<=VER;k++){lo=Math.min(lo,f(k));hi=Math.max(hi,f(k));}
+    const pad=(hi-lo)*0.12;lo-=pad;hi+=pad*1.8;
+    const p={l:36,r:10,t:12,b:24},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=k=>p.l+(k-0.5)/VER*pw,Y=v=>p.t+(hi-v)/(hi-lo)*ph;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    [lo+pad,hi-pad*1.8].forEach(v=>ctx.fillText(coma(v,2),p.l-5,Y(v)));
+    ctx.textAlign='center';ctx.textBaseline='top';[1,10,20,30].forEach(k=>ctx.fillText(String(k),X(k),p.t+ph+6));
+    const fin=m>=VER,sub=fin?subsucesion().filter(k=>k<=VER):[];
+    if(fin&&sub.length>1){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();sub.forEach((k,i)=>i?ctx.lineTo(X(k),Y(f(k))):ctx.moveTo(X(k),Y(f(k))));ctx.stroke();ctx.setLineDash([]);}
+    for(let k=1;k<=VER;k++){
+      const v=f(k);let col=tok('--muted');
+      if(k<=m)col=esPico(f,k)?tok('--good'):tok('--line');
+      ctx.strokeStyle=col;ctx.lineWidth=k===m?3:2;ctx.beginPath();ctx.moveTo(X(k),Y(0));ctx.lineTo(X(k),Y(v));ctx.stroke();
+      dot(ctx,X(k),Y(v),sub.includes(k)?tok('--warm'):col,sub.includes(k)?5.5:(k===m?5:3.6));
+    }
+    if(m>=1&&m<=VER&&!fin){const j=siguienteMayorIgual(f,m);
+      if(j){const x2=j<=VER?X(j):p.l+pw-4,y2=j<=VER?Y(f(j)):Y(f(m));
+        ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.beginPath();const ym=Math.min(Y(f(m)),y2)-26;ctx.moveTo(X(m),Y(f(m))-7);ctx.quadraticCurveTo((X(m)+x2)/2,ym,x2,y2-7);ctx.stroke();
+        arrow(ctx,(X(m)+x2)/2+(x2-X(m))*0.45,ym+(y2-ym)*0.6,x2,y2-7,tok('--ink'),1.6);
+        if(j>VER){ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('→ n = '+j,p.l+pw-6,y2-10);}}
+    }
+  });
+  function leer(){
+    const s=S[I()],f=s.f;let h='';
+    if(m===0)h='<span class="big">Pulsa «Paso» para examinar a₁.</span><span>Antes de empezar, predice: ¿esta sucesión tiene infinitos picos, finitos o ninguno?</span>';
+    else if(m<=VER&&m<VER){const j=siguienteMayorIgual(f,m);
+      h='<span class="big">a'+m+' = '+coma(f(m),4)+(j?' no es pico':' es pico')+'</span>';
+      h+=j?'<span>Más adelante está a'+j+' = '+coma(f(j),4)+', que es igual o mayor.</span>':'<span class="ok">Ninguno de los 3000 términos siguientes lo iguala ni lo supera.</span>';}
+    else{const sub=subsucesion(),dec=s.ult===Infinity;
+      const picos=[];for(let k=1;k<=VER;k++)if(esPico(f,k))picos.push(k);
+      h='<span class="big">'+(dec?'Caso 1: infinitos picos → subsucesión decreciente':'Caso 2: '+(picos.length?'finitos picos ('+picos.join(', ')+')':'ningún pico')+' → subsucesión creciente')+'</span>';
+      h+='<span>'+s.por+'</span>';
+      h+='<span>Índices de la subsucesión: '+sub.join(', ')+(dec?', …':', …')+'</span>';
+      h+='<span>Valores: '+sub.slice(0,8).map(k=>coma(f(k),4)).join(';  ')+(sub.length>8?';  …':'')+'</span>';
+      h+='<span class="ok">'+(dec?'Cada pico es mayor que todo lo que sigue, así que los picos en fila bajan.':'Después del último pico, cada término tiene a su derecha uno igual o mayor: saltando a él una y otra vez se arma una subsucesión creciente.')+' Como la sucesión es acotada, esa subsucesión converge: Bolzano-Weierstrass.</span>';}
+    $('#s2e-out').innerHTML=h;dibujar();
+  }
+  $('#s2e-paso').addEventListener('click',()=>{m=m>=VER?0:m+1;leer();});
+  $('#s2e-todo').addEventListener('click',()=>{m=VER;leer();});
+  $('#s2e-reini').addEventListener('click',()=>{m=0;leer();});
+  $('#s2e-suc').addEventListener('change',()=>{m=0;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

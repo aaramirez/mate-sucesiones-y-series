@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sucesiones y límite · Sucesiones y series · Sucesiones y series</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sucesiones de números reales, series numéricas y sus criterios de convergencia, sucesiones y series de funciones con la convergencia uniforme, y series de potencias y de Taylor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="sucesiones-y-limite">
+<header class="topbar"><a class="brand" href="index.html">Sucesiones y <b>series</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 10</span><h1>Sucesiones de números reales y su límite</h1><p class="lede">1; 1,4; 1,41; 1,414; 1,4142… Cada número de la lista es un poco mejor que el anterior, ninguno es √2 y, sin embargo, decimos que la lista «llega» a √2. Este capítulo convierte ese «llega» en una definición que se puede verificar: el límite ε-N, contado como un juego entre quien pide una tolerancia y quien responde con un punto de partida. Con ella se demuestran la unicidad del límite, que toda sucesión convergente está acotada, las reglas para sumar, multiplicar y dividir límites, el teorema del sándwich y la regla que conecta sucesiones con funciones continuas.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Este curso tiene un hilo: calcular <span class="math">e</span>, <span class="math">\pi</span>, <span class="math">\sqrt2</span> y <span class="math">\ln 2</span> con procesos que no terminan, y saber cuántos pasos hacen falta para cada decimal. Todos esos procesos producen <b>listas infinitas de números</b> que se acercan a un valor. Antes de sumar infinitos términos (desde el <a href="04-series-y-suma.html">cap. 4</a>) hay que saber qué quiere decir que una lista se acerque a algo. De eso trata este capítulo.</p></div></section>
+<section><h2>Sucesiones: fórmula, recurrencia, rango y subsucesión</h2><div class="analogia"><b>Imagínalo así</b><p>Un termómetro que anota la temperatura de un horno cada minuto produce una lista: la lectura del minuto 1, la del minuto 2, la del minuto 3… Lo que importa no es una lectura suelta, sino hacia dónde van las lecturas cuando pasa el tiempo. Si el horno se estabiliza en 180 °C, a partir de algún minuto todas las lecturas quedan muy cerca de 180. Una sucesión es esa lista, sin fin, y su límite es el valor donde se estabiliza.</p></div><div class="enunciado enunciado-definicion" id="s01-sucesion"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(sucesión)</span></p><p>Una <b>sucesión</b> (<i>sequence</i>) de números reales es una función <span class="math">a:\{1,2,3,\dots\}\to\mathbb R</span>. El valor <span class="math">a(n)</span> se escribe <span class="math">a_n</span> y se llama <b>término</b> (<i>term</i>) <span class="math">n</span>-ésimo; la sucesión completa se escribe <span class="math">(a_n)_{n\ge1}</span> o <span class="math">(a_n)</span>.</p></div><div class="prose"><p>Hay dos maneras habituales de dar una sucesión. La primera es una <b>fórmula</b> para el término general:</p><div class="math-display" id="eq:s01-formulas">a_n=\frac1n,\qquad b_n=(-1)^n,\qquad e_n=\Bigl(1+\frac1n\Bigr)^{n},\qquad d_n=\frac{\lfloor 10^{\,n-1}\sqrt2\rfloor}{10^{\,n-1}} .\tag{1.1}</div><p>La última da las aproximaciones decimales truncadas de <span class="math">\sqrt2</span>: <span class="math">d_1=1</span>, <span class="math">d_2=1{,}4</span>, <span class="math">d_3=1{,}41</span>, <span class="math">d_4=1{,}414</span>. La sucesión <span class="math">(e_n)</span> empieza <span class="math">2</span>; <span class="math">2{,}25</span>; <span class="math">2{,}370\ldots</span> y el <a href="02-monotonas-y-el-numero-e.html">cap. 2</a> demuestra que se acerca a <span class="math">e=2{,}718281828\ldots</span></p><p>La segunda es una <b>recurrencia</b> (<i>recurrence relation</i>): se da el primer término y una regla que calcula cada término a partir del anterior (o de varios anteriores).</p><div class="math-display" id="eq:s01-recurrencia">a_1=1,\qquad a_{n+1}=\frac{a_n}{2}+1 .\tag{1.2}</div><p>Da <span class="math">1</span>; <span class="math">1{,}5</span>; <span class="math">1{,}75</span>; <span class="math">1{,}875</span>… Cada término recorre la mitad de lo que falta para llegar a 2. La de Fibonacci usa los dos anteriores: <span class="math">F_1=F_2=1</span> y <span class="math">F_{n+1}=F_n+F_{n-1}</span>. Una recurrencia es la forma natural de un algoritmo: el programa guarda el término actual y lo reemplaza por el siguiente. El método de Herón para <span class="math">\sqrt2</span> del <a href="02-monotonas-y-el-numero-e.html">cap. 2</a> es una de ellas.</p></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Una recurrencia como una máquina que se alimenta a sí misma. El término a sub n entra en la caja de la regla a se convierte en a medios más 1, sale a sub n más 1, que vuelve a entrar por un lazo de realimentación. Debajo, la cinta de términos 1; 1,5; 1,75; 1,875; 1,9375, con la distancia a 2 de cada uno: 1, un medio, un cuarto, un octavo, un dieciseisavo.">
+<defs><marker id="s01-d2-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="s01-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="50.0" width="120.0" height="50.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="100.0" y="72.0" class="t t-b t-mono" text-anchor="middle">a₁ = 1</text>
+<text x="100.0" y="90.0" class="t t-s t-m" text-anchor="middle">valor inicial</text>
+<path d="M160.0 75.0 L278.0 75.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#s01-d2-muted)"/>
+<text x="219.0" y="66.0" class="t t-s" text-anchor="middle">entra aₙ</text>
+<rect x="282.0" y="40.0" width="196.0" height="70.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="380.0" y="68.0" class="t t-s t-m" text-anchor="middle">regla</text>
+<text x="380.0" y="92.0" class="t t-b t-mono" text-anchor="middle">a ↦ a/2 + 1</text>
+<path d="M478.0 75.0 L600.0 75.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#s01-d2-muted)"/>
+<text x="540.0" y="66.0" class="t t-s" text-anchor="middle">sale aₙ₊₁</text>
+<rect x="604.0" y="50.0" width="120.0" height="50.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="664.0" y="80.0" class="t t-b t-mono" text-anchor="middle">aₙ₊₁</text>
+<path d="M664 100 L664 140 Q664 150 654 150 L250 150 Q240 150 240 140 L240 82" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d2-acc)"/>
+<text x="452.0" y="142.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">el término nuevo vuelve a entrar</text>
+<text x="40.0" y="196.0" class="t t-b" text-anchor="start">La cinta de términos</text>
+<rect x="40.0" y="210.0" width="104.0" height="40.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="92.0" y="235.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="92.0" y="270.0" class="t t-s t-m" text-anchor="middle">a₁</text>
+<text x="92.0" y="298.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">falta 1</text>
+<path d="M144.0 230.0 L154.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d2-muted)"/>
+<rect x="156.0" y="210.0" width="104.0" height="40.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="208.0" y="235.0" class="t t-b t-mono" text-anchor="middle">1,5</text>
+<text x="208.0" y="270.0" class="t t-s t-m" text-anchor="middle">a₂</text>
+<text x="208.0" y="298.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">falta 1/2</text>
+<path d="M260.0 230.0 L270.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d2-muted)"/>
+<rect x="272.0" y="210.0" width="104.0" height="40.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="324.0" y="235.0" class="t t-b t-mono" text-anchor="middle">1,75</text>
+<text x="324.0" y="270.0" class="t t-s t-m" text-anchor="middle">a₃</text>
+<text x="324.0" y="298.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">falta 1/4</text>
+<path d="M376.0 230.0 L386.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d2-muted)"/>
+<rect x="388.0" y="210.0" width="104.0" height="40.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="440.0" y="235.0" class="t t-b t-mono" text-anchor="middle">1,875</text>
+<text x="440.0" y="270.0" class="t t-s t-m" text-anchor="middle">a₄</text>
+<text x="440.0" y="298.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">falta 1/8</text>
+<path d="M492.0 230.0 L502.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d2-muted)"/>
+<rect x="504.0" y="210.0" width="104.0" height="40.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="556.0" y="235.0" class="t t-b t-mono" text-anchor="middle">1,9375</text>
+<text x="556.0" y="270.0" class="t t-s t-m" text-anchor="middle">a₅</text>
+<text x="556.0" y="298.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">falta 1/16</text>
+<text x="650.0" y="236.0" class="t t-b" text-anchor="start">…</text>
+<text x="720.0" y="298.0" class="t t-b" text-anchor="end" style="fill:var(--good)">→ 2</text>
+</svg></div><figcaption><b>Una recurrencia es una máquina que se alimenta a sí misma.</b> El término <span class="math">a_1=1</span> entra en la caja de la regla <span class="math">a\mapsto a/2+1</span>; sale <span class="math">a_2=1{,}5</span>, que vuelve a entrar, y así sucesivamente. Debajo, la cinta de términos <span class="math">1</span>; <span class="math">1{,}5</span>; <span class="math">1{,}75</span>; <span class="math">1{,}875</span>; <span class="math">1{,}9375</span>, cada uno a la mitad de distancia de 2 que el anterior.</figcaption></figure><div class="prose"><p>Una sucesión y el conjunto de sus valores son cosas distintas. El <b>rango</b> (<i>range</i>) de <span class="math">(a_n)</span> es el conjunto <span class="math">\{a_n:n\ge1\}</span>. La sucesión <span class="math">b_n=(-1)^n</span> tiene infinitos términos, <span class="math">-1,1,-1,1,\dots</span>, pero su rango tiene solo dos elementos, <span class="math">\{-1,1\}</span>. Una sucesión constante tiene rango de un solo punto. Por eso conviene mirar una sucesión de dos maneras.</p></div><figure class="fig fig-comparacion" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Tres maneras de ver la sucesión a sub n igual a menos uno elevado a n dividido por n. Arriba, la lista de sus primeros términos: menos 1, 0,5, menos 0,333, 0,25, menos 0,2, 0,167. En el centro, los términos sobre la recta real, que se apiñan alrededor de 0 alternando de lado. Abajo, la gráfica de los puntos n, a sub n, que conserva el orden y muestra cómo los puntos se pegan al eje horizontal.">
+<defs><marker id="s01-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-b" text-anchor="start">1. La lista</text>
+<rect x="30.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="74.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₁ = −1,0</text>
+<rect x="130.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="174.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₂ = 0,5</text>
+<rect x="230.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="274.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₃ = −0,333</text>
+<rect x="330.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="374.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₄ = 0,25</text>
+<rect x="430.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="474.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₅ = −0,2</text>
+<rect x="530.0" y="42.0" width="88.0" height="34.0" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="574.0" y="64.0" class="t t-s t-mono" text-anchor="middle">a₆ = 0,167</text>
+<text x="660.0" y="64.0" class="t t-b" text-anchor="start">…</text>
+<text x="20.0" y="112.0" class="t t-b" text-anchor="start">2. En la recta: el rango, sin el orden</text>
+<path d="M60.0 160.0 L735.0 160.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d1-muted)"/>
+<path d="M108.2 156.0 L108.2 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="108.2" y="182.0" class="t t-s t-m" text-anchor="middle">−1,0</text>
+<path d="M299.4 156.0 L299.4 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="299.4" y="182.0" class="t t-s t-m" text-anchor="middle">−0,5</text>
+<path d="M490.6 156.0 L490.6 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="490.6" y="182.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M681.8 156.0 L681.8 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="681.8" y="182.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<circle cx="436.0" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="538.4" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="448.1" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="528.8" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="455.8" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="522.5" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="461.2" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="517.9" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="465.1" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="514.5" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="468.1" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="511.8" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="470.5" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="509.7" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="472.4" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="508.0" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="474.0" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="506.5" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="475.3" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="505.3" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="476.4" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="504.2" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="477.4" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="503.3" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="478.3" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="502.5" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="479.0" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="501.8" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="479.7" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="501.2" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="480.3" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="500.7" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="480.8" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="500.1" cy="160.0" r="2.2" style="fill:var(--muted)"/>
+<circle cx="108.2" cy="160.0" r="5" style="fill:var(--warm)"/>
+<text x="108.2" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">a₁</text>
+<circle cx="681.8" cy="160.0" r="5" style="fill:var(--accent)"/>
+<text x="681.8" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">a₂</text>
+<circle cx="363.1" cy="160.0" r="5" style="fill:var(--warm)"/>
+<text x="363.1" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">a₃</text>
+<circle cx="586.2" cy="160.0" r="5" style="fill:var(--accent)"/>
+<text x="586.2" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">a₄</text>
+<circle cx="414.1" cy="160.0" r="5" style="fill:var(--warm)"/>
+<text x="414.1" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">a₅</text>
+<circle cx="554.3" cy="160.0" r="5" style="fill:var(--accent)"/>
+<text x="554.3" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">a₆</text>
+<text x="20.0" y="222.0" class="t t-b" text-anchor="start">3. La gráfica (n, aₙ): el orden a la vista</text>
+<path d="M70.0 388.6 L710.0 388.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="392.6" class="t t-s t-m" text-anchor="end">−1</text>
+<path d="M70.0 341.5 L710.0 341.5" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="345.5" class="t t-s t-m" text-anchor="end">−0,5</text>
+<path d="M70.0 247.4 L710.0 247.4" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="251.4" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M70.0 294.5 L718.0 294.5" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d1-muted)"/>
+<path d="M70.0 398.0 L70.0 232.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d1-muted)"/>
+<path d="M101.2 398.0 L101.2 402.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="101.2" y="414.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M226.1 398.0 L226.1 402.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="226.1" y="414.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M382.2 398.0 L382.2 402.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="382.2" y="414.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M538.3 398.0 L538.3 402.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="538.3" y="414.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M694.4 398.0 L694.4 402.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="694.4" y="414.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="720.0" y="298.5" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="234.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M101.2 294.5 L101.2 388.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="101.2" cy="388.6" r="4" style="fill:var(--warm)"/>
+<path d="M132.4 294.5 L132.4 247.4" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="132.4" cy="247.4" r="4" style="fill:var(--accent)"/>
+<path d="M163.7 294.5 L163.7 325.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="163.7" cy="325.8" r="4" style="fill:var(--warm)"/>
+<path d="M194.9 294.5 L194.9 270.9" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="194.9" cy="270.9" r="4" style="fill:var(--accent)"/>
+<path d="M226.1 294.5 L226.1 313.3" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="226.1" cy="313.3" r="4" style="fill:var(--warm)"/>
+<path d="M257.3 294.5 L257.3 278.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="257.3" cy="278.8" r="4" style="fill:var(--accent)"/>
+<path d="M288.5 294.5 L288.5 307.9" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="288.5" cy="307.9" r="4" style="fill:var(--warm)"/>
+<path d="M319.8 294.5 L319.8 282.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="319.8" cy="282.7" r="4" style="fill:var(--accent)"/>
+<path d="M351.0 294.5 L351.0 304.9" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="351.0" cy="304.9" r="4" style="fill:var(--warm)"/>
+<path d="M382.2 294.5 L382.2 285.1" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="382.2" cy="285.1" r="4" style="fill:var(--accent)"/>
+<path d="M413.4 294.5 L413.4 303.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="413.4" cy="303.0" r="4" style="fill:var(--warm)"/>
+<path d="M444.6 294.5 L444.6 286.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="444.6" cy="286.6" r="4" style="fill:var(--accent)"/>
+<path d="M475.9 294.5 L475.9 301.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="475.9" cy="301.7" r="4" style="fill:var(--warm)"/>
+<path d="M507.1 294.5 L507.1 287.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="507.1" cy="287.7" r="4" style="fill:var(--accent)"/>
+<path d="M538.3 294.5 L538.3 300.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="538.3" cy="300.7" r="4" style="fill:var(--warm)"/>
+<path d="M569.5 294.5 L569.5 288.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="569.5" cy="288.6" r="4" style="fill:var(--accent)"/>
+<path d="M600.7 294.5 L600.7 300.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="600.7" cy="300.0" r="4" style="fill:var(--warm)"/>
+<path d="M632.0 294.5 L632.0 289.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="632.0" cy="289.2" r="4" style="fill:var(--accent)"/>
+<path d="M663.2 294.5 L663.2 299.4" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="663.2" cy="299.4" r="4" style="fill:var(--warm)"/>
+<path d="M694.4 294.5 L694.4 289.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="694.4" cy="289.8" r="4" style="fill:var(--accent)"/>
+</svg></div><figcaption><b>Tres maneras de ver la misma sucesión.</b> Para <span class="math">a_n=(-1)^n/n</span>: arriba, la lista <span class="math">-1;\ 0{,}5;\ -0{,}333;\ 0{,}25;\ -0{,}2;\dots</span> En el centro, los términos sobre la recta real, que se apiñan alrededor de 0 alternando de lado: es la vista del rango, que pierde el orden. Abajo, la gráfica de los puntos <span class="math">(n,a_n)</span>, que conserva el orden y muestra cómo los puntos se pegan al eje.</figcaption></figure><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Define una sucesión por fórmula o por recurrencia y mira sus términos a la vez en la recta y en la gráfica (n, aₙ)</h3></div><p class="hint">Elige una fórmula o una recurrencia y ajusta su parámetro (y, en las recurrencias, el primer término <span class="math">a_1</span>). Sube la cantidad de términos: arriba se ven sobre la recta real, abajo en la gráfica <span class="math">(n,a_n)</span>, y el último término está resaltado en los dos lugares. La lectura lista los primeros términos, cuántos valores distintos tiene el rango y entre qué números queda.</p><div class="opciones">
+  <label>Sucesión
+    <select id="s1c-suc">
+      <optgroup label="Por fórmula">
+        <option value="f0">aₙ = 1/n</option>
+        <option value="f1">aₙ = (−1)ⁿ</option>
+        <option value="f2">aₙ = (−1)ⁿ/n</option>
+        <option value="f3">aₙ = (n + 1)/n</option>
+        <option value="f4">aₙ = sen n</option>
+        <option value="f5">aₙ = rⁿ (r es el parámetro)</option>
+      </optgroup>
+      <optgroup label="Por recurrencia">
+        <option value="r0" selected>aₙ₊₁ = aₙ/2 + 1</option>
+        <option value="r1">aₙ₊₁ = √(2 + aₙ)</option>
+        <option value="r2">aₙ₊₁ = 1 + 1/aₙ</option>
+        <option value="r3">aₙ₊₁ = cos aₙ</option>
+        <option value="r4">aₙ₊₁ = c · aₙ (1 − aₙ) (c es el parámetro)</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cantidad de términos: <output id="s1c-k-o"></output>
+    <input id="s1c-k" type="range" min="1" max="40" step="1" value="12"></label>
+  <label class="ctl">Primer término a₁ (recurrencias): <output id="s1c-a-o"></output>
+    <input id="s1c-a" type="range" min="-2" max="3" step="0.05" value="1"></label>
+  <label class="ctl">Parámetro r o c: <output id="s1c-c-o"></output>
+    <input id="s1c-c" type="range" min="-1.5" max="4" step="0.05" value="0.8"></label>
+</div>
+<canvas id="s1c-cv" role="img" aria-label="Dos vistas de la misma sucesión. Arriba, sus términos como puntos sobre la recta real, que muestran el rango. Abajo, la gráfica de los puntos n, a sub n, que conserva el orden. El último término calculado está resaltado en naranja en las dos vistas, unido por una línea punteada."></canvas>
+<p class="hint">El parámetro solo actúa en rⁿ (como r) y en la recurrencia logística (como c, entre 0 y 4); a₁ solo actúa en las recurrencias.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>términos</span><span><i style="background:var(--warm)"></i>último término</span></div>
+<div class="readout texto" id="s1c-out" aria-live="polite"></div></div><div class="prose"><p>De una sucesión se pueden extraer otras saltando términos, sin cambiar el orden.</p></div><div class="enunciado enunciado-definicion" id="s01-subsucesion"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(subsucesión)</span></p><p>Si <span class="math">n_1&lt;n_2&lt;n_3&lt;\cdots</span> son índices naturales estrictamente crecientes, la sucesión <span class="math">(a_{n_k})_{k\ge1}</span>, cuyo término <span class="math">k</span>-ésimo es <span class="math">a_{n_k}</span>, es una <b>subsucesión</b> (<i>subsequence</i>) de <span class="math">(a_n)</span>.</p></div><div class="prose"><p>De <span class="math">b_n=(-1)^n</span>, los términos pares (<span class="math">n_k=2k</span>) forman la subsucesión constante <span class="math">1,1,1,\dots</span> y los impares (<span class="math">n_k=2k-1</span>), la constante <span class="math">-1</span>. De <span class="math">(d_n)</span> se puede sacar <span class="math">d_1,d_3,d_5,\dots</span> Lo que no se permite es repetir un índice o volver atrás: <span class="math">a_2,a_1,a_3</span> no es una subsucesión. Como los índices crecen de a uno por lo menos, <span class="math">n_k\ge k</span> para todo <span class="math">k</span> (por inducción: <span class="math">n_1\ge1</span> y <span class="math">n_{k+1}&gt;n_k\ge k</span>). El <a href="02-monotonas-y-el-numero-e.html">cap. 2</a> estudia los límites de las subsucesiones.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 270" role="img" aria-label="Extraer una subsucesión. Una fila con los términos a sub 1 a a sub 12 en círculos. Se eligen a sub 2, a sub 3, a sub 5, a sub 8 y a sub 12, resaltados, que bajan con flechas a una segunda fila que los renumera como a sub n sub 1 hasta a sub n sub 5. Las flechas nunca se cruzan: el orden se conserva y n sub k es mayor o igual que k.">
+<defs><marker id="s01-d3-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-b" text-anchor="start">La sucesión (aₙ)</text>
+<circle cx="50" cy="70" r="22" class="caja" style=""/>
+<text x="50.0" y="75.0" class="t t-m" text-anchor="middle">a₁</text>
+<circle cx="110" cy="70" r="22" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="110.0" y="75.0" class="t t-b" text-anchor="middle">a₂</text>
+<circle cx="170" cy="70" r="22" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="170.0" y="75.0" class="t t-b" text-anchor="middle">a₃</text>
+<circle cx="230" cy="70" r="22" class="caja" style=""/>
+<text x="230.0" y="75.0" class="t t-m" text-anchor="middle">a₄</text>
+<circle cx="290" cy="70" r="22" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="290.0" y="75.0" class="t t-b" text-anchor="middle">a₅</text>
+<circle cx="350" cy="70" r="22" class="caja" style=""/>
+<text x="350.0" y="75.0" class="t t-m" text-anchor="middle">a₆</text>
+<circle cx="410" cy="70" r="22" class="caja" style=""/>
+<text x="410.0" y="75.0" class="t t-m" text-anchor="middle">a₇</text>
+<circle cx="470" cy="70" r="22" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="470.0" y="75.0" class="t t-b" text-anchor="middle">a₈</text>
+<circle cx="530" cy="70" r="22" class="caja" style=""/>
+<text x="530.0" y="75.0" class="t t-m" text-anchor="middle">a₉</text>
+<circle cx="590" cy="70" r="22" class="caja" style=""/>
+<text x="590.0" y="75.0" class="t t-m" text-anchor="middle">a₁₀</text>
+<circle cx="650" cy="70" r="22" class="caja" style=""/>
+<text x="650.0" y="75.0" class="t t-m" text-anchor="middle">a₁₁</text>
+<circle cx="710" cy="70" r="22" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="710.0" y="75.0" class="t t-b" text-anchor="middle">a₁₂</text>
+<text x="20.0" y="160.0" class="t t-b" text-anchor="start">La subsucesión (aₙₖ)</text>
+<path d="M110.0 94.0 L110.0 180.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d3-acc)"/>
+<circle cx="110" cy="205" r="24" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="110.0" y="210.0" class="t t-b" text-anchor="middle">aₙ₁</text>
+<text x="110.0" y="250.0" class="t t-s t-mono" text-anchor="middle">n₁ = 2 ≥ 1</text>
+<path d="M170.0 94.0 L245.0 180.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d3-acc)"/>
+<circle cx="245" cy="205" r="24" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="245.0" y="210.0" class="t t-b" text-anchor="middle">aₙ₂</text>
+<text x="245.0" y="250.0" class="t t-s t-mono" text-anchor="middle">n₂ = 3 ≥ 2</text>
+<path d="M290.0 94.0 L380.0 180.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d3-acc)"/>
+<circle cx="380" cy="205" r="24" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="380.0" y="210.0" class="t t-b" text-anchor="middle">aₙ₃</text>
+<text x="380.0" y="250.0" class="t t-s t-mono" text-anchor="middle">n₃ = 5 ≥ 3</text>
+<path d="M470.0 94.0 L515.0 180.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d3-acc)"/>
+<circle cx="515" cy="205" r="24" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="515.0" y="210.0" class="t t-b" text-anchor="middle">aₙ₄</text>
+<text x="515.0" y="250.0" class="t t-s t-mono" text-anchor="middle">n₄ = 8 ≥ 4</text>
+<path d="M710.0 94.0 L650.0 180.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#s01-d3-acc)"/>
+<circle cx="650" cy="205" r="24" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="650.0" y="210.0" class="t t-b" text-anchor="middle">aₙ₅</text>
+<text x="650.0" y="250.0" class="t t-s t-mono" text-anchor="middle">n₅ = 12 ≥ 5</text>
+</svg></div><figcaption><b>Extraer una subsucesión.</b> Una fila con los términos <span class="math">a_1,\dots,a_{12}</span> en círculos. Se eligen <span class="math">a_2</span>, <span class="math">a_3</span>, <span class="math">a_5</span>, <span class="math">a_8</span> y <span class="math">a_{12}</span>, resaltados, y bajan con flechas a una segunda fila que los renumera como <span class="math">a_{n_1},\dots,a_{n_5}</span>. Las flechas nunca se cruzan: el orden se conserva y <span class="math">n_k\ge k</span>.</figcaption></figure></section>
+<section><h2>La definición de límite ε-N, como un juego</h2><div class="prose"><p>Mirar los primeros mil términos no basta para saber a dónde va una sucesión: los términos que importan son los que vienen después. La definición tiene que hablar de <b>todos</b> los términos a partir de uno.</p></div><div class="analogia"><b>Imagínalo así</b><p>El horno tiene un control de calidad. Quien inspecciona fija una tolerancia: «quiero lecturas a menos de <span class="math">\varepsilon</span> grados de 180». El fabricante responde con un minuto: «desde el minuto <span class="math">N</span>, todas las lecturas cumplen». El horno se estabiliza en 180 si el fabricante puede responder a <b>cualquier</b> tolerancia, por exigente que sea, aunque el minuto que nombre sea cada vez más tardío.</p></div><div class="enunciado enunciado-definicion" id="s01-limite"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(límite de una sucesión)</span></p><p>La sucesión <span class="math">(a_n)</span> <b>converge</b> (<i>converges</i>) al número <span class="math">L</span>, y se escribe <span class="math">a_n\to L</span> o <span class="math">\lim_{n\to\infty}a_n=L</span>, si para todo <span class="math">\varepsilon&gt;0</span> existe un natural <span class="math">N</span> tal que</p><div class="math-display" id="eq:s01-epsN">n\ge N\implies |a_n-L|&lt;\varepsilon .\tag{1.3}</div><p>Una sucesión que converge a algún número es <b>convergente</b> (<i>convergent</i>); si no converge a ningún número, es <b>divergente</b> (<i>divergent</i>).</p></div><div class="prose"><p>En la gráfica <span class="math">(n,a_n)</span>, <span class="math">\varepsilon</span> dibuja una franja horizontal <span class="math">L-\varepsilon&lt;y&lt;L+\varepsilon</span>, y la condición dice que, a la derecha de la recta vertical <span class="math">n=N</span>, <b>todos</b> los puntos están dentro de la franja. Antes de <span class="math">N</span> puede pasar cualquier cosa: los primeros términos no cuentan.</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="La franja épsilon y el punto de partida N para la sucesión a sub n igual a 2n más 1 sobre n más 3, que se acerca a L igual a 2. La franja naranja va de 2 menos épsilon a 2 más épsilon, con épsilon igual a 0,25. Los puntos anteriores a N igual a 18 están en gris y algunos quedan fuera de la franja; desde n igual a 18 todos los puntos están dentro, en verde.">
+<defs><marker id="s01-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="70.0" y="55.0" width="620.0" height="83.3" rx="0" style="fill:var(--warm-soft);stroke-width:1.4"/>
+<path d="M70.0 263.3 L690.0 263.3" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="267.3" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M70.0 180.0 L690.0 180.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="184.0" class="t t-s t-m" text-anchor="end">1,5</text>
+<path d="M70.0 96.7 L690.0 96.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="100.7" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 330.0 L698.0 330.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d4-muted)"/>
+<path d="M70.0 330.0 L70.0 24.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d4-muted)"/>
+<path d="M90.0 330.0 L90.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="90.0" y="346.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M170.0 330.0 L170.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="170.0" y="346.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M270.0 330.0 L270.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="270.0" y="346.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M370.0 330.0 L370.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="370.0" y="346.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M470.0 330.0 L470.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="470.0" y="346.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M570.0 330.0 L570.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="570.0" y="346.0" class="t t-s t-m" text-anchor="middle">25</text>
+<path d="M670.0 330.0 L670.0 334.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="670.0" y="346.0" class="t t-s t-m" text-anchor="middle">30</text>
+<text x="700.0" y="334.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="26.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M70.0 96.7 L690.0 96.7" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.4"/>
+<path d="M70.0 55.0 L690.0 55.0" class="ln" style="stroke:var(--warm);stroke-width:1"/>
+<path d="M70.0 138.3 L690.0 138.3" class="ln" style="stroke:var(--warm);stroke-width:1"/>
+<text x="694.0" y="59.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">L + ε</text>
+<text x="694.0" y="100.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">L = 2</text>
+<text x="694.0" y="142.3" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">L − ε</text>
+<path d="M420.0 30.0 L420.0 330.0" class="ln ln-d" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="426.0" y="43.3" class="t t-b" text-anchor="start" style="fill:var(--good)">N = 18</text>
+<circle cx="90.0" cy="305.0" r="4.2" style="fill:var(--muted)"/>
+<circle cx="110.0" cy="263.3" r="4.2" style="fill:var(--muted)"/>
+<circle cx="130.0" cy="235.6" r="4.2" style="fill:var(--muted)"/>
+<circle cx="150.0" cy="215.7" r="4.2" style="fill:var(--muted)"/>
+<circle cx="170.0" cy="200.8" r="4.2" style="fill:var(--muted)"/>
+<circle cx="190.0" cy="189.3" r="4.2" style="fill:var(--muted)"/>
+<circle cx="210.0" cy="180.0" r="4.2" style="fill:var(--muted)"/>
+<circle cx="230.0" cy="172.4" r="4.2" style="fill:var(--muted)"/>
+<circle cx="250.0" cy="166.1" r="4.2" style="fill:var(--muted)"/>
+<circle cx="270.0" cy="160.8" r="4.2" style="fill:var(--muted)"/>
+<circle cx="290.0" cy="156.2" r="4.2" style="fill:var(--muted)"/>
+<circle cx="310.0" cy="152.2" r="4.2" style="fill:var(--muted)"/>
+<circle cx="330.0" cy="148.8" r="4.2" style="fill:var(--muted)"/>
+<circle cx="350.0" cy="145.7" r="4.2" style="fill:var(--muted)"/>
+<circle cx="370.0" cy="143.0" r="4.2" style="fill:var(--muted)"/>
+<circle cx="390.0" cy="140.5" r="4.2" style="fill:var(--muted)"/>
+<circle cx="410.0" cy="138.3" r="4.2" style="fill:var(--muted)"/>
+<circle cx="430.0" cy="136.3" r="4.2" style="fill:var(--good)"/>
+<circle cx="450.0" cy="134.5" r="4.2" style="fill:var(--good)"/>
+<circle cx="470.0" cy="132.9" r="4.2" style="fill:var(--good)"/>
+<circle cx="490.0" cy="131.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="510.0" cy="130.0" r="4.2" style="fill:var(--good)"/>
+<circle cx="530.0" cy="128.7" r="4.2" style="fill:var(--good)"/>
+<circle cx="550.0" cy="127.5" r="4.2" style="fill:var(--good)"/>
+<circle cx="570.0" cy="126.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="590.0" cy="125.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="610.0" cy="124.4" r="4.2" style="fill:var(--good)"/>
+<circle cx="630.0" cy="123.5" r="4.2" style="fill:var(--good)"/>
+<circle cx="650.0" cy="122.7" r="4.2" style="fill:var(--good)"/>
+<circle cx="670.0" cy="121.9" r="4.2" style="fill:var(--good)"/>
+<text x="150.0" y="296.7" class="t t-s t-m" text-anchor="start">antes de N: puede pasar cualquier cosa</text>
+<text x="440.0" y="188.3" class="t t-s" text-anchor="start" style="fill:var(--good)">desde N: todos dentro de la franja</text>
+</svg></div><figcaption><b>La franja ε y el punto de partida N.</b> La sucesión <span class="math">a_n=\tfrac{2n+1}{n+3}</span>, que se acerca a <span class="math">L=2</span>. La franja naranja va de <span class="math">2-\varepsilon</span> a <span class="math">2+\varepsilon</span> con <span class="math">\varepsilon=0{,}25</span>. Los puntos anteriores a <span class="math">N=18</span> (algunos fuera de la franja) están en gris; desde <span class="math">n=18</span> todos están dentro, en verde, y siguen dentro para siempre.</figcaption></figure><div class="prose"><p>Como en el juego del límite de funciones de <a href="https://aaramirez.github.io/mate-calculo/02-limites.html" target="_blank" rel="noopener">Cálculo</a>, hay dos jugadores: el retador elige <span class="math">\varepsilon</span> y el defensor responde con <span class="math">N</span>. El defensor gana la ronda si ningún término desde <span class="math">N</span> sale de la franja. El límite es <span class="math">L</span> si el defensor tiene una respuesta ganadora para <b>cada</b> <span class="math">\varepsilon</span>.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de flujo del juego épsilon N entre el retador y el defensor del límite. Paso 1: el retador elige una tolerancia épsilon mayor que 0. Paso 2: el defensor responde con un natural N. Paso 3: el retador busca un n mayor o igual que N con valor absoluto de a sub n menos L mayor o igual que épsilon. Si lo encuentra, gana esa ronda; si no existe, gana el defensor y el retador puede volver a empezar con un épsilon más chico. La sucesión tiende a L si el defensor gana con cualquier épsilon.">
+<defs><marker id="s01-d5-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="s01-d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="s01-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="s01-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40.0" y="20.0" width="220.0" height="46.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="150.0" y="49.0" class="t t-b" text-anchor="middle">Retador</text>
+<rect x="420.0" y="20.0" width="260.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="550.0" y="49.0" class="t t-b" text-anchor="middle">Defensor del límite L</text>
+<path d="M150.0 66.0 L150.0 400.0" class="ln ln-d" style="stroke:var(--line);stroke-width:1.4"/>
+<path d="M550.0 66.0 L550.0 400.0" class="ln ln-d" style="stroke:var(--line);stroke-width:1.4"/>
+<path d="M160.0 108.0 L540.0 108.0" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#s01-d5-warm)"/>
+<text x="350.0" y="98.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">① «quiero ε = 0,01»</text>
+<path d="M540.0 160.0 L160.0 160.0" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#s01-d5-acc)"/>
+<text x="350.0" y="150.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">② «te doy N = 498»</text>
+<rect x="40.0" y="190.0" width="220.0" height="84.0" rx="8" class="caja"/>
+<text x="150.0" y="214.0" class="t t-s t-b" text-anchor="middle">③ busca un n ≥ N con</text>
+<text x="150.0" y="236.0" class="t t-s t-mono" text-anchor="middle">|aₙ − L| ≥ ε</text>
+<text x="150.0" y="258.0" class="t t-s t-m" text-anchor="middle">(un término fuera)</text>
+<path d="M150.0 274.0 L150.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d5-muted)"/>
+<path d="M150 304 L250 334 L150 364 L50 334 Z" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="150.0" y="338.0" class="t t-s t-b" text-anchor="middle">¿lo encuentra?</text>
+<path d="M250.0 334.0 L400.0 334.0" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#s01-d5-warm)"/>
+<text x="325.0" y="326.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sí</text>
+<rect x="404.0" y="314.0" width="300.0" height="40.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="554.0" y="339.0" class="t t-s" text-anchor="middle">gana el retador: L no es el límite</text>
+<path d="M150.0 364.0 L150.0 386.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d5-good)"/>
+<text x="160.0" y="380.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">no</text>
+<rect x="40.0" y="388.0" width="380.0" height="28.0" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="230.0" y="407.0" class="t t-s" text-anchor="middle">gana el defensor esta ronda → otra con ε más chico</text>
+<path d="M420 402 Q720 402 720 250 Q720 108 560 108" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<text x="712.0" y="230.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">aₙ → L si gana</text>
+<text x="712.0" y="246.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">con todo ε</text>
+</svg></div><figcaption><b>El juego ε-N, paso a paso.</b> ① El retador elige una tolerancia <span class="math">\varepsilon&gt;0</span>. ② El defensor responde con un natural <span class="math">N</span>. ③ El retador busca un <span class="math">n\ge N</span> con <span class="math">|a_n-L|\ge\varepsilon</span>. Si lo encuentra, gana esa ronda; si no existe, gana el defensor y el retador puede volver a ① con un <span class="math">\varepsilon</span> más chico. <span class="math">a_n\to L</span> significa que el defensor gana con cualquier <span class="math">\varepsilon</span>.</figcaption></figure><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El juego ε-N: elige ε y busca el N a partir del cual todos los términos quedan en la franja</h3></div><p class="hint">Elige una sucesión. El retador fija <span class="math">\varepsilon</span> (con el deslizador o con «Retador: ε más chico», que lo divide por 10) y tú mueves <span class="math">N</span>. Los términos desde <span class="math">N</span> que quedan dentro de la franja se pintan de verde y los que se escapan, de naranja. La lectura dice si ganaste la ronda y cuál es el menor <span class="math">N</span> que sirve. En una de las sucesiones el límite propuesto es falso: busca el <span class="math">\varepsilon</span> con el que el defensor pierde siempre.</p><div class="opciones">
+  <label>Sucesión y límite propuesto
+    <select id="s1a-suc">
+      <option value="0">(2n + 1)/(n + 3) → 2</option>
+      <option value="1">1/n → 0</option>
+      <option value="2">(−1)ⁿ/n → 0</option>
+      <option value="3">(1 + 1/n)ⁿ → e</option>
+      <option value="4">n^(1/n) → 1</option>
+      <option value="5">(−1)ⁿ (1 + 1/n) → 1 (¿seguro?)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tolerancia del retador: ε = <output id="s1a-e-o"></output>
+    <input id="s1a-e" type="range" min="-300" max="0" step="1" value="-60"></label>
+  <label class="ctl">Tu respuesta: N = <output id="s1a-n-o"></output>
+    <input id="s1a-n" type="range" min="0" max="400" step="1" value="80"></label>
+</div>
+<div class="btns"><button type="button" id="s1a-reta" class="primary">Retador: ε más chico</button><button type="button" id="s1a-menor">Mostrar el menor N</button></div>
+<canvas id="s1a-cv" role="img" aria-label="Gráfica de los puntos n, a sub n de la sucesión elegida, con la franja naranja de ancho épsilon alrededor del límite propuesto y una recta vertical en el N elegido. Los términos desde N que quedan dentro de la franja se pintan de verde y los que se escapan, de naranja; los anteriores a N, en gris."></canvas>
+<p class="hint">El deslizador de N va en escala logarítmica, de 1 a 100 000. El eje horizontal muestra hasta un poco más allá de N, y la comprobación revisa los términos hasta n = 2 000 000.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>antes de N</span><span><i style="background:var(--good)"></i>desde N, dentro de la franja</span><span><i style="background:var(--warm)"></i>desde N, fuera: el retador gana</span></div>
+<div class="readout texto" id="s1a-out" aria-live="polite"></div></div><div class="prose"><p>Para demostrar un límite hay que dar la estrategia del defensor: un <span class="math">N</span> en función de <span class="math">\varepsilon</span>. La herramienta básica es la <b>propiedad arquimediana</b> (<i>Archimedean property</i>): para todo número real <span class="math">x</span> hay un natural mayor que <span class="math">x</span>. Es una consecuencia del axioma del supremo, demostrada en <a href="https://aaramirez.github.io/mate-numeros/07-supremo.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-ejemplo" id="s01-ej-1n"><p class="enunciado-t"><b>Ejemplo 1.4</b> <span class="nombre">(1/n tiende a 0)</span></p><p>Dado <span class="math">\varepsilon&gt;0</span>, la propiedad arquimediana da un natural <span class="math">N&gt;1/\varepsilon</span>. Si <span class="math">n\ge N</span>, entonces <span class="math">|1/n-0|=1/n\le1/N&lt;\varepsilon</span>. Con <span class="math">\varepsilon=0{,}001</span> sirve <span class="math">N=1001</span>.</p></div><div class="enunciado enunciado-ejemplo" id="s01-ej-cociente"><p class="enunciado-t"><b>Ejemplo 1.5</b> <span class="nombre">((2n + 1)/(n + 3) tiende a 2)</span></p><p>Se mide la distancia al candidato: <span class="math">\Bigl|\frac{2n+1}{n+3}-2\Bigr|=\frac{5}{n+3}</span>. Basta que <span class="math">\frac5{n+3}&lt;\varepsilon</span>, es decir <span class="math">n&gt;\frac5\varepsilon-3</span>. El defensor responde con cualquier natural <span class="math">N&gt;\frac5\varepsilon-3</span>. Con <span class="math">\varepsilon=0{,}25</span>, <span class="math">N=18</span> (es el de la figura); con <span class="math">\varepsilon=0{,}01</span>, <span class="math">N=498</span>, porque <span class="math">\frac5{501}&lt;0{,}01</span> pero <span class="math">\frac5{500}=0{,}01</span> no es menor.</p></div><div class="enunciado enunciado-proposicion" id="s01-rn"><p class="enunciado-t"><b>Proposición 1.6</b> <span class="nombre">(las potencias de una razón menor que 1)</span></p><p>Si <span class="math">|r|&lt;1</span>, entonces <span class="math">r^n\to0</span>.</p></div><div class="prose"><p>La idea: si <span class="math">|r|=\frac1{1+h}</span> con <span class="math">h&gt;0</span>, el denominador <span class="math">(1+h)^n</span> crece por lo menos como <span class="math">nh</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-rn">Proposición 1.6</a></summary><p>Si <span class="math">r=0</span> no hay nada que probar. Si no, <span class="math">\frac1{|r|}&gt;1</span> y se escribe <span class="math">\frac1{|r|}=1+h</span> con <span class="math">h&gt;0</span>. La <b>desigualdad de Bernoulli</b> (<i>Bernoulli's inequality</i>), <span class="math">(1+h)^n\ge1+nh</span>, se prueba por inducción: vale para <span class="math">n=1</span>, y si vale para <span class="math">n</span>, <span class="math">(1+h)^{n+1}\ge(1+nh)(1+h)=1+(n+1)h+nh^2\ge1+(n+1)h</span>. Entonces <span class="math">|r^n-0|=\frac1{(1+h)^n}\le\frac1{1+nh}&lt;\frac1{nh}</span>, y basta tomar <span class="math">N&gt;\frac1{h\varepsilon}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un límite que <b>no</b> existe también se demuestra con el juego: hay que dar un <span class="math">\varepsilon</span> con el que el defensor siempre pierde.</p></div><div class="enunciado enunciado-ejemplo" id="s01-ej-alterna"><p class="enunciado-t"><b>Ejemplo 1.7</b> <span class="nombre">((−1)ⁿ no converge)</span></p><p>Sea cual sea el candidato <span class="math">L</span>, el retador elige <span class="math">\varepsilon=1</span>. Para cualquier <span class="math">N</span>, los términos <span class="math">b_N</span> y <span class="math">b_{N+1}</span> valen <span class="math">1</span> y <span class="math">-1</span> (en algún orden). Si los dos estuvieran a menos de 1 de <span class="math">L</span>, la desigualdad triangular daría <span class="math">2=|1-(-1)|\le|1-L|+|L+1|&lt;2</span>, imposible.</p></div><div class="enunciado enunciado-observacion" id="s01-cola"><p class="enunciado-t"><b>Observación 1.8</b></p><p>Cambiar, agregar o quitar un número finito de términos no cambia si una sucesión converge ni su límite: basta tomar <span class="math">N</span> más allá de los términos cambiados. Por eso se dice que la convergencia depende solo de la <b>cola</b> (<i>tail</i>) de la sucesión, los términos <span class="math">a_N,a_{N+1},\dots</span> para <span class="math">N</span> grande.</p></div></section>
+<section><h2>Unicidad del límite y acotación de las convergentes</h2><div class="prose"><p>La definición dice «converge a <span class="math">L</span>». Antes de escribir <span class="math">\lim a_n</span> hay que saber que ese <span class="math">L</span> es uno solo.</p></div><div class="enunciado enunciado-teorema" id="s01-unicidad"><p class="enunciado-t"><b>Teorema 1.9</b> <span class="nombre">(unicidad del límite)</span></p><p>Si <span class="math">a_n\to L</span> y <span class="math">a_n\to M</span>, entonces <span class="math">L=M</span>.</p></div><div class="prose"><p>La idea: si <span class="math">L\ne M</span>, dos franjas de ancho menor que la mitad de la distancia no se tocan, y la cola no puede estar en las dos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-unicidad">Teorema 1.9</a></summary><p>Supón <span class="math">L\ne M</span> y toma <span class="math">\varepsilon=\frac{|L-M|}{2}&gt;0</span>. Hay <span class="math">N_1</span> con <span class="math">|a_n-L|&lt;\varepsilon</span> para <span class="math">n\ge N_1</span>, y <span class="math">N_2</span> con <span class="math">|a_n-M|&lt;\varepsilon</span> para <span class="math">n\ge N_2</span>. Para <span class="math">n=\max(N_1,N_2)</span> valen las dos, y la desigualdad triangular da <span class="math">|L-M|\le|L-a_n|+|a_n-M|&lt;2\varepsilon=|L-M|</span>, una contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Por qué no hay dos límites. Dos candidatos, L igual a 1 y M igual a 2, con sus franjas de ancho épsilon igual a la mitad de la distancia entre ellos: la azul alrededor de L y la naranja alrededor de M, que no se superponen. Desde N sub 1 la cola tendría que estar en la franja azul y desde N sub 2 en la naranja; a la derecha del mayor de los dos, un mismo punto tendría que estar en las dos franjas a la vez, lo que es imposible.">
+<defs><marker id="s01-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="70.0" y="170.0" width="600.0" height="107.7" rx="0" style="fill:var(--accent-soft);stroke-width:1.4"/>
+<rect x="70.0" y="62.3" width="600.0" height="107.7" rx="0" style="fill:var(--warm-soft);stroke-width:1.4"/>
+<path d="M70.0 277.7 L670.0 277.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="281.7" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M70.0 223.8 L670.0 223.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="227.8" class="t t-s t-m" text-anchor="end">1,0</text>
+<path d="M70.0 170.0 L670.0 170.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="174.0" class="t t-s t-m" text-anchor="end">1,5</text>
+<path d="M70.0 116.2 L670.0 116.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="120.2" class="t t-s t-m" text-anchor="end">2,0</text>
+<path d="M70.0 62.3 L670.0 62.3" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="66.3" class="t t-s t-m" text-anchor="end">2,5</text>
+<path d="M70.0 310.0 L678.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d6-muted)"/>
+<path d="M70.0 310.0 L70.0 24.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d6-muted)"/>
+<text x="680.0" y="314.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="26.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M70.0 223.8 L670.0 223.8" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.6"/>
+<path d="M70.0 116.2 L670.0 116.2" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="676.0" y="227.8" class="t t-b" text-anchor="start" style="fill:var(--accent)">L</text>
+<text x="676.0" y="120.2" class="t t-b" text-anchor="start" style="fill:var(--warm)">M</text>
+<text x="676.0" y="174.0" class="t t-s" text-anchor="start">ε = |L − M|/2</text>
+<path d="M250.0 30.0 L250.0 310.0" class="ln" style="stroke:var(--accent);stroke-width:1.4"/>
+<text x="250.0" y="328.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">N₁</text>
+<path d="M370.0 30.0 L370.0 310.0" class="ln" style="stroke:var(--warm);stroke-width:1.4"/>
+<text x="370.0" y="328.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">N₂</text>
+<text x="256.0" y="264.8" class="t t-s" text-anchor="start" style="fill:var(--accent)">desde N₁: en la azul</text>
+<text x="376.0" y="46.2" class="t t-s" text-anchor="start" style="fill:var(--warm)">desde N₂: en la naranja</text>
+<text x="520.0" y="148.0" class="t t-s t-b" text-anchor="middle">n = máx(N₁, N₂)</text>
+<text x="520.0" y="178.0" class="t t-b" text-anchor="middle" style="font-size:26px">?</text>
+<circle cx="520.0" cy="192.0" r="4" style="fill:var(--card);stroke:var(--muted);stroke-width:2"/>
+<text x="520.0" y="263.8" class="t t-s t-m" text-anchor="middle">¿en cuál de las dos?</text>
+</svg></div><figcaption><b>Por qué no hay dos límites.</b> Dos candidatos <span class="math">L</span> y <span class="math">M</span> con sus franjas de ancho <span class="math">\varepsilon=|L-M|/2</span>, una azul y una naranja, que no se tocan. Desde <span class="math">N_1</span> la cola tendría que estar en la azul y desde <span class="math">N_2</span> en la naranja; a la derecha de <span class="math">\max(N_1,N_2)</span>, un mismo punto tendría que estar en las dos a la vez.</figcaption></figure><div class="enunciado enunciado-definicion" id="s01-acotada"><p class="enunciado-t"><b>Definición 1.10</b> <span class="nombre">(sucesión acotada)</span></p><p><span class="math">(a_n)</span> es <b>acotada</b> (<i>bounded</i>) si existe <span class="math">M</span> con <span class="math">|a_n|\le M</span> para todo <span class="math">n</span>. Es <b>acotada superiormente</b> si hay <span class="math">M</span> con <span class="math">a_n\le M</span> para todo <span class="math">n</span>, e <b>inferiormente</b> si hay <span class="math">m</span> con <span class="math">a_n\ge m</span> para todo <span class="math">n</span>.</p></div><div class="prose"><p><span class="math">(-1)^n</span> y <span class="math">\operatorname{sen}n</span> son acotadas (por 1); <span class="math">a_n=n</span> está acotada inferiormente, pero no superiormente; <span class="math">(-2)^n</span> no lo está por ningún lado.</p></div><div class="enunciado enunciado-teorema" id="s01-acotacion"><p class="enunciado-t"><b>Teorema 1.11</b> <span class="nombre">(toda sucesión convergente es acotada)</span></p><p>Si <span class="math">(a_n)</span> converge, entonces es acotada.</p></div><div class="prose"><p>La idea: con <span class="math">\varepsilon=1</span>, la cola entera queda en una franja de ancho 2; fuera de ella quedan finitos términos, y un conjunto finito siempre tiene un máximo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-acotacion">Teorema 1.11</a></summary><p>Sea <span class="math">a_n\to L</span>. Con <span class="math">\varepsilon=1</span> hay un <span class="math">N</span> tal que <span class="math">|a_n-L|&lt;1</span> para <span class="math">n\ge N</span>, y para esos <span class="math">n</span>, <span class="math">|a_n|\le|a_n-L|+|L|&lt;1+|L|</span>. Sea</p><div class="math-display">M=\max\bigl(|a_1|,|a_2|,\dots,|a_{N-1}|,\ 1+|L|\bigr).</div><p>Es el máximo de un conjunto finito, y <span class="math">|a_n|\le M</span> para todo <span class="math">n</span>: si <span class="math">n&lt;N</span> porque <span class="math">|a_n|</span> es uno de los números del máximo, y si <span class="math">n\ge N</span> por la cuenta anterior. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="La cota de una sucesión convergente. La sucesión tiende a L igual a 1, y desde N igual a 6 todos sus términos están en la franja verde de 0 a 2. Los cinco primeros términos, algunos lejos de L, uno en 3,2 y otro en menos 1,4, están marcados en naranja. La cota M es el mayor de los valores absolutos de los cinco primeros términos y de 1 más el valor absoluto de L: aquí M es 3,2, y las rectas y igual a más M y menos M encierran todos los términos.">
+<defs><marker id="s01-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="199.4" y="98.5" width="470.6" height="86.5" rx="0" style="fill:var(--good-soft);stroke-width:1.4"/>
+<path d="M70.0 314.7 L670.0 314.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="318.7" class="t t-s t-m" text-anchor="end">−3</text>
+<path d="M70.0 271.5 L670.0 271.5" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="275.5" class="t t-s t-m" text-anchor="end">−2</text>
+<path d="M70.0 228.2 L670.0 228.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="232.2" class="t t-s t-m" text-anchor="end">−1</text>
+<path d="M70.0 141.8 L670.0 141.8" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="145.8" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M70.0 98.5 L670.0 98.5" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="102.5" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 55.3 L670.0 55.3" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="64.0" y="59.3" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M70.0 185.0 L678.0 185.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d7-muted)"/>
+<path d="M70.0 345.0 L70.0 19.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d7-muted)"/>
+<path d="M93.5 345.0 L93.5 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="93.5" y="361.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M187.6 345.0 L187.6 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="187.6" y="361.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M305.3 345.0 L305.3 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="305.3" y="361.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M422.9 345.0 L422.9 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="422.9" y="361.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M540.6 345.0 L540.6 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="540.6" y="361.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M658.2 345.0 L658.2 349.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="658.2" y="361.0" class="t t-s t-m" text-anchor="middle">25</text>
+<text x="680.0" y="189.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="76.0" y="21.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<path d="M70.0 46.6 L670.0 46.6" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.4"/>
+<text x="674.0" y="50.6" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">M = 3,2</text>
+<path d="M70.0 323.4 L670.0 323.4" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.4"/>
+<text x="674.0" y="327.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">−M</text>
+<path d="M70.0 141.8 L670.0 141.8" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<text x="674.0" y="145.8" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">L = 1</text>
+<text x="674.0" y="102.5" class="t t-s" text-anchor="start" style="fill:var(--good)">L + 1</text>
+<text x="674.0" y="199.0" class="t t-s" text-anchor="start" style="fill:var(--good)">L − 1</text>
+<path d="M199.4 25.0 L199.4 345.0" class="ln" style="stroke:var(--good);stroke-width:1.4"/>
+<text x="203.4" y="341.4" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">N = 6</text>
+<circle cx="93.5" cy="46.6" r="4.4" style="fill:var(--warm)"/>
+<circle cx="117.1" cy="245.5" r="4.4" style="fill:var(--warm)"/>
+<circle cx="140.6" cy="76.9" r="4.4" style="fill:var(--warm)"/>
+<circle cx="164.1" cy="176.4" r="4.4" style="fill:var(--warm)"/>
+<circle cx="187.6" cy="107.2" r="4.4" style="fill:var(--warm)"/>
+<circle cx="211.2" cy="120.1" r="4.4" style="fill:var(--good)"/>
+<circle cx="234.7" cy="160.3" r="4.4" style="fill:var(--good)"/>
+<circle cx="258.2" cy="125.5" r="4.4" style="fill:var(--good)"/>
+<circle cx="281.8" cy="156.2" r="4.4" style="fill:var(--good)"/>
+<circle cx="305.3" cy="128.8" r="4.4" style="fill:var(--good)"/>
+<circle cx="328.8" cy="153.6" r="4.4" style="fill:var(--good)"/>
+<circle cx="352.4" cy="130.9" r="4.4" style="fill:var(--good)"/>
+<circle cx="375.9" cy="151.7" r="4.4" style="fill:var(--good)"/>
+<circle cx="399.4" cy="132.5" r="4.4" style="fill:var(--good)"/>
+<circle cx="422.9" cy="150.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="446.5" cy="133.6" r="4.4" style="fill:var(--good)"/>
+<circle cx="470.0" cy="149.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="493.5" cy="134.5" r="4.4" style="fill:var(--good)"/>
+<circle cx="517.1" cy="148.6" r="4.4" style="fill:var(--good)"/>
+<circle cx="540.6" cy="135.3" r="4.4" style="fill:var(--good)"/>
+<circle cx="564.1" cy="147.9" r="4.4" style="fill:var(--good)"/>
+<circle cx="587.6" cy="135.9" r="4.4" style="fill:var(--good)"/>
+<circle cx="611.2" cy="147.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="634.7" cy="136.4" r="4.4" style="fill:var(--good)"/>
+<circle cx="658.2" cy="146.9" r="4.4" style="fill:var(--good)"/>
+<text x="101.5" y="38.6" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">a₁ = 3,2 decide M</text>
+<text x="125.1" y="249.5" class="t t-s" text-anchor="start" style="fill:var(--warm)">a₂ = −1,4</text>
+<text x="281.8" y="288.8" class="t t-s t-mono" text-anchor="start">M = máx(|a₁|, …, |a₅|, 1 + |L|)</text>
+</svg></div><figcaption><b>La cota de una convergente.</b> Una sucesión que tiende a <span class="math">L=1</span>, con la franja <span class="math">L\pm1</span> en verde desde <span class="math">N=6</span>. Los cinco primeros términos, algunos lejos (uno en <span class="math">3{,}2</span> y otro en <span class="math">-1{,}4</span>), están marcados. La cota <span class="math">M</span> es el mayor de <span class="math">|a_1|,\dots,|a_5|</span> y de <span class="math">1+|L|</span>: aquí <span class="math">M=3{,}2</span>, y las rectas <span class="math">y=\pm M</span> encierran todos los términos.</figcaption></figure><div class="prose"><p>El recíproco es falso: <span class="math">(-1)^n</span> es acotada y no converge. Pero el teorema se usa mucho al revés: <b>una sucesión no acotada diverge</b>. Así, <span class="math">n</span>, <span class="math">n^2</span> y <span class="math">(-2)^n</span> divergen sin hacer ninguna cuenta con <span class="math">\varepsilon</span>. Qué les falta a las acotadas para converger es la pregunta del <a href="02-monotonas-y-el-numero-e.html">cap. 2</a>.</p></div></section>
+<section><h2>Álgebra de límites: suma, producto y cociente, con demostración</h2><div class="prose"><p>Demostrar cada límite con <span class="math">\varepsilon</span> sería agotador. Las reglas de esta sección arman límites nuevos con piezas conocidas.</p></div><div class="enunciado enunciado-teorema" id="s01-algebra"><p class="enunciado-t"><b>Teorema 1.12</b> <span class="nombre">(álgebra de límites)</span></p><p>Si <span class="math">a_n\to a</span> y <span class="math">b_n\to b</span>, entonces</p><div class="math-display">a_n+b_n\to a+b,\qquad c\,a_n\to c\,a\ \ (c\in\mathbb R),\qquad a_nb_n\to ab,</div><p>y, si <span class="math">b\ne0</span> y <span class="math">b_n\ne0</span> para todo <span class="math">n</span>, <span class="math">\dfrac{a_n}{b_n}\to\dfrac ab</span>.</p></div><div class="prose"><p>La idea de la suma es repartir la tolerancia en dos mitades. La del producto es una igualdad que separa los dos errores, y la acotación de la sección anterior.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-algebra">Teorema 1.12</a></summary><p><b>Suma.</b> Dado <span class="math">\varepsilon&gt;0</span>, hay <span class="math">N_1</span> con <span class="math">|a_n-a|&lt;\frac\varepsilon2</span> para <span class="math">n\ge N_1</span> y <span class="math">N_2</span> con <span class="math">|b_n-b|&lt;\frac\varepsilon2</span> para <span class="math">n\ge N_2</span>. Para <span class="math">n\ge\max(N_1,N_2)</span>,</p><div class="math-display">|(a_n+b_n)-(a+b)|\le|a_n-a|+|b_n-b|&lt;\varepsilon .</div><p><b>Producto.</b> Se suma y se resta <span class="math">a_nb</span>:</p><div class="math-display" id="eq:s01-producto">a_nb_n-ab=a_n(b_n-b)+b\,(a_n-a).\tag{1.4}</div><p>Por el <a class="ref" href="#s01-acotacion">Teorema 1.11</a> hay <span class="math">M&gt;0</span> con <span class="math">|a_n|\le M</span> para todo <span class="math">n</span>. Dado <span class="math">\varepsilon&gt;0</span>, hay <span class="math">N</span> tal que, para <span class="math">n\ge N</span>, <span class="math">|b_n-b|&lt;\frac{\varepsilon}{2M}</span> y <span class="math">|a_n-a|&lt;\frac{\varepsilon}{2(|b|+1)}</span>. Entonces</p><div class="math-display">|a_nb_n-ab|\le M\,|b_n-b|+|b|\,|a_n-a|&lt;\frac\varepsilon2+\frac{|b|}{|b|+1}\cdot\frac\varepsilon2&lt;\varepsilon .</div><p>El múltiplo <span class="math">c\,a_n</span> es el producto con la sucesión constante <span class="math">c</span>.</p><p><b>Cociente.</b> Basta ver que <span class="math">\frac1{b_n}\to\frac1b</span> y usar el producto. Con <span class="math">\varepsilon=\frac{|b|}2</span> hay <span class="math">N_0</span> tal que <span class="math">|b_n-b|&lt;\frac{|b|}2</span> para <span class="math">n\ge N_0</span>, y ahí <span class="math">|b_n|\ge|b|-|b-b_n|&gt;\frac{|b|}2</span>. Para esos <span class="math">n</span>,</p><div class="math-display">\Bigl|\frac1{b_n}-\frac1b\Bigr|=\frac{|b-b_n|}{|b_n|\,|b|}&lt;\frac{2}{b^2}\,|b_n-b| ,</div><p>y basta pedir además <span class="math">|b_n-b|&lt;\frac{b^2}{2}\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="La igualdad del producto como áreas. Un rectángulo de lados a igual a 3 y b igual a 2, gris, dentro de uno más grande de lados a sub n igual a 3,6 y b sub n igual a 2,5, con la esquina inferior izquierda común. La diferencia de áreas a sub n por b sub n menos a por b se parte en dos franjas: una arriba, de lados a sub n y b sub n menos b, en azul, y otra a la derecha, de lados b y a sub n menos a, en naranja.">
+<defs><marker id="s01-d8-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="s01-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="s01-d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="60.0" y="150.0" width="240.0" height="160.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="180.0" y="235.0" class="t t-b" text-anchor="middle">a · b</text>
+<rect x="60.0" y="110.0" width="288.0" height="40.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="204.0" y="135.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">aₙ · (bₙ − b)</text>
+<rect x="300.0" y="150.0" width="48.0" height="160.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="324.0" y="230.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)" transform="rotate(-90 324.0 230.0)">b · (aₙ − a)</text>
+<path d="M60.0 324.0 L300.0 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d8-muted)" marker-start="url(#s01-d8-muted)"/>
+<text x="180.0" y="340.0" class="t t-s t-b" text-anchor="middle">a</text>
+<path d="M300.0 324.0 L348.0 324.0" class="ln" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#s01-d8-warm)" marker-start="url(#s01-d8-warm)"/>
+<text x="324.0" y="340.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">aₙ − a</text>
+<path d="M46.0 310.0 L46.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#s01-d8-muted)" marker-start="url(#s01-d8-muted)"/>
+<text x="40.0" y="234.0" class="t t-s t-b" text-anchor="end">b</text>
+<path d="M46.0 150.0 L46.0 110.0" class="ln" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#s01-d8-acc)" marker-start="url(#s01-d8-acc)"/>
+<text x="40.0" y="134.0" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">bₙ − b</text>
+<text x="410.0" y="70.0" class="t" text-anchor="start">El rectángulo grande mide aₙ · bₙ.</text>
+<text x="410.0" y="96.0" class="t" text-anchor="start">Quitando el gris queda la diferencia:</text>
+<text x="410.0" y="132.0" class="t t-b t-mono" text-anchor="start">aₙbₙ − ab = aₙ(bₙ − b) + b(aₙ − a)</text>
+<text x="410.0" y="170.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">franja azul ≤ M · |bₙ − b|</text>
+<text x="410.0" y="192.0" class="t t-s" text-anchor="start" style="fill:var(--warm)">franja naranja ≤ |b| · |aₙ − a|</text>
+<text x="410.0" y="228.0" class="t t-s t-m" text-anchor="start">M acota a todos los aₙ: existe porque</text>
+<text x="410.0" y="246.0" class="t t-s t-m" text-anchor="start">toda sucesión convergente es acotada.</text>
+<text x="410.0" y="282.0" class="t t-s" text-anchor="start">Si los dos errores → 0, las dos franjas</text>
+<text x="410.0" y="300.0" class="t t-s" text-anchor="start">se adelgazan y aₙbₙ → ab.</text>
+</svg></div><figcaption><b>La igualdad del producto, como áreas.</b> Un rectángulo de lados <span class="math">a_n</span> y <span class="math">b_n</span> encima de uno de lados <span class="math">a</span> y <span class="math">b</span>, con una esquina común. La diferencia de áreas <span class="math">a_nb_n-ab</span> se parte en dos franjas: una de lados <span class="math">a_n</span> y <span class="math">b_n-b</span> (azul) y otra de lados <span class="math">b</span> y <span class="math">a_n-a</span> (naranja). Cuando los dos errores se achican, las dos franjas se adelgazan.</figcaption></figure><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arrastra los límites de aₙ y bₙ y mira la sucesión producto acercarse a su producto, con la cota de la demostración dibujada</h3></div><p class="hint">Arrastra con el puntero (o mueve con los deslizadores) las rectas de los límites <span class="math">a</span> y <span class="math">b</span>. Los puntos azules son <span class="math">a_n</span>, los verdes <span class="math">b_n</span> y los naranjas el producto <span class="math">a_nb_n</span>, que se acerca a la recta <span class="math">ab</span>. Alrededor de <span class="math">ab</span>, la envolvente punteada es la cota <span class="math">M|b_n-b|+|b|\,|a_n-a|</span> de la demostración: el producto nunca sale de ella. Con el deslizador de <span class="math">n</span>, la lectura descompone el error de ese término en las dos franjas de <a class="ref" href="#eq:s01-producto">(1.4)</a>.</p><div class="ctls">
+  <label class="ctl">Límite de aₙ: a = <output id="s1d-a-o"></output>
+    <input id="s1d-a" type="range" min="-2.5" max="2.5" step="0.05" value="1.5"></label>
+  <label class="ctl">Límite de bₙ: b = <output id="s1d-b-o"></output>
+    <input id="s1d-b" type="range" min="-2.5" max="2.5" step="0.05" value="2"></label>
+  <label class="ctl">Término que se descompone: n = <output id="s1d-n-o"></output>
+    <input id="s1d-n" type="range" min="1" max="40" step="1" value="6"></label>
+</div>
+<canvas id="s1d-cv" role="img" aria-label="Gráfica de tres sucesiones para n de 1 a 40: a sub n en azul, b sub n en verde y el producto a sub n por b sub n en naranja. Tres rectas punteadas marcan los límites a, b y su producto ab; las rectas de a y b se pueden arrastrar con el puntero. Alrededor de ab, una envolvente punteada naranja dibuja la cota de la demostración, M por el error de b sub n más el valor absoluto de b por el error de a sub n; los puntos del producto nunca salen de ella." style="touch-action:none;cursor:ns-resize"></canvas>
+<p class="hint">Arrastra la recta azul (a) o la verde (b) hacia arriba o hacia abajo. Aquí aₙ = a + 1,5·(−1)ⁿ/n y bₙ = b + 2/(n + 1)^0,7.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>aₙ y su límite a</span><span><i style="background:var(--good)"></i>bₙ y su límite b</span><span><i style="background:var(--warm)"></i>aₙbₙ, su límite ab y la cota</span></div>
+<div class="readout texto" id="s1d-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="s01-ej-racional"><p class="enunciado-t"><b>Ejemplo 1.13</b> <span class="nombre">(un cociente de polinomios)</span></p><p><span class="math">\displaystyle\lim_{n\to\infty}\frac{3n^2+1}{n^2+5}</span>. El cociente directo no se puede usar, porque numerador y denominador no convergen. Se divide arriba y abajo por <span class="math">n^2</span>: <span class="math">\frac{3+1/n^2}{1+5/n^2}</span>. Como <span class="math">1/n^2=(1/n)(1/n)\to0</span>, el álgebra da <span class="math">\frac{3+0}{1+0}=3</span>. En general, para dos polinomios del mismo grado el límite es el cociente de los coeficientes principales; si el de arriba tiene grado menor, es 0.</p></div><div class="prose"><p>Las hipótesis importan. Si <span class="math">a_n=(-1)^n</span> y <span class="math">b_n=-(-1)^n</span>, la suma <span class="math">a_n+b_n=0</span> converge aunque ninguna de las dos lo haga: el teorema dice que la suma de convergentes converge, no al revés. Y la regla del cociente no dice nada si <span class="math">b=0</span>.</p></div></section>
+<section><h2>Límites infinitos y el teorema del sándwich</h2><div class="prose"><p>La sucesión <span class="math">n^2</span> no converge, pero diverge de una manera muy ordenada: supera cualquier altura y no vuelve a bajar.</p></div><div class="enunciado enunciado-definicion" id="s01-infinito"><p class="enunciado-t"><b>Definición 1.14</b> <span class="nombre">(límite infinito)</span></p><p><span class="math">a_n\to+\infty</span> si para todo <span class="math">M</span> existe <span class="math">N</span> tal que <span class="math">n\ge N\implies a_n&gt;M</span>. Y <span class="math">a_n\to-\infty</span> si <span class="math">-a_n\to+\infty</span>.</p></div><div class="prose"><p><span class="math">n^2\to+\infty</span>: dada la altura <span class="math">M&gt;0</span>, cualquier <span class="math">N&gt;\sqrt M</span> sirve. Una sucesión con límite <span class="math">+\infty</span> es divergente (no es acotada), pero su divergencia tiene nombre. En cambio <span class="math">(-2)^n</span> no tiende ni a <span class="math">+\infty</span> ni a <span class="math">-\infty</span>: salta de signo.</p><p>Dos reglas conectan lo infinito con lo pequeño. Si <span class="math">a_n\to+\infty</span>, entonces <span class="math">\frac1{a_n}\to0</span>: dado <span class="math">\varepsilon</span>, con <span class="math">M=\frac1\varepsilon</span>, desde algún <span class="math">N</span> vale <span class="math">0&lt;\frac1{a_n}&lt;\varepsilon</span>. Y si <span class="math">a_n\to0</span> con <span class="math">a_n&gt;0</span>, entonces <span class="math">\frac1{a_n}\to+\infty</span>. Las formas <span class="math">\infty-\infty</span>, <span class="math">0\cdot\infty</span>, <span class="math">\frac\infty\infty</span> y <span class="math">1^\infty</span> son <b>indeterminaciones</b> (<i>indeterminate forms</i>): la forma sola no decide. La sucesión <span class="math">e_n=(1+\frac1n)^n</span> es del tipo <span class="math">1^\infty</span> y su límite no es 1, sino <span class="math">e</span>.</p><p>Cuando una sucesión es difícil de tratar directamente, a veces se la puede encerrar entre dos más simples.</p></div><div class="enunciado enunciado-teorema" id="s01-sandwich"><p class="enunciado-t"><b>Teorema 1.15</b> <span class="nombre">(teorema del sándwich)</span></p><p>Si <span class="math">a_n\le c_n\le b_n</span> para todo <span class="math">n</span> desde algún <span class="math">N_0</span>, y <span class="math">a_n\to L</span> y <span class="math">b_n\to L</span>, entonces <span class="math">c_n\to L</span>.</p></div><div class="prose"><p>El nombre en inglés es <i>squeeze theorem</i>. La idea: si el pan de arriba y el de abajo llegan al mismo lugar, el relleno no tiene adónde escaparse.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-sandwich">Teorema 1.15</a></summary><p>Dado <span class="math">\varepsilon&gt;0</span>, sea <span class="math">N</span> el mayor de tres: <span class="math">N_0</span>, uno a partir del cual <span class="math">a_n&gt;L-\varepsilon</span> y otro a partir del cual <span class="math">b_n&lt;L+\varepsilon</span>. Para <span class="math">n\ge N</span>,</p><div class="math-display">L-\varepsilon&lt;a_n\le c_n\le b_n&lt;L+\varepsilon ,</div><p>es decir, <span class="math">|c_n-L|&lt;\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="s01-ej-senn"><p class="enunciado-t"><b>Ejemplo 1.16</b> <span class="nombre">(sen n / n)</span></p><p><span class="math">\operatorname{sen}n</span> no tiene límite, pero <span class="math">|\operatorname{sen}n|\le1</span>, así que <span class="math">-\frac1n\le\frac{\operatorname{sen}n}{n}\le\frac1n</span>. Como <span class="math">\pm\frac1n\to0</span>, el sándwich da <span class="math">\frac{\operatorname{sen}n}n\to0</span>. El mismo argumento prueba que <b>acotada por algo que tiende a cero tiende a cero</b>: si <span class="math">(x_n)</span> es acotada y <span class="math">y_n\to0</span>, entonces <span class="math">x_ny_n\to0</span>.</p></div><div class="enunciado enunciado-proposicion" id="s01-raiz-n"><p class="enunciado-t"><b>Proposición 1.17</b> <span class="nombre">(la raíz n-ésima de n)</span></p><p><span class="math">\sqrt[n]{n}=n^{1/n}\to1</span>.</p></div><div class="prose"><p>La idea: si <span class="math">n^{1/n}=1+h_n</span>, el binomio de <span class="math">(1+h_n)^n=n</span> obliga a <span class="math">h_n</span> a ser chico.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-raiz-n">Proposición 1.17</a></summary><p>Para <span class="math">n\ge2</span>, <span class="math">n^{1/n}&gt;1</span>; sea <span class="math">h_n=n^{1/n}-1&gt;0</span>. Por el binomio de Newton, quedándose con un solo término,</p><div class="math-display">n=(1+h_n)^n\ge\binom n2h_n^2=\frac{n(n-1)}2h_n^2 ,</div><p>de donde <span class="math">0&lt;h_n\le\sqrt{\frac{2}{n-1}}</span>. La cota de la derecha tiende a 0 (por la sección 6, porque <span class="math">\sqrt{\ }</span> es continua y <span class="math">\frac2{n-1}\to0</span>), y el sándwich da <span class="math">h_n\to0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Dos gráficas. A la izquierda, a sub n igual a n al cuadrado sobre 10 supera la altura M igual a 40 desde N igual a 21 y no vuelve a bajar: límite más infinito. A la derecha, seno de n sobre n en azul entre las cotas más y menos 1 sobre n en verde, que se cierran sobre el eje: el sándwich obliga al límite 0.">
+<defs><marker id="s01-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M50.0 237.4 L340.0 237.4" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="44.0" y="241.4" class="t t-s t-m" text-anchor="end">20</text>
+<path d="M50.0 184.7 L340.0 184.7" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="44.0" y="188.7" class="t t-s t-m" text-anchor="end">40</text>
+<path d="M50.0 132.1 L340.0 132.1" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="44.0" y="136.1" class="t t-s t-m" text-anchor="end">60</text>
+<path d="M50.0 79.5 L340.0 79.5" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="44.0" y="83.5" class="t t-s t-m" text-anchor="end">80</text>
+<path d="M50.0 290.0 L348.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d9-muted)"/>
+<path d="M50.0 290.0 L50.0 34.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d9-muted)"/>
+<path d="M59.5 290.0 L59.5 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="59.5" y="306.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M145.1 290.0 L145.1 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="145.1" y="306.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M240.2 290.0 L240.2 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="240.2" y="306.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M335.2 290.0 L335.2 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="335.2" y="306.0" class="t t-s t-m" text-anchor="middle">30</text>
+<text x="350.0" y="294.0" class="t t-s t-b" text-anchor="start">n</text>
+<text x="56.0" y="36.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<text x="50.0" y="22.0" class="t t-b" text-anchor="start">n²/10 → +∞</text>
+<path d="M50.0 184.7 L340.0 184.7" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.4"/>
+<text x="59.5" y="178.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">altura M = 40</text>
+<path d="M244.9 40.0 L244.9 290.0" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<text x="240.9" y="79.5" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">N = 21</text>
+<circle cx="59.5" cy="289.7" r="3.6" style="fill:var(--accent)"/>
+<circle cx="69.0" cy="288.9" r="3.6" style="fill:var(--accent)"/>
+<circle cx="78.5" cy="287.6" r="3.6" style="fill:var(--accent)"/>
+<circle cx="88.0" cy="285.8" r="3.6" style="fill:var(--accent)"/>
+<circle cx="97.5" cy="283.4" r="3.6" style="fill:var(--accent)"/>
+<circle cx="107.0" cy="280.5" r="3.6" style="fill:var(--accent)"/>
+<circle cx="116.6" cy="277.1" r="3.6" style="fill:var(--accent)"/>
+<circle cx="126.1" cy="273.2" r="3.6" style="fill:var(--accent)"/>
+<circle cx="135.6" cy="268.7" r="3.6" style="fill:var(--accent)"/>
+<circle cx="145.1" cy="263.7" r="3.6" style="fill:var(--accent)"/>
+<circle cx="154.6" cy="258.2" r="3.6" style="fill:var(--accent)"/>
+<circle cx="164.1" cy="252.1" r="3.6" style="fill:var(--accent)"/>
+<circle cx="173.6" cy="245.5" r="3.6" style="fill:var(--accent)"/>
+<circle cx="183.1" cy="238.4" r="3.6" style="fill:var(--accent)"/>
+<circle cx="192.6" cy="230.8" r="3.6" style="fill:var(--accent)"/>
+<circle cx="202.1" cy="222.6" r="3.6" style="fill:var(--accent)"/>
+<circle cx="211.6" cy="213.9" r="3.6" style="fill:var(--accent)"/>
+<circle cx="221.1" cy="204.7" r="3.6" style="fill:var(--accent)"/>
+<circle cx="230.7" cy="195.0" r="3.6" style="fill:var(--accent)"/>
+<circle cx="240.2" cy="184.7" r="3.6" style="fill:var(--accent)"/>
+<circle cx="249.7" cy="173.9" r="3.6" style="fill:var(--good)"/>
+<circle cx="259.2" cy="162.6" r="3.6" style="fill:var(--good)"/>
+<circle cx="268.7" cy="150.8" r="3.6" style="fill:var(--good)"/>
+<circle cx="278.2" cy="138.4" r="3.6" style="fill:var(--good)"/>
+<circle cx="287.7" cy="125.5" r="3.6" style="fill:var(--good)"/>
+<circle cx="297.2" cy="112.1" r="3.6" style="fill:var(--good)"/>
+<circle cx="306.7" cy="98.2" r="3.6" style="fill:var(--good)"/>
+<circle cx="316.2" cy="83.7" r="3.6" style="fill:var(--good)"/>
+<circle cx="325.7" cy="68.7" r="3.6" style="fill:var(--good)"/>
+<circle cx="335.2" cy="53.2" r="3.6" style="fill:var(--good)"/>
+<path d="M420.0 281.9 L720.0 281.9" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="414.0" y="285.9" class="t t-s t-m" text-anchor="end">−0,5</text>
+<path d="M420.0 120.6 L720.0 120.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="414.0" y="124.6" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M420.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="414.0" y="44.0" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M420.0 201.3 L728.0 201.3" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d9-muted)"/>
+<path d="M420.0 290.0 L420.0 34.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d9-muted)"/>
+<path d="M427.4 290.0 L427.4 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="427.4" y="306.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M494.1 290.0 L494.1 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="494.1" y="306.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M568.1 290.0 L568.1 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="568.1" y="306.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M642.2 290.0 L642.2 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="642.2" y="306.0" class="t t-s t-m" text-anchor="middle">30</text>
+<path d="M716.3 290.0 L716.3 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="716.3" y="306.0" class="t t-s t-m" text-anchor="middle">40</text>
+<text x="730.0" y="205.3" class="t t-s t-b" text-anchor="start">n</text>
+<text x="426.0" y="36.0" class="t t-s t-b" text-anchor="start">aₙ</text>
+<text x="420.0" y="22.0" class="t t-b" text-anchor="start">−1/n ≤ sen n / n ≤ 1/n</text>
+<path d="M427.4 40.0 L429.3 72.3 L431.1 93.8 L433.0 109.1 L434.8 120.6 L436.7 129.6 L438.5 136.8 L440.4 142.6 L442.2 147.5 L444.1 151.7 L445.9 155.2 L447.8 158.3 L449.6 161.0 L451.5 163.3 L453.3 165.4 L455.2 167.3 L457.0 169.0 L458.9 170.6 L460.7 172.0 L462.6 173.2 L464.4 174.4 L466.3 175.5 L468.1 176.5 L470.0 177.4 L471.9 178.2 L473.7 179.0 L475.6 179.8 L477.4 180.5 L479.3 181.1 L481.1 181.7 L483.0 182.3 L484.8 182.9 L486.7 183.4 L488.5 183.9 L490.4 184.3 L492.2 184.7 L494.1 185.2 L495.9 185.6 L497.8 185.9 L499.6 186.3 L501.5 186.6 L503.3 187.0 L505.2 187.3 L507.0 187.6 L508.9 187.8 L510.7 188.1 L512.6 188.4 L514.4 188.6 L516.3 188.9 L518.1 189.1 L520.0 189.3 L521.9 189.6 L523.7 189.8 L525.6 190.0 L527.4 190.2 L529.3 190.4 L531.1 190.5 L533.0 190.7 L534.8 190.9 L536.7 191.0 L538.5 191.2 L540.4 191.4 L542.2 191.5 L544.1 191.7 L545.9 191.8 L547.8 191.9 L549.6 192.1 L551.5 192.2 L553.3 192.3 L555.2 192.5 L557.0 192.6 L558.9 192.7 L560.7 192.8 L562.6 192.9 L564.4 193.0 L566.3 193.1 L568.1 193.2 L570.0 193.3 L571.9 193.4 L573.7 193.5 L575.6 193.6 L577.4 193.7 L579.3 193.8 L581.1 193.9 L583.0 194.0 L584.8 194.0 L586.7 194.1 L588.5 194.2 L590.4 194.3 L592.2 194.4 L594.1 194.4 L595.9 194.5 L597.8 194.6 L599.6 194.6 L601.5 194.7 L603.3 194.8 L605.2 194.8 L607.0 194.9 L608.9 195.0 L610.7 195.0 L612.6 195.1 L614.4 195.1 L616.3 195.2 L618.1 195.3 L620.0 195.3 L621.9 195.4 L623.7 195.4 L625.6 195.5 L627.4 195.5 L629.3 195.6 L631.1 195.6 L633.0 195.7 L634.8 195.7 L636.7 195.8 L638.5 195.8 L640.4 195.9 L642.2 195.9 L644.1 196.0 L645.9 196.0 L647.8 196.0 L649.6 196.1 L651.5 196.1 L653.3 196.2 L655.2 196.2 L657.0 196.2 L658.9 196.3 L660.7 196.3 L662.6 196.4 L664.4 196.4 L666.3 196.4 L668.1 196.5 L670.0 196.5 L671.9 196.5 L673.7 196.6 L675.6 196.6 L677.4 196.6 L679.3 196.7 L681.1 196.7 L683.0 196.7 L684.8 196.8 L686.7 196.8 L688.5 196.8 L690.4 196.9 L692.2 196.9 L694.1 196.9 L695.9 197.0 L697.8 197.0 L699.6 197.0 L701.5 197.0 L703.3 197.1 L705.2 197.1 L707.0 197.1 L708.9 197.2 L710.7 197.2 L712.6 197.2 L714.4 197.2 L716.3 197.3 L718.1 197.3 L720.0 197.3" class="ln" style="stroke:var(--good);stroke-width:2"/>
+<path d="M434.8 281.9 L436.7 273.0 L438.5 265.8 L440.4 259.9 L442.2 255.1 L444.1 250.9 L445.9 247.4 L447.8 244.3 L449.6 241.6 L451.5 239.2 L453.3 237.1 L455.2 235.2 L457.0 233.5 L458.9 232.0 L460.7 230.6 L462.6 229.3 L464.4 228.2 L466.3 227.1 L468.1 226.1 L470.0 225.2 L471.9 224.3 L473.7 223.5 L475.6 222.8 L477.4 222.1 L479.3 221.5 L481.1 220.8 L483.0 220.3 L484.8 219.7 L486.7 219.2 L488.5 218.7 L490.4 218.3 L492.2 217.8 L494.1 217.4 L495.9 217.0 L497.8 216.7 L499.6 216.3 L501.5 216.0 L503.3 215.6 L505.2 215.3 L507.0 215.0 L508.9 214.7 L510.7 214.5 L512.6 214.2 L514.4 213.9 L516.3 213.7 L518.1 213.5 L520.0 213.2 L521.9 213.0 L523.7 212.8 L525.6 212.6 L527.4 212.4 L529.3 212.2 L531.1 212.0 L533.0 211.9 L534.8 211.7 L536.7 211.5 L538.5 211.4 L540.4 211.2 L542.2 211.1 L544.1 210.9 L545.9 210.8 L547.8 210.6 L549.6 210.5 L551.5 210.4 L553.3 210.3 L555.2 210.1 L557.0 210.0 L558.9 209.9 L560.7 209.8 L562.6 209.7 L564.4 209.6 L566.3 209.5 L568.1 209.4 L570.0 209.3 L571.9 209.2 L573.7 209.1 L575.6 209.0 L577.4 208.9 L579.3 208.8 L581.1 208.7 L583.0 208.6 L584.8 208.5 L586.7 208.5 L588.5 208.4 L590.4 208.3 L592.2 208.2 L594.1 208.2 L595.9 208.1 L597.8 208.0 L599.6 207.9 L601.5 207.9 L603.3 207.8 L605.2 207.7 L607.0 207.7 L608.9 207.6 L610.7 207.6 L612.6 207.5 L614.4 207.4 L616.3 207.4 L618.1 207.3 L620.0 207.3 L621.9 207.2 L623.7 207.2 L625.6 207.1 L627.4 207.1 L629.3 207.0 L631.1 206.9 L633.0 206.9 L634.8 206.9 L636.7 206.8 L638.5 206.8 L640.4 206.7 L642.2 206.7 L644.1 206.6 L645.9 206.6 L647.8 206.5 L649.6 206.5 L651.5 206.5 L653.3 206.4 L655.2 206.4 L657.0 206.3 L658.9 206.3 L660.7 206.3 L662.6 206.2 L664.4 206.2 L666.3 206.1 L668.1 206.1 L670.0 206.1 L671.9 206.0 L673.7 206.0 L675.6 206.0 L677.4 205.9 L679.3 205.9 L681.1 205.9 L683.0 205.8 L684.8 205.8 L686.7 205.8 L688.5 205.7 L690.4 205.7 L692.2 205.7 L694.1 205.6 L695.9 205.6 L697.8 205.6 L699.6 205.6 L701.5 205.5 L703.3 205.5 L705.2 205.5 L707.0 205.5 L708.9 205.4 L710.7 205.4 L712.6 205.4 L714.4 205.3 L716.3 205.3 L718.1 205.3 L720.0 205.3" class="ln" style="stroke:var(--good);stroke-width:2"/>
+<circle cx="427.4" cy="65.6" r="3.4" style="fill:var(--accent)"/>
+<circle cx="434.8" cy="128.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="442.2" cy="193.7" r="3.4" style="fill:var(--accent)"/>
+<circle cx="449.6" cy="231.8" r="3.4" style="fill:var(--accent)"/>
+<circle cx="457.0" cy="232.2" r="3.4" style="fill:var(--accent)"/>
+<circle cx="464.4" cy="208.8" r="3.4" style="fill:var(--accent)"/>
+<circle cx="471.9" cy="186.2" r="3.4" style="fill:var(--accent)"/>
+<circle cx="479.3" cy="181.3" r="3.4" style="fill:var(--accent)"/>
+<circle cx="486.7" cy="193.9" r="3.4" style="fill:var(--accent)"/>
+<circle cx="494.1" cy="210.1" r="3.4" style="fill:var(--accent)"/>
+<circle cx="501.5" cy="216.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="508.9" cy="208.5" r="3.4" style="fill:var(--accent)"/>
+<circle cx="516.3" cy="196.1" r="3.4" style="fill:var(--accent)"/>
+<circle cx="523.7" cy="189.9" r="3.4" style="fill:var(--accent)"/>
+<circle cx="531.1" cy="194.3" r="3.4" style="fill:var(--accent)"/>
+<circle cx="538.5" cy="204.2" r="3.4" style="fill:var(--accent)"/>
+<circle cx="545.9" cy="210.4" r="3.4" style="fill:var(--accent)"/>
+<circle cx="553.3" cy="208.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="560.7" cy="200.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="568.1" cy="193.9" r="3.4" style="fill:var(--accent)"/>
+<circle cx="575.6" cy="194.9" r="3.4" style="fill:var(--accent)"/>
+<circle cx="583.0" cy="201.4" r="3.4" style="fill:var(--accent)"/>
+<circle cx="590.4" cy="207.2" r="3.4" style="fill:var(--accent)"/>
+<circle cx="597.8" cy="207.4" r="3.4" style="fill:var(--accent)"/>
+<circle cx="605.2" cy="202.1" r="3.4" style="fill:var(--accent)"/>
+<circle cx="612.6" cy="196.6" r="3.4" style="fill:var(--accent)"/>
+<circle cx="620.0" cy="195.6" r="3.4" style="fill:var(--accent)"/>
+<circle cx="627.4" cy="199.7" r="3.4" style="fill:var(--accent)"/>
+<circle cx="634.8" cy="205.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="642.2" cy="206.6" r="3.4" style="fill:var(--accent)"/>
+<circle cx="649.6" cy="203.4" r="3.4" style="fill:var(--accent)"/>
+<circle cx="657.0" cy="198.5" r="3.4" style="fill:var(--accent)"/>
+<circle cx="664.4" cy="196.4" r="3.4" style="fill:var(--accent)"/>
+<circle cx="671.9" cy="198.8" r="3.4" style="fill:var(--accent)"/>
+<circle cx="679.3" cy="203.3" r="3.4" style="fill:var(--accent)"/>
+<circle cx="686.7" cy="205.7" r="3.4" style="fill:var(--accent)"/>
+<circle cx="694.1" cy="204.1" r="3.4" style="fill:var(--accent)"/>
+<circle cx="701.5" cy="200.0" r="3.4" style="fill:var(--accent)"/>
+<circle cx="708.9" cy="197.3" r="3.4" style="fill:var(--accent)"/>
+<circle cx="716.3" cy="198.3" r="3.4" style="fill:var(--accent)"/>
+<text x="516.3" y="133.5" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">1/n</text>
+<text x="516.3" y="269.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">−1/n</text>
+</svg></div><figcaption><b>Irse lejos y quedar atrapada.</b> A la izquierda, <span class="math">a_n=n^2/10</span> supera la altura <span class="math">M=40</span> desde <span class="math">N=21</span> y no vuelve a bajar: límite <span class="math">+\infty</span>. A la derecha, <span class="math">\frac{\operatorname{sen}n}{n}</span> en azul entre las cotas <span class="math">\pm\frac1n</span> en verde, que se cierran sobre el eje: el sándwich obliga al límite 0.</figcaption></figure><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Grafica los términos de (1 + 1/n)ⁿ, n^(1/n) y sen n / n y mira a qué se acerca cada una</h3></div><p class="hint">Elige la sucesión y sube la cantidad de términos con el deslizador (hasta 5000, con el eje <span class="math">n</span> en escala logarítmica si lo marcas). La recta punteada es el límite. En <span class="math">\frac{\operatorname{sen}n}{n}</span> aparecen las cotas <span class="math">\pm\frac1n</span> del sándwich. La lectura da el último término, su distancia al límite y cuántos términos más harían falta para ganar un decimal.</p><div class="opciones">
+  <label>Sucesión
+    <select id="s1b-suc">
+      <option value="0">(1 + 1/n)ⁿ → e</option>
+      <option value="1">n^(1/n) → 1</option>
+      <option value="2">sen n / n → 0</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cantidad de términos: n hasta <output id="s1b-n-o"></output>
+    <input id="s1b-n" type="range" min="100" max="370" step="1" value="200"></label>
+  <label class="ctl"><span><input id="s1b-log" type="checkbox"> Eje n en escala logarítmica</span></label>
+</div>
+<canvas id="s1b-cv" role="img" aria-label="Gráfica de los puntos n, a sub n de la sucesión elegida, con su límite como recta punteada verde. Para seno de n sobre n se dibujan además las cotas más y menos 1 sobre n del sándwich. El último término está resaltado en naranja."></canvas>
+<p class="hint">Con la escala logarítmica, cada tramo igual del eje multiplica n por 10: se ve a la vez el comienzo y la cola.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>términos aₙ</span><span><i style="background:var(--good)"></i>límite (y cotas ±1/n)</span><span><i style="background:var(--warm)"></i>último término</span></div>
+<div class="readout texto" id="s1b-out" aria-live="polite"></div></div><div class="prose"><p>Las tres sucesiones del laboratorio convergen a velocidades muy distintas: con <span class="math">n=1000</span>, <span class="math">\frac{\operatorname{sen}n}{n}</span> está a menos de <span class="math">0{,}001</span> de su límite, <span class="math">n^{1/n}=1{,}0069\ldots</span> todavía no tiene dos decimales de 1, y <span class="math">e_{1000}=2{,}7169\ldots</span> tiene solo dos decimales correctos de <span class="math">e</span>. Saber <b>cuántos términos hacen falta para cada decimal</b> es tan importante como saber que hay límite, y vuelve en cada capítulo.</p></div></section>
+<section><h2>Sucesiones y funciones: el límite de f(aₙ)</h2><div class="prose"><p>En la prueba de <span class="math">n^{1/n}\to1</span> se usó que <span class="math">\sqrt{x_n}\to\sqrt{x}</span> si <span class="math">x_n\to x</span>. Es un caso de una regla general: las funciones continuas respetan los límites de sucesiones. La continuidad y su definición ε-δ están en <a href="https://aaramirez.github.io/mate-calculo/03-continuidad.html" target="_blank" rel="noopener">Cálculo, cap. 3</a>.</p></div><div class="enunciado enunciado-teorema" id="s01-continua"><p class="enunciado-t"><b>Teorema 1.18</b> <span class="nombre">(las funciones continuas conservan los límites)</span></p><p>Si <span class="math">f</span> es continua en <span class="math">a</span>, y <span class="math">(x_n)</span> es una sucesión del dominio de <span class="math">f</span> con <span class="math">x_n\to a</span>, entonces <span class="math">f(x_n)\to f(a)</span>.</p></div><div class="prose"><p>La idea: la continuidad convierte la tolerancia <span class="math">\varepsilon</span> en <span class="math">f</span> en una tolerancia <span class="math">\delta</span> en <span class="math">x</span>, y la convergencia de <span class="math">x_n</span> convierte ese <span class="math">\delta</span> en un <span class="math">N</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-continua">Teorema 1.18</a></summary><p>Dado <span class="math">\varepsilon&gt;0</span>, por la continuidad hay <span class="math">\delta&gt;0</span> tal que <span class="math">|x-a|&lt;\delta</span> implica <span class="math">|f(x)-f(a)|&lt;\varepsilon</span>. Como <span class="math">x_n\to a</span>, con la tolerancia <span class="math">\delta</span> hay <span class="math">N</span> tal que <span class="math">|x_n-a|&lt;\delta</span> para <span class="math">n\ge N</span>. Para esos <span class="math">n</span>, <span class="math">|f(x_n)-f(a)|&lt;\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el teorema, <span class="math">\sqrt{n^2+n}-n=\frac{n}{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+1/n}+1}\to\frac1{\sqrt1+1}=\frac12</span>, y <span class="math">\cos(1/n)\to\cos0=1</span>. El recíproco también vale y caracteriza la continuidad por sucesiones, el <b>criterio de Heine</b> (<i>sequential criterion</i>).</p></div><div class="enunciado enunciado-proposicion" id="s01-heine"><p class="enunciado-t"><b>Proposición 1.19</b> <span class="nombre">(criterio de Heine)</span></p><p><span class="math">f</span> es continua en <span class="math">a</span> si y solo si, para toda sucesión <span class="math">(x_n)</span> del dominio con <span class="math">x_n\to a</span>, se cumple <span class="math">f(x_n)\to f(a)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#s01-heine">Proposición 1.19</a></summary><p>Una dirección es el <a class="ref" href="#s01-continua">Teorema 1.18</a>. Para la otra, supón que <span class="math">f</span> no es continua en <span class="math">a</span>: hay un <span class="math">\varepsilon&gt;0</span> tal que ningún <span class="math">\delta</span> sirve. Con <span class="math">\delta=\frac1n</span>, para cada <span class="math">n</span> hay un <span class="math">x_n</span> con <span class="math">|x_n-a|&lt;\frac1n</span> y <span class="math">|f(x_n)-f(a)|\ge\varepsilon</span>. Entonces <span class="math">x_n\to a</span> y <span class="math">f(x_n)\not\to f(a)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El criterio sirve sobre todo para probar que algo <b>no</b> es continuo: basta una sucesión que lo delate. Con el escalón <span class="math">f(x)=-1</span> si <span class="math">x&lt;0</span> y <span class="math">f(x)=1+x</span> si <span class="math">x\ge0</span>, la sucesión <span class="math">\frac1n</span> da <span class="math">f(\frac1n)\to1=f(0)</span>, pero <span class="math">-\frac1n</span> da <span class="math">f(-\frac1n)=-1</span>, y <span class="math">\frac{(-1)^n}{n}</span> da una sucesión de imágenes que salta entre valores cercanos a <span class="math">1</span> y a <span class="math">-1</span> sin converger.</p></div><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mira aₙ → a en el eje x y su imagen f(aₙ) en el eje y: con f continua llega a f(a), con una f con salto no</h3></div><p class="hint">Elige una función y una sucesión que tiende a <span class="math">a=0</span>. Los puntos <span class="math">x_n</span> se marcan sobre el eje horizontal y sus imágenes <span class="math">f(x_n)</span> sobre el vertical, unidos por la gráfica. Sube <span class="math">n</span> y mira si las imágenes se apiñan en <span class="math">f(0)</span>. Con la función continua cualquier sucesión llega; con el salto o con <span class="math">\operatorname{sen}(1/x)</span>, depende de la sucesión.</p><div class="opciones">
+  <label>Función f
+    <select id="s1e-f">
+      <option value="0">f(x) = x² + 1 (continua)</option>
+      <option value="1">f(x) = cos 3x (continua)</option>
+      <option value="2">escalón: −1 si x &lt; 0, 1 + x si x ≥ 0</option>
+      <option value="3">sen(1/x), con f(0) = 0</option>
+    </select>
+  </label>
+  <label>Sucesión xₙ → 0
+    <select id="s1e-x">
+      <option value="0">xₙ = 1/n (por la derecha)</option>
+      <option value="1">xₙ = −1/n (por la izquierda)</option>
+      <option value="2">xₙ = (−1)ⁿ/n (alternando)</option>
+      <option value="3">xₙ = 1/(π/2 + 2πn)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Términos dibujados: hasta n = <output id="s1e-n-o"></output>
+    <input id="s1e-n" type="range" min="1" max="60" step="1" value="8"></label>
+</div>
+<div class="btns"><button type="button" id="s1e-mas" class="primary">Un término más</button></div>
+<canvas id="s1e-cv" role="img" aria-label="Gráfica de la función elegida cerca de x igual a 0. Los términos x sub n de la sucesión se marcan sobre el eje horizontal en azul y sus imágenes f de x sub n sobre el eje vertical en naranja, unidos por líneas punteadas a través de la gráfica. El punto 0, f de 0 está marcado en verde."></canvas>
+<p class="hint">La ventana es −1,2 ≤ x ≤ 1,2. Los puntos azules del eje x siempre se apiñan en 0; mira si los naranjas del eje y se apiñan en f(0).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>xₙ en el eje x</span><span><i style="background:var(--warm)"></i>f(xₙ) en el eje y</span><span><i style="background:var(--good)"></i>el punto (0, f(0))</span></div>
+<div class="readout texto" id="s1e-out" aria-live="polite"></div></div><div class="prose"><p>Una sucesión también puede salir de una función definida en los reales: si <span class="math">\lim_{x\to+\infty}f(x)=L</span>, entonces <span class="math">f(n)\to L</span>, porque el <span class="math">N</span> de la definición de límite en el infinito sirve para los naturales. Así, <span class="math">\frac{\ln n}{n}\to0</span> porque <span class="math">\frac{\ln x}{x}\to0</span> por L'Hôpital (<a href="https://aaramirez.github.io/mate-calculo/05-valor-medio.html" target="_blank" rel="noopener">Cálculo, cap. 5</a>). El recíproco es falso: <span class="math">\operatorname{sen}(\pi n)=0</span> para todo <span class="math">n</span>, pero <span class="math">\operatorname{sen}(\pi x)</span> no tiene límite en <span class="math">+\infty</span>.</p></div><figure class="fig fig-flujo" id="01-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 490" role="img" aria-label="Árbol de decisión para atacar el límite de una sucesión. Una columna de preguntas con su respuesta a la derecha cuando la respuesta es sí. ¿Es un cociente de polinomios o de potencias? Divide por la mayor potencia del denominador. ¿Hay una diferencia de raíces? Multiplica por el conjugado. ¿Hay un factor acotado, como seno de n o menos uno a la n? Encierra con el sándwich. ¿Es f de x sub n con f continua? Calcula el límite de x sub n y aplica f. ¿Es f de n con f de variable real? Usa el límite de f de x en el infinito. Si nada sirve, prueba que no es acotada o busca dos subsucesiones con límites distintos: entonces diverge.">
+<defs><marker id="s01-d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="s01-d10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="20.0" width="330.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="195.0" y="48.0" class="t t-s t-b" text-anchor="middle">¿Cociente de polinomios o de potencias?</text>
+<path d="M360.0 43.0 L418.0 43.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d10-good)"/>
+<text x="389.0" y="36.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="422.0" y="20.0" width="310.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="577.0" y="48.0" class="t t-s" text-anchor="middle">Divide por la mayor potencia del denominador</text>
+<path d="M195.0 66.0 L195.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d10-muted)"/>
+<text x="203.0" y="87.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="30.0" y="102.0" width="330.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="195.0" y="130.0" class="t t-s t-b" text-anchor="middle">¿Diferencia de raíces?</text>
+<path d="M360.0 125.0 L418.0 125.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d10-good)"/>
+<text x="389.0" y="118.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="422.0" y="102.0" width="310.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="577.0" y="130.0" class="t t-s" text-anchor="middle">Multiplica por el conjugado</text>
+<path d="M195.0 148.0 L195.0 180.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d10-muted)"/>
+<text x="203.0" y="169.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="30.0" y="184.0" width="330.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="195.0" y="212.0" class="t t-s t-b" text-anchor="middle">¿Un factor acotado: sen n, (−1)ⁿ?</text>
+<path d="M360.0 207.0 L418.0 207.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d10-good)"/>
+<text x="389.0" y="200.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="422.0" y="184.0" width="310.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="577.0" y="212.0" class="t t-s" text-anchor="middle">Sándwich: acotada · (algo → 0) → 0</text>
+<path d="M195.0 230.0 L195.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d10-muted)"/>
+<text x="203.0" y="251.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="30.0" y="266.0" width="330.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="195.0" y="294.0" class="t t-s t-b" text-anchor="middle">¿Es f(xₙ) con f continua?</text>
+<path d="M360.0 289.0 L418.0 289.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d10-good)"/>
+<text x="389.0" y="282.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="422.0" y="266.0" width="310.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="577.0" y="294.0" class="t t-s" text-anchor="middle">Calcula lím xₙ = a y aplica f: f(a)</text>
+<path d="M195.0 312.0 L195.0 344.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d10-muted)"/>
+<text x="203.0" y="333.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="30.0" y="348.0" width="330.0" height="46.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="195.0" y="376.0" class="t t-s t-b" text-anchor="middle">¿Es f(n) con f de variable real?</text>
+<path d="M360.0 371.0 L418.0 371.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#s01-d10-good)"/>
+<text x="389.0" y="364.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="422.0" y="348.0" width="310.0" height="46.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="577.0" y="376.0" class="t t-s" text-anchor="middle">Usa lím f(x) en +∞ (L'Hôpital)</text>
+<path d="M195.0 394.0 L195.0 426.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#s01-d10-muted)"/>
+<text x="203.0" y="415.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="30.0" y="430.0" width="702.0" height="46.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="381.0" y="450.0" class="t t-s t-b" text-anchor="middle">¿No es acotada? Diverge.  ¿Dos subsucesiones con límites distintos? Diverge.</text>
+<text x="381.0" y="467.0" class="t t-s" text-anchor="middle">Si no: vuelve a la definición ε-N con un candidato L.</text>
+</svg></div><figcaption><b>Cómo atacar el límite de una sucesión.</b> Un árbol de decisión. ¿Es un cociente de polinomios o de potencias? Divide por la mayor potencia del denominador. ¿Hay una diferencia de raíces? Multiplica por el conjugado. ¿Hay un factor acotado, como <span class="math">\operatorname{sen}n</span> o <span class="math">(-1)^n</span>? Encierra con el sándwich. ¿Es <span class="math">f(x_n)</span> con <span class="math">f</span> continua? Calcula <span class="math">\lim x_n</span> y aplica <span class="math">f</span>. ¿Es <span class="math">f(n)</span> con <span class="math">f</span> derivable? Usa el límite de <span class="math">f(x)</span> en el infinito. Si nada sirve, prueba que no es acotada (diverge) o busca dos subsucesiones con límites distintos.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Diez mil términos en NumPy contra el límite exacto de SymPy</h3></div><p>Vas a crear la carpeta de prácticas del curso, <code>sucesiones</code>, con un entorno virtual que usarán todos los capítulos, y a comparar una tabla de 10 000 términos con el límite que calcula <code>sympy.limit_seq</code>. Necesitas Python 3.10 o más reciente.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/sucesiones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>limites.py</code> dentro de <code>sucesiones</code> y ejecútalo con <code>python limites.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cinco sucesiones del capítulo 1: 10 000 términos en NumPy contra el límite exacto de SymPy."""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from sympy import limit_seq, log, sin, sqrt, symbols</span>
+<span class="ln"></span>
+<span class="ln">n = symbols("n", integer=True, positive=True)</span>
+<span class="ln">k = np.arange(1, 10_001, dtype=float)   # n = 1, 2, ..., 10 000</span>
+<span class="ln"></span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("(1+1/n)^n", (1 + 1 / k) ** k, (1 + 1 / n) ** n),</span>
+<span class="ln">    ("n^(1/n)", k ** (1 / k), n ** (1 / n)),</span>
+<span class="ln">    ("sen(n)/n", np.sin(k) / k, sin(n) / n),</span>
+<span class="ln">    ("raiz(n^2+n)-n", np.sqrt(k**2 + k) - k, sqrt(n**2 + n) - n),</span>
+<span class="ln">    ("1/ln(n+1)", 1 / np.log(k + 1), 1 / log(n + 1)),</span>
+<span class="ln">]</span>
+<span class="ln"></span>
+<span class="ln">print(f"{'sucesión':15}{'n=10':&gt;12}{'n=100':&gt;12}{'n=1000':&gt;12}{'n=10000':&gt;12}   límite (SymPy)")</span>
+<span class="ln">for nombre, terminos, expr in casos:</span>
+<span class="ln">    fila = "".join(f"{terminos[m - 1]:12.6f}" for m in (10, 100, 1000, 10_000))</span>
+<span class="ln">    print(f"{nombre:15}{fila}   {limit_seq(expr, n)}")</span>
+<span class="ln"></span>
+<span class="ln"># ¿Desde qué n quedan todos los términos calculados a menos de 0,01 del límite?</span>
+<span class="ln">limites = [np.e, 1.0, 0.0, 0.5, 0.0]</span>
+<span class="ln">print("\nPrimer N tal que |a_n - L| &lt; 0,01 para todo n entre N y 10 000:")</span>
+<span class="ln">for (nombre, terminos, _), L in zip(casos, limites):</span>
+<span class="ln">    fuera = np.nonzero(np.abs(terminos - L) &gt;= 0.01)[0]</span>
+<span class="ln">    N = 1 if fuera.size == 0 else fuera[-1] + 2</span>
+<span class="ln">    print(f"  {nombre:15} {'no se alcanza antes de 10 000' if N &gt; 10_000 else N}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Compara la última columna con lo que sugiere la tabla, y el <span class="math">N</span> de cada sucesión con el que calcularías a mano.</span></li></ol><p><b>Qué observar:</b> SymPy da los límites exactos <code>E</code>, <code>1</code>, <code>0</code>, <code>1/2</code> y <code>0</code>. La tabla los sugiere bien en las tres primeras y en <span class="math">\sqrt{n^2+n}-n</span> (que en <span class="math">n=10\,000</span> vale <code>0.499988</code>), pero <span class="math">\frac1{\ln(n+1)}</span> todavía vale <code>0.108572</code> en <span class="math">n=10\,000</span>: mirando la tabla nadie adivinaría que tiende a 0. El programa encuentra <span class="math">N=135</span> para <span class="math">(1+\frac1n)^n</span>, <span class="math">N=652</span> para <span class="math">n^{1/n}</span>, <span class="math">N=100</span> para <span class="math">\frac{\operatorname{sen}n}n</span> y <span class="math">N=13</span> para <span class="math">\sqrt{n^2+n}-n</span>; para <span class="math">\frac1{\ln(n+1)}</span> no lo alcanza, porque <span class="math">\frac1{\ln(n+1)}&lt;0{,}01</span> pide <span class="math">n+1&gt;e^{100}\approx2{,}7\cdot10^{43}</span>. Una tabla nunca prueba un límite: la prueba es el <span class="math">N</span> en función de <span class="math">\varepsilon</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Sucesiones en las computadoras.</b> <code>sympy.limit_seq</code> implementa un algoritmo de Manuel Kauers para límites de sucesiones: compara los términos que dominan cuando <span class="math">n</span> crece y, si la expresión tiene <span class="math">(-1)^n</span> o un seno, calcula por separado el límite de los términos pares y el de los impares (dos subsucesiones); si no coinciden, devuelve el intervalo entre ellos, como <code>AccumBounds(-1, 1)</code> para <span class="math">\cos n</span>. Las recurrencias son la forma de casi todo cálculo iterativo: un programa guarda el término actual y lo reemplaza por el siguiente hasta que la diferencia es menor que una tolerancia, que es una versión práctica del <span class="math">\varepsilon</span> de este capítulo. La aritmética de punto flotante, fijada por la norma 754 del IEEE (<i>Institute of Electrical and Electronics Engineers</i>) y que siguen casi todos los procesadores, tiene finitos números, así que toda sucesión calculada termina en un valor fijo o en un ciclo, aunque la sucesión verdadera no lo haga. Y la <b>OEIS</b> (<i>On-Line Encyclopedia of Integer Sequences</i>, enciclopedia de sucesiones de enteros) reconoce una sucesión de enteros a partir de sus primeros términos: Fibonacci es la A000045.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="s01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe los cinco primeros términos de <span class="math">a_n=\dfrac{(-1)^n\,n}{n+1}</span> y di cuál es su rango. ¿Es acotada?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">a_1,\dots,a_5</span> y fíjate en que <span class="math">\frac{n}{n+1}&lt;1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">-\frac12,\ \frac23,\ -\frac34,\ \frac45,\ -\frac56</span>. El rango es <span class="math">\{(-1)^n\frac{n}{n+1}:n\ge1\}</span>, un conjunto infinito de números en <span class="math">(-1,1)</span>. Es acotada, porque <span class="math">|a_n|=\frac n{n+1}&lt;1</span>.</p></details><div class="ejercicio" id="s01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para <span class="math">a_n=\dfrac{3n-1}{n+2}</span>, que tiende a 3, encuentra el menor <span class="math">N</span> que sirve con <span class="math">\varepsilon=0{,}001</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\left|\frac{3n-1}{n+2}-3\right|=\frac7{n+2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac7{n+2}&lt;0{,}001</span> equivale a <span class="math">n+2&gt;7000</span>, es decir <span class="math">n&gt;6998</span>. El menor es <span class="math">N=6999</span>.</p></details><div class="ejercicio" id="s01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\lim\dfrac{2n^3-n}{5n^3+4}</span> y <span class="math">\lim\left(\sqrt{n+1}-\sqrt n\right)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Divide por <span class="math">n^3</span> en el primero; multiplica por el conjugado en el segundo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac{2-1/n^2}{5+4/n^3}\to\frac25</span>. Y <span class="math">\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\le\frac1{2\sqrt n}\to0</span>, así que el límite es 0 por el sándwich.</p></details><div class="ejercicio" id="s01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con <span class="math">\varepsilon</span> y <span class="math">N</span> que <span class="math">\dfrac{n^2}{n^2+1}\to1</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\left|\frac{n^2}{n^2+1}-1\right|=\frac1{n^2+1}&lt;\frac1n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Dado <span class="math">\varepsilon&gt;0</span>, sea <span class="math">N&gt;\frac1\varepsilon</span> (propiedad arquimediana). Si <span class="math">n\ge N</span>, <span class="math">\left|\frac{n^2}{n^2+1}-1\right|=\frac1{n^2+1}&lt;\frac1n\le\frac1N&lt;\varepsilon</span>.</p></details><div class="ejercicio" id="s01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">a_1=1</span> y <span class="math">a_{n+1}=\frac{a_n}2+1</span>. Demuestra que <span class="math">a_n-2=-\left(\frac12\right)^{n-1}</span> y deduce el límite.</p></div><details class="pista"><summary>Pista</summary><p>Resta 2 a los dos lados de la recurrencia.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_{n+1}-2=\frac{a_n}{2}-1=\frac12(a_n-2)</span>: cada distancia a 2 es la mitad de la anterior. Como <span class="math">a_1-2=-1</span>, por inducción <span class="math">a_n-2=-\left(\frac12\right)^{n-1}</span>, que tiende a 0 por la <a class="ref" href="#s01-rn">Proposición 1.6</a>. Así <span class="math">a_n\to2</span>.</p></details><div class="ejercicio" id="s01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\dfrac{2^n}{n!}\to0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">n\ge3</span>, <span class="math">\frac{2^n}{n!}=\frac21\cdot\frac22\cdot\frac23\cdots\frac2n\le2\left(\frac23\right)^{n-2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Cada factor <span class="math">\frac2k</span> con <span class="math">k\ge3</span> es a lo sumo <span class="math">\frac23</span>, así que <span class="math">0&lt;\frac{2^n}{n!}\le2\left(\frac23\right)^{n-2}</span> para <span class="math">n\ge3</span>. La cota tiende a 0 por la <a class="ref" href="#s01-rn">Proposición 1.6</a> y el álgebra de límites, y el sándwich da el resultado.</p></details><div class="ejercicio" id="s01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">a_n\to L</span>, entonces <span class="math">|a_n|\to|L|</span>. ¿Vale el recíproco? ¿Y si <span class="math">L=0</span>?</p></div><details class="pista"><summary>Pista</summary><p>La desigualdad triangular da <span class="math">\bigl||a_n|-|L|\bigr|\le|a_n-L|</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El mismo <span class="math">N</span> sirve, por la pista. El recíproco es falso: <span class="math">|(-1)^n|=1\to1</span>, pero <span class="math">(-1)^n</span> no converge. Si <span class="math">L=0</span> sí vale, porque <span class="math">|a_n-0|=\bigl||a_n|-0\bigr|</span>.</p></details><div class="ejercicio" id="s01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">a&gt;0</span>, entonces <span class="math">\sqrt[n]{a}\to1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">a\ge1</span>, <span class="math">1\le a^{1/n}\le n^{1/n}</span> para <span class="math">n\ge a</span>. Si <span class="math">a&lt;1</span>, usa <span class="math">\frac1a</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a\ge1</span> y <span class="math">n\ge a</span>, entonces <span class="math">1\le a^{1/n}\le n^{1/n}</span>, y el sándwich con la <a class="ref" href="#s01-raiz-n">Proposición 1.17</a> da <span class="math">a^{1/n}\to1</span>. Si <span class="math">0&lt;a&lt;1</span>, <span class="math">a^{1/n}=\frac{1}{(1/a)^{1/n}}\to\frac11=1</span> por el caso anterior y la regla del cociente.</p></details><div class="ejercicio" id="s01-ejr-9"><p class="enunciado-t"><b>Ejercicio 1.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">a_n\to L</span>, entonces el promedio <span class="math">m_n=\dfrac{a_1+\cdots+a_n}{n}</span> también tiende a <span class="math">L</span>. Muestra con <span class="math">(-1)^n</span> que el promedio puede converger sin que la sucesión converja.</p></div><details class="pista"><summary>Pista</summary><p>Dado <span class="math">\varepsilon</span>, separa los primeros <span class="math">N-1</span> términos, cuya suma es un número fijo, de los demás, que están a menos de <span class="math">\frac\varepsilon2</span> de <span class="math">L</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">N</span> con <span class="math">|a_k-L|&lt;\frac\varepsilon2</span> para <span class="math">k\ge N</span>, y <span class="math">C=\sum_{k&lt;N}|a_k-L|</span>. Para <span class="math">n\ge N</span>, <span class="math">|m_n-L|\le\frac1n\sum_{k=1}^n|a_k-L|\le\frac Cn+\frac{n-N+1}{n}\cdot\frac\varepsilon2&lt;\frac Cn+\frac\varepsilon2</span>, que es menor que <span class="math">\varepsilon</span> si además <span class="math">n&gt;\frac{2C}{\varepsilon}</span>. Con <span class="math">a_n=(-1)^n</span>, las sumas parciales valen <span class="math">-1</span> o <span class="math">0</span>, y <span class="math">m_n\to0</span> aunque <span class="math">(a_n)</span> diverja. Es el <b>promedio de Cesàro</b> (<i>Cesàro mean</i>).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Juega el juego ε-N conmigo</h3></div><div class="code-copia"><pre><code>Elige una sucesión convergente sencilla, sin decirme su límite, y dame sus primeros diez términos. Primero adivinaré el límite $L$. Después hazme de retador: dame un $\varepsilon$, espera mi $N$ y comprueba si todos los términos desde $N$ quedan a menos de $\varepsilon$ de $L$; si no, muéstrame un término que me haga perder. Tras tres rondas, pídeme una fórmula de $N$ en función de $\varepsilon$ y revisa mi demostración.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración con ε y N</h3></div><div class="code-copia"><pre><code>Te voy a pasar una demostración de que una sucesión converge, o de que no converge. Revisa que el orden de los cuantificadores sea el correcto (primero $\varepsilon$, después $N$, después todo $n\ge N$), que el $N$ no dependa de $n$ y que cada desigualdad esté justificada. Señala el primer paso equivocado sin darme la demostración correcta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una sucesión converge a <span class="math">L</span> si, para cualquier tolerancia, desde algún término en adelante todos quedan así de cerca. El límite es único y una sucesión convergente está acotada, así que una no acotada diverge. Las reglas de la suma, el producto y el cociente, el sándwich y las funciones continuas arman límites nuevos con piezas conocidas. Y los términos calculados nunca prueban un límite: lo prueba el <span class="math">N</span> que responde a cada <span class="math">\varepsilon</span>, que también dice cuántos términos hacen falta para cada decimal.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencian una sucesión y su rango?</summary><p>La sucesión es la lista ordenada con repeticiones; el rango es el conjunto de sus valores. <span class="math">(-1)^n</span> tiene infinitos términos y rango <span class="math">\{-1,1\}</span>.</p></details><details><summary>¿Qué elige el retador y qué responde el defensor en el juego ε-N?</summary><p>El retador elige la tolerancia <span class="math">\varepsilon</span>; el defensor responde con el índice <span class="math">N</span> desde el cual todos los términos quedan en la franja.</p></details><details><summary>¿Cambia el límite si se modifican los primeros mil términos?</summary><p>No: la convergencia depende solo de la cola; basta tomar <span class="math">N</span> mayor que mil.</p></details><details><summary>¿Toda sucesión acotada converge?</summary><p>No: <span class="math">(-1)^n</span> es acotada y diverge. Lo que vale es el recíproco: toda convergente es acotada.</p></details><details><summary>¿Por qué <span class="math">\frac{\operatorname{sen}n}{n}\to0</span> aunque <span class="math">\operatorname{sen}n</span> no tenga límite?</summary><p>Porque queda entre <span class="math">-\frac1n</span> y <span class="math">\frac1n</span>, que tienden a 0, y el sándwich obliga.</p></details><details><summary>¿Qué hace falta para pasar el límite adentro de <span class="math">f</span>, es decir, <span class="math">f(x_n)\to f(\lim x_n)</span>?</summary><p>Que <span class="math">f</span> sea continua en el límite; con un salto, distintas sucesiones dan distintos resultados.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la notación <span class="math">O</span> grande y <span class="math">o</span> pequeña para sucesiones, y cómo se escribe con ella que <span class="math">e-e_n</span> se comporta como <span class="math">\frac{e}{2n}</span>?<small>Pista: busca «big O notation sequences asymptotic».</small></li><li>¿Qué dice el teorema de Stolz-Cesàro y por qué se lo llama «la regla de L'Hôpital para sucesiones»?<small>Pista: busca «Stolz–Cesàro theorem».</small></li><li>¿Qué es la conjetura de Collatz y por qué no se sabe si toda sucesión de Collatz llega a 1?<small>Pista: busca «Collatz conjecture 3n+1».</small></li><li>¿Qué es el épsilon de máquina de la aritmética IEEE 754 y qué tiene que ver con el <span class="math">\varepsilon</span> de una definición de límite?<small>Pista: busca «machine epsilon IEEE 754 double».</small></li><li>¿Quién introdujo la notación <span class="math">\varepsilon</span>-<span class="math">N</span> y cómo hablaban de límites Cauchy y Bolzano antes de Weierstrass?<small>Pista: busca «history of the epsilon-delta definition Bolzano Cauchy Weierstrass».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Limit_of_a_sequence" target="_blank" rel="noopener">Limit of a sequence <small>definición, propiedades e historia, en inglés</small></a><a class="vid" href="https://openstax.org/books/calculus-volume-2/pages/5-1-sequences" target="_blank" rel="noopener">OpenStax Calculus Volume 2, Sequences <small>sucesiones, límites y el sándwich con ejercicios, libre, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/series/limitseq.html" target="_blank" rel="noopener">SymPy: limits of sequences <small><code>limit_seq</code> y sus ejemplos, en inglés</small></a><a class="vid" href="https://oeis.org/" target="_blank" rel="noopener">OEIS <small>la enciclopedia de sucesiones de enteros: escribe los primeros términos y te dice cuál es</small></a><a class="vid" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Desmos, calculadora gráfica <small>para graficar los puntos <span class="math">(n,a_n)</span> de una sucesión con una lista</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Bolzano/" target="_blank" rel="noopener">Bernard Bolzano en MacTutor <small>su vida y su trabajo sobre límites y continuidad, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return v>0?'+∞':'−∞';return (Math.abs(v)<5e-13?0:v).toFixed(d).replace('.',',').replace('-','−');};
+  const corto=v=>{const s=coma(v,4).replace(/0+$/,'').replace(/,$/,'');return s==='−0'?'0':s;};
+  const F={f0:n=>1/n,f1:n=>n%2?-1:1,f2:n=>(n%2?-1:1)/n,f3:n=>(n+1)/n,f4:n=>Math.sin(n),f5:(n,c)=>Math.pow(c,n)};
+  const R={r0:a=>a/2+1,r1:a=>Math.sqrt(2+a),r2:a=>1+1/a,r3:a=>Math.cos(a),r4:(a,c)=>c*a*(1-a)};
+  const NOTA={f0:'Decreciente y se acerca a 0.',f1:'Infinitos términos, pero solo dos valores en el rango: −1 y 1. No converge.',
+    f2:'Alterna de lado y se apiña en 0: converge a 0.',f3:'Decreciente hacia 1.',f4:'No converge: sus valores llenan el intervalo [−1, 1] (capítulo 3).',
+    f5:'Converge a 0 si |r| < 1, vale siempre 1 si r = 1, oscila si r = −1 y no es acotada si |r| > 1.',
+    r0:'Cada término está a la mitad de distancia de 2 que el anterior: converge a 2 desde cualquier a₁.',
+    r1:'Si a₁ ≥ −2, converge a 2: es el ejemplo del capítulo 2.',r2:'Converge a (1 + √5)/2 = 1,618…, el número áureo, si a₁ > 0.',
+    r3:'Converge a 0,739085…, el punto fijo de cos x que el capítulo 3 llama número de Dottie.',
+    r4:'La recurrencia logística: con c < 3 converge, con c entre 3 y 3,45 alterna entre dos valores y cerca de 4 se vuelve caótica.'};
+  function terminos(){
+    const id=$('#s1c-suc').value,k=+$('#s1c-k').value,a1=+$('#s1c-a').value,c=+$('#s1c-c').value,t=[];
+    if(id[0]==='f'){for(let n=1;n<=k;n++)t.push(F[id](n,c));}
+    else{let a=a1;if(id==='r4')a=Math.min(1,Math.max(0,a1));for(let n=1;n<=k;n++){t.push(a);a=R[id](a,c);}}
+    return t;
+  }
+  const dibujar=canvasWidget($('#s1c-cv'),w=>w<520?1.15:0.72,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const t=terminos().map(v=>isFinite(v)?v:NaN),ok=t.filter(v=>!isNaN(v));
+    let lo=Math.min(...ok),hi=Math.max(...ok);if(lo>0&&lo<hi-lo)lo=0;if(hi<0&&-hi<hi-lo)hi=0;if(hi-lo<1e-9){lo-=1;hi+=1;}
+    lo=Math.max(lo,-1e6);hi=Math.min(hi,1e6);const pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+    const p={l:46,r:14},pw=w-p.l-p.r,yl=34,gt=78,gh=h-gt-28;
+    const XL=v=>p.l+(v-lo)/(hi-lo)*pw;
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillText('En la recta: el rango',p.l,14);ctx.fillText('En la gráfica (n, aₙ)',p.l,gt-8);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(p.l,yl);ctx.lineTo(p.l+pw,yl);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    const marcas=[lo+pad,0,hi-pad].filter(v=>v>=lo&&v<=hi).filter((v,i,a)=>a.findIndex(u=>Math.abs(u-v)<(hi-lo)*0.08)===i);
+    marcas.forEach(v=>{ctx.beginPath();ctx.moveTo(XL(v),yl-4);ctx.lineTo(XL(v),yl+4);ctx.stroke();ctx.fillText(corto(v),XL(v),yl+7);});
+    const Y=v=>gt+(hi-v)/(hi-lo)*gh,X=n=>p.l+(n-0.5)/(t.length+0.5)*pw;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;[lo+pad,hi-pad].forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,gt);ctx.lineTo(p.l,gt+gh);const y0=(lo<=0&&hi>=0)?Y(0):gt+gh;ctx.moveTo(p.l,y0);ctx.lineTo(p.l+pw,y0);ctx.stroke();
+    ctx.textAlign='right';ctx.textBaseline='middle';[lo+pad,hi-pad].forEach(v=>ctx.fillText(corto(v),p.l-5,Y(v)));
+    ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('1',X(1),gt+gh+6);if(t.length>1)ctx.fillText(String(t.length),X(t.length),gt+gh+6);
+    const r=t.length>25?3:4;
+    t.forEach((v,i)=>{if(isNaN(v)||v<lo||v>hi)return;const last=i===t.length-1;
+      ctx.globalAlpha=last?1:0.75;dot(ctx,XL(v),yl,last?tok('--warm'):tok('--accent'),last?6:r);ctx.globalAlpha=1;
+      dot(ctx,X(i+1),Y(v),last?tok('--warm'):tok('--accent'),last?6:r);});
+    const v=t[t.length-1];if(!isNaN(v)&&v>=lo&&v<=hi){ctx.strokeStyle=tok('--warm');ctx.setLineDash([3,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(XL(v),yl+6);ctx.lineTo(X(t.length),Y(v)-6);ctx.stroke();ctx.setLineDash([]);}
+  });
+  function leer(){
+    const id=$('#s1c-suc').value,t=terminos();
+    $('#s1c-k-o').textContent=$('#s1c-k').value;$('#s1c-a-o').textContent=corto(+$('#s1c-a').value);$('#s1c-c-o').textContent=corto(+$('#s1c-c').value);
+    const ok=t.filter(isFinite),dist=new Set(ok.map(v=>Math.round(v*1e9)));
+    let h='<span class="big">'+t.slice(0,8).map(corto).join(';  ')+(t.length>8?';  …':'')+'</span>';
+    h+='<span>Término '+t.length+': '+corto(t[t.length-1])+'. Valores distintos entre los '+t.length+' términos: '+dist.size+'.</span>';
+    if(ok.length)h+='<span>Todos quedan entre '+corto(Math.min(...ok))+' y '+corto(Math.max(...ok))+'.</span>';
+    if(ok.length<t.length)h+='<span class="warn">Algún término no es un número real (por ejemplo, una raíz de un negativo o una división por 0).</span>';
+    if(id==='r4'&&(+$('#s1c-a').value<0||+$('#s1c-a').value>1))h+='<span class="warn">En la logística, a₁ se lleva al intervalo [0, 1].</span>';
+    h+='<span>'+NOTA[id]+'</span>';
+    $('#s1c-out').innerHTML=h;dibujar();
+  }
+  ['#s1c-k','#s1c-a','#s1c-c'].forEach(id=>$(id).addEventListener('input',leer));$('#s1c-suc').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>{const s=v.toFixed(d).replace('.',',');return s.replace('-','−');};
+  const corto=v=>{if(v===0)return '0';const a=Math.abs(v);if(a>=0.01)return coma(v,Math.max(2,Math.min(6,2-Math.floor(Math.log10(a))))).replace(/0+$/,'').replace(/,$/,'');return coma(v,Math.min(8,1-Math.floor(Math.log10(a))));};
+  const S=[
+    {f:n=>(2*n+1)/(n+3),L:2,lt:'2'},
+    {f:n=>1/n,L:0,lt:'0'},
+    {f:n=>(n%2?-1:1)/n,L:0,lt:'0'},
+    {f:n=>Math.pow(1+1/n,n),L:Math.E,lt:'e = 2,71828…'},
+    {f:n=>Math.pow(n,1/n),L:1,lt:'1'},
+    {f:n=>(n%2?-1:1)*(1+1/n),L:1,lt:'1'}
+  ];
+  const NMAX=2000000;
+  const cache={};
+  const EPS=()=>Math.pow(10,+$('#s1a-e').value/100), NN=()=>Math.max(1,Math.round(Math.pow(10,+$('#s1a-n').value/80)));
+  function ultimoFuera(i,eps){ // último n ≤ NMAX con |a_n − L| ≥ ε (0 si no hay)
+    const k=i+':'+eps.toPrecision(6);if(k in cache)return cache[k];
+    const s=S[i];let u=0;
+    if(i===5&&eps<=2){u=Infinity;} // los impares están a más de 2 de L = 1
+    else for(let n=1;n<=NMAX;n++){if(Math.abs(s.f(n)-s.L)>=eps)u=n;}
+    return cache[k]=u;
+  }
+  function primerFueraDesde(i,eps,N){const s=S[i];for(let n=N;n<=NMAX;n++)if(Math.abs(s.f(n)-s.L)>=eps)return n;return 0;}
+  const dibujar=canvasWidget($('#s1a-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const i=+$('#s1a-suc').value,s=S[i],eps=EPS(),N=NN();
+    const nv=Math.max(30,Math.ceil(N*2.2));
+    const p={l:44,r:12,t:12,b:26},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    let lo=s.L-Math.max(eps*2.2,0.05),hi=s.L+Math.max(eps*2.2,0.05);
+    const paso=Math.max(1,Math.floor(nv/1500));
+    for(let n=1;n<=nv;n+=paso){const v=s.f(n);if(n<=Math.max(6,nv/40)||Math.abs(v-s.L)<eps*6){lo=Math.min(lo,v);hi=Math.max(hi,v);}}
+    lo=Math.max(lo,s.L-Math.max(3,eps*3));hi=Math.min(hi,s.L+Math.max(3,eps*3));
+    const pad=(hi-lo)*0.06;lo-=pad;hi+=pad;
+    const X=n=>p.l+(n-0.5)/(nv+0.5)*pw,Y=v=>p.t+(hi-v)/(hi-lo)*ph;
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(p.l,Y(s.L+eps),pw,Y(s.L-eps)-Y(s.L+eps));
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.l,Y(s.L));ctx.lineTo(p.l+pw,Y(s.L));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.stroke();
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(N-0.5),p.t);ctx.lineTo(X(N-0.5),p.t+ph);ctx.stroke();
+    const r=nv>400?1.6:(nv>120?2.4:3.6);
+    for(let n=1;n<=nv;n+=paso){const v=s.f(n);if(v<lo||v>hi)continue;const fuera=Math.abs(v-s.L)>=eps;
+      dot(ctx,X(n),Y(v),n<N?tok('--muted'):(fuera?tok('--warm'):tok('--good')),n>=N&&fuera?r+1.4:r);}
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='top';ctx.textAlign='left';
+    ctx.fillText('1',X(1)-3,p.t+ph+6);ctx.textAlign='right';ctx.fillText('n = '+nv,p.l+pw,p.t+ph+6);
+    ctx.textAlign='center';ctx.fillStyle=tok('--good');ctx.fillText('N = '+N,Math.min(Math.max(X(N-0.5),p.l+30),p.l+pw-80),p.t+ph+6);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=tok('--warm');
+    ctx.fillText('L',p.l-6,Y(s.L));ctx.fillStyle=tok('--muted');ctx.fillText('L+ε',p.l-6,Math.max(p.t+6,Y(s.L+eps)-8));ctx.fillText('L−ε',p.l-6,Math.min(p.t+ph-6,Y(s.L-eps)+8));
+  });
+  function leer(){
+    const i=+$('#s1a-suc').value,s=S[i],eps=EPS(),N=NN();
+    $('#s1a-e-o').textContent=corto(eps);$('#s1a-n-o').textContent=N.toLocaleString('es');
+    const u=ultimoFuera(i,eps),min=u===Infinity?null:u+1;
+    let h='<span class="big">Ronda: ε = '+corto(eps)+', N = '+N.toLocaleString('es')+'. Límite propuesto: L = '+s.lt+'.</span>';
+    const pf=(u===Infinity||u>=N)?(i===5?(N%2?N:N+1):primerFueraDesde(i,eps,N)):0;
+    if(pf){h+='<span class="warn">Gana el retador: el término a'+pf.toLocaleString('es')+' = '+corto(s.f(pf))+' está a '+corto(Math.abs(s.f(pf)-s.L))+' de L, que no es menor que ε.</span>';}
+    else h+='<span class="ok">Ganas la ronda: todos los términos desde n = '+N.toLocaleString('es')+' están a menos de ε de L (revisados hasta n = 2 000 000).</span>';
+    if(min===null)h+='<span>Con este ε ningún N sirve: los términos impares están cerca de −1, a distancia casi 2 de L = 1. Con cualquier ε ≤ 2 el defensor pierde siempre, y L = 1 no es el límite. La sucesión no converge.</span>';
+    else h+='<span>El menor N que sirve con este ε es N = '+min.toLocaleString('es')+'.</span>';
+    if(i===0)h+='<span>A mano: |aₙ − 2| = 5/(n + 3) < ε pide n > 5/ε − 3 = '+corto(5/eps-3)+'.</span>';
+    if(i===1)h+='<span>A mano: 1/n < ε pide n > 1/ε = '+corto(1/eps)+'.</span>';
+    if(i===3)h+='<span>El error de (1 + 1/n)ⁿ es cerca de e/(2n): por eso el N crece como 1,36/ε.</span>';
+    $('#s1a-out').innerHTML=h;dibujar();
+  }
+  ['#s1a-e','#s1a-n'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#s1a-suc').addEventListener('change',leer);
+  $('#s1a-reta').addEventListener('click',()=>{const e=$('#s1a-e');e.value=Math.max(+e.min,+e.value-100);leer();});
+  $('#s1a-menor').addEventListener('click',()=>{const i=+$('#s1a-suc').value,u=ultimoFuera(i,EPS());if(u===Infinity){leer();return;}
+    const N=u+1;$('#s1a-n').value=Math.min(400,Math.max(0,Math.ceil(80*Math.log10(N)+1e-9)));
+    // el deslizador es discreto: si no llega exacto, sube al siguiente valor que sirve
+    while(NN()<N&&+$('#s1a-n').value<400)$('#s1a-n').value=+$('#s1a-n').value+1;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const NT=40,Y0=-6.5,Y1=6.5;
+  const A=()=>+$('#s1d-a').value,B=()=>+$('#s1d-b').value;
+  const an=n=>A()+1.5*(n%2?-1:1)/n, bn=n=>B()+2/Math.pow(n+1,0.7);
+  const Mcota=()=>{let m=0;for(let n=1;n<=2000;n++)m=Math.max(m,Math.abs(an(n)));return Math.max(m,Math.abs(A()));};
+  let geo=null;
+  const dibujar=canvasWidget($('#s1d-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),M=Mcota(),sel=+$('#s1d-n').value;
+    const p={l:36,r:40,t:10,b:24},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=n=>p.l+(n-0.5)/(NT+0.5)*pw,Y=v=>p.t+(Y1-v)/(Y1-Y0)*ph;geo={Y,IY:py=>Y1-(py-p.t)/ph*(Y1-Y0)};
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=-6;v<=6;v+=2){ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText(coma(v,0),p.l-5,Y(v));}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    ctx.textAlign='center';ctx.textBaseline='top';[1,10,20,30,40].forEach(n=>ctx.fillText(String(n),X(n),p.t+ph+6));
+    ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();
+    // envolvente de la cota
+    ctx.fillStyle=tok('--warm-soft');ctx.globalAlpha=.7;ctx.beginPath();
+    for(let n=1;n<=NT;n++){const c=M*Math.abs(bn(n)-b)+Math.abs(b)*Math.abs(an(n)-a);n===1?ctx.moveTo(X(n),Y(a*b+c)):ctx.lineTo(X(n),Y(a*b+c));}
+    for(let n=NT;n>=1;n--){const c=M*Math.abs(bn(n)-b)+Math.abs(b)*Math.abs(an(n)-a);ctx.lineTo(X(n),Y(a*b-c));}
+    ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([4,4]);ctx.lineWidth=1.2;
+    [1,-1].forEach(sg=>{ctx.beginPath();for(let n=1;n<=NT;n++){const c=M*Math.abs(bn(n)-b)+Math.abs(b)*Math.abs(an(n)-a);n===1?ctx.moveTo(X(n),Y(a*b+sg*c)):ctx.lineTo(X(n),Y(a*b+sg*c));}ctx.stroke();});
+    const linea=(v,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash([7,4]);ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.setLineDash([]);};
+    linea(a,tok('--accent'),2.2);linea(b,tok('--good'),2.2);linea(a*b,tok('--warm'),1.6);
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(sel),p.t);ctx.lineTo(X(sel),p.t+ph);ctx.stroke();
+    for(let n=1;n<=NT;n++){const r=n===sel?5.5:3.4;dot(ctx,X(n),Y(an(n)),tok('--accent'),r);dot(ctx,X(n),Y(bn(n)),tok('--good'),r);dot(ctx,X(n),Y(an(n)*bn(n)),tok('--warm'),r);}
+    ctx.restore();
+    ctx.font='600 12px '+tok('--f-display');ctx.textAlign='left';ctx.textBaseline='middle';
+    const et=[[a,'a',tok('--accent')],[b,'b',tok('--good')],[a*b,'ab',tok('--warm')]].sort((u,v)=>v[0]-u[0]);
+    let prev=-1e9;et.forEach(([v,t,c])=>{let y=Math.min(Math.max(Y(v),p.t+6),p.t+ph-6);if(y-prev<14)y=prev+14;prev=y;ctx.fillStyle=c;ctx.fillText(t,p.l+pw+6,y);});
+  });
+  function leer(){
+    const a=A(),b=B(),n=+$('#s1d-n').value,M=Mcota(),x=an(n),y=bn(n);
+    $('#s1d-a-o').textContent=coma(a,2);$('#s1d-b-o').textContent=coma(b,2);$('#s1d-n-o').textContent=n;
+    const t1=x*(y-b),t2=b*(x-a),cota=M*Math.abs(y-b)+Math.abs(b)*Math.abs(x-a);
+    let h='<span class="big">a'+n+'·b'+n+' − ab = '+coma(x*y-a*b,4)+'</span>';
+    h+='<span>= a'+n+'(b'+n+' − b) + b(a'+n+' − a) = '+coma(t1,4)+' + '+coma(t2,4)+'  (franja azul + franja naranja)</span>';
+    h+='<span>Cota: M·|b'+n+' − b| + |b|·|a'+n+' − a| = '+coma(M,3)+'·'+coma(Math.abs(y-b),4)+' + '+coma(Math.abs(b),2)+'·'+coma(Math.abs(x-a),4)+' = '+coma(cota,4)+', con M = '+coma(M,3)+' ≥ |aₖ| para todo k.</span>';
+    h+='<span class="ok">|a'+n+'b'+n+' − ab| = '+coma(Math.abs(x*y-a*b),4)+' ≤ '+coma(cota,4)+': el producto queda dentro de la envolvente, que se cierra sobre ab = '+coma(a*b,4)+'.</span>';
+    if(Math.abs(b)<0.03)h+='<span>Con b = 0 la franja naranja desaparece: el error del producto depende solo de bₙ − b.</span>';
+    $('#s1d-out').innerHTML=h;dibujar();
+  }
+  ['#s1d-a','#s1d-b','#s1d-n'].forEach(id=>$(id).addEventListener('input',leer));
+  const cv=$('#s1d-cv');let arr=null;
+  const yDe=e=>{const r=cv.getBoundingClientRect();return e.clientY-r.top;};
+  cv.addEventListener('pointerdown',e=>{if(!geo)return;const y=yDe(e),da=Math.abs(geo.Y(A())-y),db=Math.abs(geo.Y(B())-y);
+    if(Math.min(da,db)>22)return;arr=da<=db?'#s1d-a':'#s1d-b';cv.setPointerCapture(e.pointerId);e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(!arr)return;const v=Math.max(-2.5,Math.min(2.5,Math.round(geo.IY(yDe(e))*20)/20));$(arr).value=v;leer();});
+  const soltar=()=>{arr=null;};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{if(v===0)return '0';const a=Math.abs(v);if(a>=1e-3)return coma(v,Math.min(7,3-Math.floor(Math.log10(a))));const e=Math.floor(Math.log10(a));return coma(v/Math.pow(10,e),2)+'·10^'+e;};
+  const S=[
+    {f:n=>Math.pow(1+1/n,n),L:Math.E,lt:'e = 2,718281…',
+     falta:(n,err)=>'El error es cerca de e/(2n): para ganar un decimal hay que multiplicar n por 10, hasta n ≈ '+Math.round(10*n).toLocaleString('es')+'.'},
+    {f:n=>Math.pow(n,1/n),L:1,lt:'1',
+     falta:(n,err)=>'El error es cerca de ln n / n, que baja todavía más despacio que 1/n: con n = '+n.toLocaleString('es')+' el error es '+sci(err)+'.'},
+    {f:n=>Math.sin(n)/n,L:0,lt:'0',
+     falta:(n,err)=>'El error nunca pasa de 1/n = '+sci(1/n)+' (la cota del sándwich): con n diez veces mayor, la cota se divide por 10.'}
+  ];
+  const NV=()=>Math.min(5000,Math.round(Math.pow(10,+$('#s1b-n').value/100)));
+  const dibujar=canvasWidget($('#s1b-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const i=+$('#s1b-suc').value,s=S[i],nv=NV(),lg=$('#s1b-log').checked;
+    const p={l:48,r:12,t:12,b:26},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    let lo=Infinity,hi=-Infinity;for(let n=1;n<=nv;n++){const v=s.f(n);lo=Math.min(lo,v);hi=Math.max(hi,v);}
+    lo=Math.min(lo,s.L);hi=Math.max(hi,s.L);if(i===2){lo=Math.max(lo,-0.4);hi=Math.min(Math.max(hi,0.2),0.9);}
+    const pad=(hi-lo)*0.06;lo-=pad;hi+=pad;
+    const X=n=>lg?p.l+Math.log10(n)/Math.log10(nv)*pw:p.l+(n-1)/(nv-1)*pw,Y=v=>p.t+(hi-v)/(hi-lo)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    const nt=5;for(let k=0;k<=nt;k++){const v=lo+(hi-lo)*k/nt;ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();}
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let k=0;k<=nt;k++){const v=lo+(hi-lo)*k/nt;ctx.fillText(coma(v,2),p.l-5,Y(v));}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.stroke();
+    ctx.textAlign='center';ctx.textBaseline='top';
+    if(lg){for(let k=0;Math.pow(10,k)<=nv;k++)ctx.fillText(String(Math.pow(10,k)),X(Math.pow(10,k)),p.t+ph+6);}
+    else{ctx.fillText('1',X(1),p.t+ph+6);ctx.fillText(nv.toLocaleString('es'),p.l+pw-18,p.t+ph+6);}
+    if(i===2){ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;
+      [1,-1].forEach(sg=>{ctx.beginPath();let pen=false;for(let k=0;k<=600;k++){const n=lg?Math.pow(nv,k/600):1+(nv-1)*k/600;const v=sg/n;if(v>hi||v<lo){pen=false;continue;}pen?ctx.lineTo(X(n),Y(v)):ctx.moveTo(X(n),Y(v));pen=true;}ctx.stroke();});}
+    ctx.strokeStyle=tok('--good');ctx.setLineDash([6,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.l,Y(s.L));ctx.lineTo(p.l+pw,Y(s.L));ctx.stroke();ctx.setLineDash([]);
+    const r=nv>1500?1.4:(nv>300?2:3);const paso=Math.max(1,Math.floor(nv/3000));
+    for(let n=1;n<=nv;n+=paso){const v=s.f(n);if(v<lo||v>hi)continue;dot(ctx,X(n),Y(v),tok('--accent'),r);}
+    const vl=s.f(nv);if(vl>=lo&&vl<=hi)dot(ctx,X(nv),Y(vl),tok('--warm'),5);
+  });
+  function leer(){
+    const i=+$('#s1b-suc').value,s=S[i],nv=NV(),v=s.f(nv),err=Math.abs(v-s.L);
+    $('#s1b-n-o').textContent=nv.toLocaleString('es');
+    let h='<span class="big">a'+nv.toLocaleString('es')+' = '+coma(v,8)+'; el límite es '+s.lt+'</span>';
+    h+='<span>Distancia al límite: '+sci(err)+'. '+(err<5e-3?'Ya tiene '+Math.max(0,Math.floor(-Math.log10(2*err)))+' decimales correctos.':'Todavía no tiene dos decimales correctos.')+'</span>';
+    h+='<span>'+s.falta(nv,err)+'</span>';
+    if(i===2)h+='<span class="ok">sen n no converge, pero sen n / n queda entre −1/n y 1/n, que tienden a 0: el sándwich obliga.</span>';
+    if(i===1)h+='<span>La prueba de que n^(1/n) → 1 usa el binomio: n = (1 + hₙ)ⁿ ≥ n(n − 1)hₙ²/2, así que hₙ ≤ √(2/(n − 1)).</span>';
+    if(i===0)h+='<span>Es creciente: cada término es mayor que el anterior. El capítulo 2 usa eso para probar que converge sin conocer e de antemano.</span>';
+    $('#s1b-out').innerHTML=h;dibujar();
+  }
+  $('#s1b-n').addEventListener('input',leer);$('#s1b-suc').addEventListener('change',leer);$('#s1b-log').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const coma=(v,d)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const FS=[
+    {f:x=>x*x+1,cont:true,y:[-1.6,2.6]},
+    {f:x=>Math.cos(3*x),cont:true,y:[-1.6,1.6]},
+    {f:x=>x<0?-1:1+x,cont:false,y:[-1.6,2.6]},
+    {f:x=>x===0?0:Math.sin(1/x),cont:false,y:[-1.6,1.6]}
+  ];
+  const XS=[n=>1/n,n=>-1/n,n=>(n%2?-1:1)/n,n=>1/(Math.PI/2+2*Math.PI*n)];
+  const dibujar=canvasWidget($('#s1e-cv'),Lab.wide,(ctx,w,h)=>{
+    const F=FS[+$('#s1e-f').value],xs=XS[+$('#s1e-x').value],N=+$('#s1e-n').value;
+    const G=frame(ctx,w,h,{x0:-1.2,x1:1.2,y0:F.y[0],y1:F.y[1],sx:0.5,sy:0.5});
+    G.clip();ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;
+    const tramo=(a,b)=>{ctx.beginPath();let pen=false;const M=2400;for(let i=0;i<=M;i++){const x=a+(b-a)*i/M;if(x===0)continue;const y=F.f(x);pen?ctx.lineTo(G.X(x),G.Y(y)):ctx.moveTo(G.X(x),G.Y(y));pen=true;}ctx.stroke();};
+    tramo(-1.2,-1e-4);tramo(1e-4,1.2);ctx.restore();
+    if(+$('#s1e-f').value===2){ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.arc(G.X(0),G.Y(-1),5,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.stroke();}
+    for(let n=1;n<=N;n++){const x=xs(n),y=F.f(x),last=n===N;
+      ctx.strokeStyle=last?tok('--warm'):tok('--line');ctx.lineWidth=last?1.6:1;ctx.setLineDash([3,4]);
+      ctx.beginPath();ctx.moveTo(G.X(x),G.Y(0));ctx.lineTo(G.X(x),G.Y(y));ctx.lineTo(G.X(0),G.Y(y));ctx.stroke();ctx.setLineDash([]);
+      ctx.globalAlpha=last?1:0.7;dot(ctx,G.X(x),G.Y(0),tok('--accent'),last?5.5:3.5);dot(ctx,G.X(0),G.Y(y),tok('--warm'),last?5.5:3.5);ctx.globalAlpha=1;}
+    dot(ctx,G.X(0),G.Y(F.f(0)),tok('--good'),6);
+  });
+  function leer(){
+    const fi=+$('#s1e-f').value,xi=+$('#s1e-x').value,F=FS[fi],xs=XS[xi],N=+$('#s1e-n').value;
+    $('#s1e-n-o').textContent=N;
+    const ult=[];for(let n=Math.max(1,N-3);n<=N;n++)ult.push('f(x'+n+') = '+coma(F.f(xs(n)),4));
+    let h='<span class="big">x'+N+' = '+coma(xs(N),5)+',  f(x'+N+') = '+coma(F.f(xs(N)),5)+',  f(0) = '+coma(F.f(0),2)+'</span>';
+    h+='<span>'+ult.join(';  ')+'</span>';
+    let veredicto;
+    if(F.cont)veredicto='<span class="ok">f es continua en 0: con cualquier sucesión xₙ → 0, f(xₙ) → f(0) = '+coma(F.f(0),2)+'.</span>';
+    else if(fi===2)veredicto=xi===0||xi===3?'<span class="ok">Por la derecha f(xₙ) = 1 + xₙ → 1 = f(0): esta sucesión no delata el salto.</span>':(xi===1?'<span class="warn">Por la izquierda f(xₙ) = −1 para todo n: tiende a −1 ≠ f(0) = 1. Una sola sucesión así prueba que f no es continua en 0.</span>':'<span class="warn">Alternando, f(xₙ) salta entre −1 y valores cerca de 1: no converge. f no es continua en 0.</span>');
+    else veredicto=xi===3?'<span class="warn">Con xₙ = 1/(π/2 + 2πn), sen(1/xₙ) = 1 para todo n: tiende a 1 ≠ f(0) = 0.</span>':(xi===2?'<span class="warn">Con (−1)ⁿ/n, sen(1/xₙ) = sen((−1)ⁿ n) = ±sen n: no converge.</span>':'<span class="warn">Con ±1/n, sen(1/xₙ) = ±sen n, que no converge. Ninguna sucesión arregla esto: sen(1/x) no tiene límite en 0.</span>');
+    h+=veredicto;
+    $('#s1e-out').innerHTML=h;dibujar();
+  }
+  $('#s1e-n').addEventListener('input',leer);$('#s1e-f').addEventListener('change',leer);$('#s1e-x').addEventListener('change',leer);
+  $('#s1e-mas').addEventListener('click',()=>{const e=$('#s1e-n');e.value=+e.value>=60?1:+e.value+1;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

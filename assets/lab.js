@@ -32,13 +32,11 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
-  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
-  const et=v.etiqueta||short;
   ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(short(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(et(y),p.l-5,Y(y));
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(short(y),p.l-5,Y(y));
   return {X,Y,IX,IY,x0,x1,y0,y1,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
 }
 function curve(ctx,F,f,color,lw,dash){
@@ -72,7 +70,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "suc-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["sucesiones-y-limite", "01-sucesiones-y-limite.html", "01", "Sucesiones y límite", 1, 1], ["monotonas-y-el-numero-e", "02-monotonas-y-el-numero-e.html", "02", "Monótonas y el número e", 1, 1], ["cauchy-y-limites-superiores", "03-cauchy-y-limites-superiores.html", "03", "Cauchy y límite superior", 1, 1], ["series-y-suma", "04-series-y-suma.html", "04", "Series", 1, 2], ["criterios-de-convergencia", "05-criterios-de-convergencia.html", "05", "Criterios de convergencia", 1, 2], ["convergencia-absoluta", "06-convergencia-absoluta.html", "06", "Convergencia absoluta", 1, 2], ["convergencia-uniforme", "07-convergencia-uniforme.html", "07", "Convergencia uniforme", 1, 3], ["derivar-e-integrar-termino-a-termino", "08-derivar-e-integrar-termino-a-termino.html", "08", "Término a término", 1, 3], ["series-de-potencias", "09-series-de-potencias.html", "09", "Series de potencias", 1, 4], ["series-de-taylor", "10-series-de-taylor.html", "10", "Series de Taylor", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["sucesiones-y-limite", "01-sucesiones-y-limite.html", "01", "Sucesiones y límite", 0, 1], ["monotonas-y-el-numero-e", "02-monotonas-y-el-numero-e.html", "02", "Monótonas y el número e", 0, 1], ["cauchy-y-limites-superiores", "03-cauchy-y-limites-superiores.html", "03", "Cauchy y límite superior", 0, 1], ["series-y-suma", "04-series-y-suma.html", "04", "Series", 0, 2], ["criterios-de-convergencia", "05-criterios-de-convergencia.html", "05", "Criterios de convergencia", 0, 2], ["convergencia-absoluta", "06-convergencia-absoluta.html", "06", "Convergencia absoluta", 0, 2], ["convergencia-uniforme", "07-convergencia-uniforme.html", "07", "Convergencia uniforme", 0, 3], ["derivar-e-integrar-termino-a-termino", "08-derivar-e-integrar-termino-a-termino.html", "08", "Término a término", 0, 3], ["series-de-potencias", "09-series-de-potencias.html", "09", "Series de potencias", 0, 4], ["series-de-taylor", "10-series-de-taylor.html", "10", "Series de Taylor", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · Sucesiones"], [2, "Parte 2 · Series numéricas"], [3, "Parte 3 · Sucesiones y series de funciones"], [4, "Parte 4 · Series de potencias"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
