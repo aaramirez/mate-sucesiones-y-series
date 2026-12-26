@@ -9,3 +9,25 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-sucesiones-y-series/temario.md)
+
+## Parte 1 · Sucesiones
+
+- [01. Sucesiones y límite](https://aaramirez.github.io/mate-sucesiones-y-series/01-sucesiones-y-limite.md)
+- [02. Monótonas y el número e](https://aaramirez.github.io/mate-sucesiones-y-series/02-monotonas-y-el-numero-e.md)
+- [03. Cauchy y límite superior](https://aaramirez.github.io/mate-sucesiones-y-series/03-cauchy-y-limites-superiores.md)
+
+## Parte 2 · Series numéricas
+
+- [04. Series](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.md)
+- [05. Criterios de convergencia](https://aaramirez.github.io/mate-sucesiones-y-series/05-criterios-de-convergencia.md)
+- [06. Convergencia absoluta](https://aaramirez.github.io/mate-sucesiones-y-series/06-convergencia-absoluta.md)
+
+## Parte 3 · Sucesiones y series de funciones
+
+- [07. Convergencia uniforme](https://aaramirez.github.io/mate-sucesiones-y-series/07-convergencia-uniforme.md)
+- [08. Término a término](https://aaramirez.github.io/mate-sucesiones-y-series/08-derivar-e-integrar-termino-a-termino.md)
+
+## Parte 4 · Series de potencias
+
+- [09. Series de potencias](https://aaramirez.github.io/mate-sucesiones-y-series/09-series-de-potencias.md)
+- [10. Series de Taylor](https://aaramirez.github.io/mate-sucesiones-y-series/10-series-de-taylor.md)
